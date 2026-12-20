@@ -1,1 +1,1 @@
-{"name":"微醺派对","short_name":"微醺派对","display":"standalone","start_url":"./","background_color":"#110f21","theme_color":"#16132b","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
+{"name":"微醺派对","short_name":"微醺派对","display":"standalone","start_url":"./","background_color":"#110f21","theme_color":"#16132b","icons":[{"src":"party-192-16.png","sizes":"192x192","type":"image/png"},{"src":"party-512-16.png","sizes":"512x512","type":"image/png"}]}
