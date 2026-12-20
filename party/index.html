@@ -1,0 +1,93 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel=apple-touch-icon href="icon.svg"><meta name=theme-color content="#16132b">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}dialog{background:#282140;border:1px solid #514567;color:white;border-radius:24px;width:min(90%,420px)}dialog::backdrop{background:#090617cf}progress{width:100%;accent-color:#c8ff67}em{font-style:normal;font-size:22px}footer{text-align:center;color:#ada2ca;font-size:13px;margin-top:24px}
+</style><main></main><dialog><h2>谁是卧底 · 玩法</h2><p>① 联网时各自在手机看词，单机时按座位传手机，记住自己的词。多数人拿到同一个词，卧底拿到一个相似的词。没人知道自己的身份。</p><p>② 从指定玩家开始顺时针发言，每人一句，不能直接说出词语，也不能重复别人的描述。</p><p>③ 存活玩家同时指认，每人一票，不能投自己。联网时在手机投票，单机时录入票数，最高票出局。平票者补充发言，全员在并列者中重投。</p><p>④ 卧底全部出局，平民胜。卧底人数达到或超过平民，卧底胜。每轮出局只公开身份，结束再揭词。</p><button class=go onclick="this.parentNode.close()">知道了</button></dialog>
+<script>
+const $=s=>document.querySelector(s),key='partySpy1',bank={
+'美食':'可乐/雪碧 饺子/馄饨 火锅/串串 豆浆/牛奶 西瓜/哈密瓜 烧烤/铁板烧 拉面/刀削面 酸奶/奶昔 馒头/花卷 汉堡/三明治 榴莲/菠萝蜜 大闸蟹/小龙虾 奶茶/咖啡 蛋挞/泡芙 麻辣烫/冒菜 红烧肉/回锅肉 烤鸭/烧鹅 葡萄/提子',
+'日常':'牙膏/洗面奶 电梯/扶梯 空调/电扇 冰箱/冰柜 口红/唇膏 高铁/地铁 眼镜/墨镜 洗衣机/洗碗机 沙发/躺椅 枕头/靠垫 口罩/面具 毛巾/浴巾 手表/手环 微信/短信 雨衣/雨伞 耳机/音箱 相机/手机 便利店/超市',
+'朋友局':'暗恋/单恋 前任/初恋 相亲/面试 聚餐/团建 加班/值班 迟到/早退 老板/房东 同学/同事 抢红包/买彩票 请客/买单 伴郎/新郎 放鸽子/迟到 朋友圈/群聊 出差/旅游 健身/减肥 演唱会/音乐节 辞职/退休 社恐/害羞'
+}
+let s={},draft=[],random=n=>Math.floor(Math.random()*n),pick=a=>a[random(a.length)],esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),btn=(t,f,c='go')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',row=(a,b)=>'<section>'+a+b+'</section>',name=i=>esc(s.names[i]),all=()=>s.names.map((_,i)=>i),live=()=>all().filter(i=>!s.out.includes(i)),role=i=>s.spies.includes(i)?'卧底':'平民'
+try{s=JSON.parse(localStorage.getItem(key))||{}}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
+function page(html,home=false){$('main').innerHTML='<header>'+(home?'<span><b>✦</b> 微醺派对</span><i>游戏大厅</i>':btn('‹ 大厅','lobby()','alt')+btn('玩法说明','rules()','alt'))+'</header>'+html;scrollTo(0,0)}
+function rules(){$('dialog').showModal()}
+function art(){return '<svg viewBox="0 0 320 200"><g fill="#d9fa74"><path id="star" d="M35 25l5 16 15 5-15 5-5 16-5-16-15-5 15-5z"/><use href="#star" transform="translate(255 95) scale(.7)"/></g><g transform="rotate(14 220 100)"><rect x="154" y="17" width="114" height="163" rx="17" fill="#ffabc9" stroke="#24163e" stroke-width="5"/><text x="210" y="129" text-anchor="middle" font-size="90" font-weight="1000" fill="#31194a">?</text></g><g transform="rotate(-12 125 100)" stroke="#201636" stroke-width="5"><rect x="62" y="15" width="126" height="170" rx="17" fill="#fff4ce"/><path fill="#302449" d="M76 177q44-100 98 0Z"/><circle cx="125" cy="102" r="39" fill="#fac295"/><path d="M83 93h84q-5 37-42 13-37 24-42-13M90 75l13-41 22 6 22-6 13 41Z" fill="#251b40"/><path d="M96 59h58" stroke="#be92ff" stroke-width="9"/><path d="M75 77h100" stroke-width="12" stroke-linecap="round"/><path d="M101 98h8m31 0h8" stroke="white"/></g></svg>'}
+function lobby(){stopNet();let active=s.phase&&s.phase!='end';page('<aside><small>社交推理　/　4–12 人</small><h1>谁是卧底</h1><i>好友联网 · 单机传递</i>'+art()+btn('多人联网　→','online()')+btn(active?'继续单机　→':'单机游戏　→',active?'render()':'setup()')+'</aside>'+row(btn('玩法说明','rules()','alt'),active?btn('结束并新开','restart()','alt'):s.phase?btn('上局结果','render()','alt'):'')+'<article>'+row('<span>数字炸弹</span><small>计划中</small>','<span>默契大考验</span><small>计划中</small>')+'</article><footer>微醺派对　·　V1.2</footer>',true)}
+function restart(){if(confirm('结束本局并清除当前进度？')){s.phase=null;save();setup()}}
+function setup(){draft=s.names?.slice()||Array(6).fill('');page('<small>谁是卧底 / 开局设置</small><h1>今晚谁在场？</h1><article>'+row('玩家人数','<select id=n onchange="fields()">'+Array.from({length:9},(_,i)=>'<option '+(i+4==draft.length?'selected':'')+'>'+(i+4)+'</option>').join('')+'</select>')+row('卧底人数','<select id=k></select>')+row('词库','<select id=cat>'+['随机混合',...Object.keys(bank)].map(t=>'<option '+(s.cat==t?'selected':'')+'>'+t+'</option>').join('')+'</select>')+'</article><h2>座位昵称</h2><small>按顺时针填写，留空使用号码</small><div class=grid></div>'+btn('随机发词','start()'));fields()}
+function fields(){let n=+$('#n').value;$('#k').innerHTML=[1,2,3].filter(x=>3*x<=n).map(x=>'<option '+(x==s.k?'selected':'')+'>'+x+'</option>').join('');$('.grid').innerHTML=Array.from({length:n},(_,i)=>'<label><small>'+(i+1)+'</small><input maxlength=8 placeholder="'+(i+1)+'号" value="'+esc(draft[i]||'')+'" oninput="draft['+i+']=this.value"></label>').join('')}
+function start(){let names=[...document.querySelectorAll('input')].map((e,i)=>e.value.trim()||i+1+'号');if(new Set(names).size<names.length)return alert('昵称重复，请修改');deal(names,+$('#k').value,$('#cat').value)}
+function deal(names,k,cat){let pool=(bank[cat]||Object.values(bank).join(' ')).split(' '),used=s.used||[],left=pool.filter(x=>!used.includes(x));if(!left.length){used=[];left=pool}let pair=pick(left),words=pair.split('/');if(random(2))words.reverse();let ids=names.map((_,i)=>i),spies=[];while(spies.length<k)spies.push(ids.splice(random(ids.length),1)[0]);s={names,k,cat,used:[...used,pair],words,spies,out:[],turn:0,round:1,phase:'pass',first:random(names.length)};render()}
+function go(p){s.phase=p;render()}
+function render(){save();let h='<small>谁是卧底　 /　'+s.names.length+' 人 · '+s.k+' 位卧底</small>',p=s.phase,a=live()
+if(p=='pass')h+='<h1>请交给 '+name(s.turn)+'</h1><progress value="'+s.turn+'" max="'+a.length+'"></progress><article id=secret><center>'+art()+'第 '+(s.turn+1)+' / '+a.length+' 位</center></article>'+btn('只有我能看到，查看词语','showWord()')
+if(p=='talk')h+='<h1>第 '+s.round+' 轮发言</h1><article><small>从这里开始 · 顺时针</small><h1>'+name(s.first)+'</h1>'+a.slice(a.indexOf(s.first)).concat(a.slice(0,a.indexOf(s.first))).map(name).join(' → ')+'</article><p>每人一句描述，不说出原词。发言结束后一起指认嫌疑人。</p>'+btn('开始投票','vote()')
+if(p=='vote'){h+='<h1>'+(s.tie?'平票加赛':'第 '+s.round+' 轮投票')+'</h1><p>'+(s.tie?'以下玩家补充发言，所有存活玩家重新投票。':'同时指认后，点 ＋ 录入每人所得票数。')+'不可投自己。</p><article>'+s.targets.map(i=>row(name(i),'<span>'+btn('−','add('+i+',-1)','')+'　<b id=v'+i+'>'+s.v[i]+'</b>　'+btn('＋','add('+i+',1)','')+'</span>')).join('')+'</article><small id=count></small>'+btn('确认计票','resolveVote()')+btn('返回发言','backTalk()','alt')}
+if(p=='out')h+='<article><center><small>本轮出局</small><h1>'+name(s.out.at(-1))+'</h1><strong>'+role(s.out.at(-1))+'</strong></center></article>'+btn('下一轮发言','go(&quot;talk&quot;)')
+if(p=='end')h+='<h1>'+s.win+'胜利！</h1><small>最后出局 · '+name(s.out.at(-1))+'</small>'+[0,1].map(j=>'<article><small>'+['平民','卧底'][j]+'词</small><h2>'+esc(s.words[j])+'</h2>'+all().filter(i=>+s.spies.includes(i)==j).map(i=>name(i)+(a.includes(i)?'':'（出局）')).join('、')+'</article>').join('')+btn('原班人马再来一局','deal(s.names,s.k,s.cat)')+btn('调整设置','setup()','alt')
+page(h);if(p=='vote')count()}
+function showWord(){$('#secret').innerHTML='<center><small>'+name(s.turn)+' 的词语</small><h1><strong>'+s.words[+s.spies.includes(s.turn)]+'</strong></h1>记住后先隐藏，再传手机</center>';$('main>.go').outerHTML=btn('隐藏并确认','next()')}
+function next(){s.turn++;go(s.turn==s.names.length?'talk':'pass')}
+function backTalk(){if(!s.tie||confirm('退出加赛并重新进行本轮投票？'))go('talk')}
+function vote(t=null){s.targets=t||live();s.tie=!!t;s.v=all().map(()=>0);go('vote')}
+function sum(){return s.v.reduce((a,b)=>a+b,0)}
+function count(){$('#count').textContent='已录入 '+sum()+' / '+live().length+' 票';$('main>.go').disabled=sum()!=live().length}
+function add(i,d){if(s.v[i]+d<0||s.v[i]+d>=live().length||sum()+d>live().length)return;s.v[i]+=d;$('#v'+i).textContent=s.v[i];count();save()}
+function resolveVote(){let t=s.targets.filter(i=>s.v[i]==Math.max(...s.v));if(t.length>1)return vote(t);let i=t[0];if(!confirm('确认 '+s.names[i]+' 出局？'))return;s.out.push(i);let a=live(),k=a.filter(j=>s.spies.includes(j)).length;if(!k||2*k>=a.length){s.win=k?'卧底':'平民';go('end')}else{s.round++;s.first=a.find(j=>j>i)??a[0];go('out')}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('#secret'))render()})
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{})
+let room=null,timer,gen=0,busy=false,shown=false,token=localStorage.spyPartyToken||crypto.randomUUID()
+localStorage.spyPartyToken=token
+function stopNet(){clearInterval(timer);gen++;busy=false;room=null;shown=false}
+function online(){
+stopNet()
+let code=new URLSearchParams(location.search).get('room')||localStorage.spyPartyCode||''
+page('<small>谁是卧底　/　多人联网</small><h1>和朋友一起玩</h1><article><p>你的昵称</p><input id=nick maxlength=10 placeholder="输入昵称" value="'+esc(localStorage.spyPartyName||'')+'"><p>房间号</p><input id=code inputmode=numeric maxlength=4 value="'+esc(code)+'" placeholder="加入时填写 4 位数字">'+btn('加入房间','enter(false)')+btn('新建房间','enter(true)','alt')+'</article>'+(localStorage.spyPartyCode?btn('返回房间 '+esc(localStorage.spyPartyCode),'net(&quot;read&quot;)'):'')+'<p>每人使用自己的手机。房主建房后，其他人输入房间号。连续 6 小时无游戏操作后房间失效。</p>')
+}
+function enter(create){let nick=$('#nick').value.trim();if(!nick)return alert('请填写昵称');localStorage.spyPartyName=nick;net(create?'new':'join',null,$('#code').value.trim())}
+async function net(a,x,code=localStorage.spyPartyCode){
+if(busy){if(a!='read'&&busy==='read'){gen++;busy=false}else return}
+busy=a;let id=gen
+try{let res=await fetch('https://wfvuhgcgqdxncbvxcyyd.supabase.co/functions/v1/party-play',{method:'POST',headers:{apikey:'sb_publishable_8BHylyKfeQQrSngfULzZzQ_KF4uTUBo','Content-Type':'application/json'},body:JSON.stringify({token,a,x,code,nick:localStorage.spyPartyName,game:room?.game,seq:room?.seq}),signal:AbortSignal.timeout(9000)}),z=await res.json()
+if(id!==gen)return
+if(z.left||['请重新加入','房间不存在或已结束'].includes(z.error)&&a=='read'){delete localStorage.spyPartyCode;online();if(z.error)alert(z.error);return}
+if(z.error){if(a==='read'&&room){if($('#sync'))$('#sync').textContent='重连中…'}else alert(z.error);return}
+if($('#sync'))$('#sync').textContent='● 已连接'
+localStorage.spyPartyCode=z.code
+if(!room){clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)net('read')},2500)}
+if(JSON.stringify(room)!==JSON.stringify(z)){if(room?.phase!==z.phase||room?.game!==z.game)shown=false;room=z;paint()}
+}catch{if(id===gen){if($('#sync'))$('#sync').textContent='重连中…';if(a!='read'||!room)alert('网络异常，请检查连接后重试')}}
+finally{if(id===gen)busy=false}
+}
+const act=(title,a,x=null,c='go')=>btn(title,'net(&quot;'+a+'&quot;,'+x+')',c)
+function sure(a,x){if(confirm(a==='cast'?'确认投给 '+room.names[x]+'？本轮不可修改。':a==='kick'?'移除此玩家？':a==='reset'?'结束此局，全员返回准备区？':'关闭房间并让所有人退出？'))net(a,x)}
+function shareRoom(){let link=new URL('./',location.href).href+'?room='+room.code; navigator.clipboard.writeText(link).then(()=>alert('邀请链接已复制')).catch(()=>prompt('复制邀请链接',link))}
+function paint(){
+let r=room,{i,names,phase:p,out=[],tie,k,counts,ready,voted,roles}=r,N=j=>esc(names[j]),ids=names.map((_,j)=>j),live=ids.filter(j=>!out.includes(j)),me=!i,can=live.includes(i),h=row('<small>房间 <b>'+r.code+'</b> · '+N(i)+'</small>','<small id=sync>● 已连接</small>'),title=t=>'<h1>'+t+'</h1>',confirmBtn=(t,a,j,c='')=>btn(t,'sure(&quot;'+a+'&quot;,'+j+')',c)
+if(p==='wait'){
+let old=$('#spies')?.value
+h+=title('等待好友 · '+names.length+'/12')+row('<strong>'+r.code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<article>'+ids.map(j=>row(N(j)+(j===i?' · 我':''),!j?'<b>房主</b>':me?confirmBtn('移除','kick',j,'alt'):'')).join('')+'</article>'
+h+=me?row('卧底人数','<select id=spies>'+[1,2,3].filter(j=>j===1||j*3<=names.length).map(j=>'<option '+(j==old?'selected':'')+'>'+j+'</option>').join('')+'</select>')+(names.length>=4?act('开始发词','start',"+document.getElementById(&quot;spies&quot;).value"):'<p>至少 4 人才能开始</p>'): '<p>请等房主开始游戏</p>'+act('退出房间','leave',null,'alt')
+}else if(p==='end'){
+h+=title(r.win+'胜利！')+[0,1].map(j=>'<article><small>'+['平民','卧底'][j]+'</small><h2>'+r.words[j]+'</h2>'+ids.filter(t=>roles[t]===['平民','卧底'][j]).map(N).join('、')+'</article>').join('')+(me?act('再来一局 · 返回准备区','reset'):'<p>等待房主开启新一局</p>')
+}else{
+h+=title(p==='word'?'查看你的词':p==='poll'?'匿名投票':tie?'平票加赛':'第 '+r.round+' 轮发言')
+if(can)h+='<article>'+row(shown?'<strong>'+r.word+'</strong>':'我的词语　•••',btn(shown?'隐藏':'查看','shown=!shown;paint()',''))+'</article>'
+if(p==='word')h+=(ready.includes(i)?'<b>已确认</b>':shown?act('记住了，隐藏并准备','ready'):'<p>看词后请点击确认</p>')+'<p>等待看词 · '+ids.filter(j=>!ready.includes(j)).map(N).join('、')+'</p>'
+if(p==='talk'){
+let order=live.slice(live.indexOf(r.first)).concat(live.slice(0,live.indexOf(r.first)))
+h+='<article>'+(tie?'请并列玩家补充发言':'依次发言，每人一句')+'<h2>'+(tie||order).map(N).join(' → ')+'</h2></article>'+(me?act('开始匿名投票','vote'):'<p>等待房主开启投票</p>')
+}
+if(p==='poll')h+=!can?'<p>你已出局，可继续观战</p>':voted.includes(i)?'<b>已投票，等待其他人</b>':'<div class=grid>'+(tie||live).filter(j=>j!==i).map(j=>confirmBtn(N(j),'cast',j)).join('')+'</div>'
+if(p!=='word')h+='<article><small>玩家'+(counts?' · 上次得票':'')+'</small>'+ids.map(j=>row(N(j)+(j===i?' · 我':''),'<small>'+(roles[j]?'出局 · '+roles[j]:p==='poll'?voted.includes(j)?'已投':'待投':'在场')+(counts?'　'+counts[j]+' 票':'')+'</small>')).join('')+'</article>'
+if(me)h+=confirmBtn('结束本局','reset',0,'alt')
+}
+if(me)h+=confirmBtn('关闭房间','close',0,'alt')
+let y=scrollY;page(h);scrollTo(0,y)
+}
+document.addEventListener('visibilitychange',()=>{if(room){if(document.hidden){shown=false;paint()}else net('read')}})
+if(location.search.includes('room='))online();else lobby()
+
+</script></html>
