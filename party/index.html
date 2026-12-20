@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.0.2"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.0.3"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}dialog{background:#282140;border:1px solid #514567;color:white;border-radius:24px;width:min(90%,420px)}dialog::backdrop{background:#090617cf}progress{width:100%;accent-color:#c8ff67}em{font-style:normal;font-size:22px}footer{text-align:center;color:#ada2ca;font-size:13px;margin-top:24px}
 .picked{background:#d9fa74;color:#112233}main{overflow-wrap:anywhere}
@@ -180,7 +180,7 @@ function people(){
  const members=room.members,owner=members.find(m=>m.host),me=members.find(m=>m.me),wait=room.phase==='wait'
  const control=(title,a,m)=>btn(title,'manageMember(&quot;'+a+'&quot;,&quot;'+(m?.ref||'')+'&quot;)','personBtn')
  let h=row('<h2>房间 '+room.code+'</h2>',btn('关闭','closePeople()','alt'))
- h+=row('<small>'+room.names.length+' 人在场 · '+members.length+' 人入房</small>',btn('复制邀请链接','shareRoom()','personBtn'))
+ h+=row('<small>'+members.filter(m=>m.seat>=0).length+' 人在场 · '+members.length+' 人入房</small>',btn('复制邀请链接','shareRoom()','personBtn'))
  if(owner.offline){
  h+='<p>房主已离线。'+(owner.eligible?'在场成员可主动接管。':'心跳中断满 120 秒后可接管。')+'</p>'
  if(!me.away&&owner.eligible&&!me.host&&(me.seat>=0||members.every(m=>m.seat<0||m.eligible)))h+=control(me.seat<0?'接管并结束本局':'接管房主','takeover')
@@ -200,7 +200,7 @@ function people(){
  if(me.host){
  if(!wait)h+=control('强制结束本局','reset')
  h+=control('解散房间','close')
- }else if(wait||me.seat<0)h+=control('退出房间','leave')
+ }else if(wait||me.seat<0||(room.mode===3&&room.phase==="boom"))h+=control('退出房间','leave')
  const y=d.open?d.scrollTop:0;d.innerHTML=h;if(!d.open)d.showModal();d.scrollTop=y
 }
 function closePeople(){$('#peopleDlg').close()}
@@ -379,7 +379,7 @@ function roundSummary(r,m,local=false){
   const why=!won?'无人满足获胜条件，本题不判负。':(quiz?'投中最高票者获胜。':stylesM[r.real]+' · '+hintsM[r.real])+' 已投 '+r.submitted+' 人，'+lost+' 人落败。'
   return result('第 '+seq+' / '+total+' 题 · 匿名投票',mine,why,seq===total?'finish':'next',seq===total?'查看总排名':'下一题')
  }
- if(m===3&&p==='boom')return result('本轮输家',names[r.turn],'第 '+r.history.length+' 次猜数命中炸弹 '+r.history[0].x+'。','bomb','再来一轮')
+ if(m===3&&p==='boom')return result('本轮输家',names[r.turn],'第 '+r.history.length+' 次猜数命中炸弹 '+r.history[0].x+'。','bomb',r.members.filter(m=>!m.away).length<2?'回准备区等好友':'再来一轮')
  if(m===4&&(p==='hunt'||p==='final')&&!r.pending){
   if(p==='final'){
    const lost=r.log.map(e=>e.to)
@@ -388,7 +388,7 @@ function roundSummary(r,m,local=false){
   const hit=r.log.at(-1)
   if(hit)return result('本轮中招',names[hit.to],names[hit.from]+' 的指认已确认，禁忌词为「'+r.words[hit.to]+'」。','','',r.log.length)
  }
- if((m===9&&p==='blamed')||(m===10&&p==='landed'))return result(titles[m]+' · '+(r.lost.length?'本轮输家':'平局'),r.lost.length?list(r.lost):'无人落败',extraWhy(r),'start','再来一轮')
+ if((m===9&&p==='blamed')||(m===10&&p==='landed'))return result(titles[m]+' · '+(r.lost.length?'本轮输家':'平局'),r.lost.length?list(r.lost):'无人落败',extraWhy(r)+assistNote(r),'start','再来一轮')
  if(m===8&&p==='timed')return result('盲数心跳 · 本轮输家',list(r.lost),beatWhy(r),'start','再来一轮')
  if(m===7&&p==='parked')return result(parkTypes[r.rule]+' · 本轮输家',list(r.lost),parkWhy(r),'parkAgain','再来一轮')
  if(m===6&&p==='sold'){
@@ -420,6 +420,7 @@ function continueOutcome(){
  if(!room||!isOwner())return
  const a=o.summary.action
  if(a==='parkAgain')return net('start',room.rule)
+ if(a==='bomb'&&room.members.filter(m=>!m.away).length<2)return net('reset')
  if(a==='bomb'||a==='taboo')return net('start',a==='bomb'?bombMax:tabooLevel)
  return net(a)
 }
@@ -478,6 +479,17 @@ function online(m=0,joinOnly=false){
  page(h)
 }
 function enter(create){if(create&&localStorage.partyRoomV2&&!confirm('新建后，快捷入口将改为新房间。若要保留现有玩家，请点「返回房间」再切换游戏。仍要新建吗？'))return;let nick=$('#nick').value.trim();if(!nick)return alert('请填写昵称');localStorage.spyPartyName=nick;net(create?'new':'join',null,$('#code').value.trim())}
+async function saveRoomSetting(select){
+ const original=room.mode===3?bombMax:tabooLevel
+ if(busy&&busy!=='read'){select.value=original;return}
+ const controls=[select,...document.querySelectorAll('main button.go')]
+ controls.forEach(c=>c.disabled=true)
+ try{await net('configure',+select.value)}
+ finally{
+  if(select.isConnected)select.value=room?.settingValue??original
+  controls.forEach(c=>c.disabled=false)
+ }
+}
 async function net(a,x,code=localStorage.partyRoomV2){
 if(busy){if(a!='read'&&busy==='read'){gen++;busy=false}else return}
 busy=a;let id=gen
@@ -495,6 +507,8 @@ if($('#sync'))$('#sync').textContent='● 已连接'
  if(!room||room.seq!==z.seq||room.game!==z.game||room.mode!==6){lot=-1;offer=15}
  }
  setMode(z.mode)
+ if(z.mode===3)bombMax=z.settingValue??bombMax
+ if(z.mode===4)tabooLevel=z.settingValue??z.level??tabooLevel
 clearInvite()
 localStorage.partyRoomV2=z.code
 if(!room){clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)net('read')},1500)}
@@ -504,7 +518,12 @@ if(auction&&room?.phase==='sealed'&&z.phase==='sealed'&&z.i>=0&&room.count!==z.c
 }
 if(JSON.stringify(room)!==JSON.stringify(z)){
  if(room&&z.members&&JSON.stringify({...room,members:null})===JSON.stringify({...z,members:null})){
- room=z;let bar=$('#peopleBar');if(bar)bar.outerHTML=roomStrip();if($('#peopleDlg')?.open)people();return
+ room=z
+ if(z.mode===3&&z.phase==='boom'){
+  bombUI();updateOutcome()
+  if($('#outcome')?.open)showOutcome()
+ }
+ let bar=$('#peopleBar');if(bar)bar.outerHTML=roomStrip();if($('#peopleDlg')?.open)people();return
  }
  if(room?.phase!==z.phase||room?.game!==z.game){shown=false;choices={};scrollTo(0,0)}room=z;paint();if($('#peopleDlg')?.open)people()}
 }catch{if(id===gen){if($('#sync'))$('#sync').textContent='重连中…';if(a!='read'||!room)alert('网络异常，请检查连接后重试')}}
@@ -526,7 +545,7 @@ function tabooUI(){
  const ids=names.map((_,j)=>j),N=j=>esc(names[j]),hit=j=>log.some(e=>e.to===j),score=j=>log.filter(e=>e.from===j).length
  const alive=ids.filter(j=>!hit(j)),cmd=(t,a,x=0)=>btn(t,'sure(&quot;'+a+'&quot;,'+x+')','alt')
  const levels=['轻松 · 日常话题','标准 · 口头禅','困难 · 高频字']
- const startPanel=()=>row('词库', '<select onchange="tabooLevel=+this.value">'+levels.map((t,j)=>'<option value="'+j+'" '+(j===tabooLevel?'selected':'')+'>'+t+'</option>').join('')+'</select>')+(names.length<3?'<p>至少 3 人才能开始</p>':act(done?'换词再来一局':'分发禁忌词','start','tabooLevel'))
+ const startPanel=()=>row('词库', '<select onchange="saveRoomSetting(this)">'+levels.map((t,j)=>'<option value="'+j+'" '+(j===tabooLevel?'selected':'')+'>'+t+'</option>').join('')+'</select>')+(names.length<3?'<p>至少 3 人才能开始</p>':act(done?'换词再来一局':'分发禁忌词','start','tabooLevel'))
  let h=row('<small>禁忌词挑战 · '+code+' · '+N(i)+'</small>','<small id=sync>● 已连接</small>')
  if(phase==='wait'){
   h+='<h1>等待好友 · '+names.length+'/12</h1>'+row('<strong>'+code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<article>'+ids.map(j=>row(N(j)+(j===i?' · 我':''),isSeatHost(j)?'<b>房主</b>':host?cmd('移除','kick',j):'')).join('')+'</article><p>你能看见所有人的禁忌词，唯独看不见自己的。谁能坚持到最后？</p>'
@@ -755,7 +774,11 @@ const duelText=[
 function extraRules(){
  modal(titles[extraMode]+' · 玩法','<p>'+duelText[extraMode-9]+'</p>'+(extraMode===9?
  '<p>3～12 人。可以谈判、结盟，也可以临时改变主意。不能选自己。全员锁定后只公布每人的收锅数、保护数和剩余锅数，不公开谁选了谁。</p><p>例如收到 3 口锅和 1 份保护，剩 2 口。最多者并列同输，全部抵消则平局。</p>':
- '<p>2～12 人，同舱出发。起始 1 分，安全前进可升到 2、4、7、12 分。每站只抽一次，全舱共用结果，爆炸概率依次是 12%、25%、45%、70%。</p><p>先撤离，再判定爆炸。到达 12 分自动撤离。撤离后可以继续观战、劝说。最低分并列同输，全员同分安全撤离算平局，全员爆炸则全输。</p>')+'<p>提交后不可更改。有人掉线可重进房间，房主也可放弃本轮返回准备区。</p>')
+ '<p>2～12 人，同舱出发。起始 1 分，安全前进可升到 2、4、7、12 分。每站只抽一次，全舱共用结果，爆炸概率依次是 12%、25%、45%、70%。</p><p>先撤离，再判定爆炸。到达 12 分自动撤离。撤离后可以继续观战、劝说。最低分并列同输，全员同分安全撤离算平局，全员爆炸则全输。</p>')+'<p>提交后不可更改。'+(extraMode===9?'开局满 45 秒，房主可为未提交者随机甩锅和保护，正常参与结算。':'每站满 45 秒，房主可让未提交者按本站分数安全撤离。')+'操作需确认，结果会标注代选。</p>')
+}
+function assistNote(r){
+ const ids=r.auto??r.journey?.flatMap(e=>e.auto||[])??[]
+ return ids.length?' '+(r.auto?'随机代选':'代撤离')+' · '+ids.map(j=>r.names[j]).join('、'):''
 }
 function extraWhy(r){
  if(r.netHits)return r.lost.length?'最多剩 '+Math.max(...r.netHits)+' 口锅，已扣除保护。':'所有锅都被保护抵消了。'
@@ -763,17 +786,23 @@ function extraWhy(r){
 }
 function flightLog(r){
  return r.journey.slice().reverse().map((e,k)=>'<article class="duelLog"><b>第 '+(r.journey.length-k)+' 站 · '+(e.boom?'爆炸':e.stay.length?'安全通过':'全部撤离')+'</b>'+
- [e.leave,e.stay].map((ids,i)=>ids.length?'<p>'+ids.map(j=>esc(r.names[j])).join('、')+' · '+(i?e.boom?'爆炸归零':e.next===12?'到达终点 12 分':'升至 '+e.next+' 分':e.value+' 分撤离')+'</p>':'').join('')+'</article>').join('')
+ [e.leave,e.stay].map((ids,i)=>ids.length?'<p>'+ids.map(j=>esc(r.names[j])+(e.auto?.includes(j)?'（代撤离）':'')).join('、')+' · '+(i?e.boom?'爆炸归零':e.next===12?'到达终点 12 分':'升至 '+e.next+' 分':e.value+' 分撤离')+'</p>':'').join('')+'</article>').join('')
 }
 function extraBoard(r,m){
  return '<div class="duelBox '+(m===10?'space':'')+'">'+(r.lost.length?'本轮输家':'本轮平局')+'<h2>'+(r.lost.map(j=>esc(r.names[j])).join('、')||'无人落败')+'</h2><p>'+extraWhy(r)+'</p></div><article class="duelLog">'+
- r.names.map((v,j)=>row('<span class="'+(r.lost.includes(j)?'fail':'')+'">'+esc(v)+'</span>',m===9?'<b>收锅 '+r.hits[j]+' · 保护 '+r.guards[j]+' · 剩 '+r.netHits[j]+'</b>':'<b>'+r.scores[j]+' 分</b>')).join('')+'</article>'+(m===10?flightLog(r):'')
+ r.names.map((v,j)=>row('<span class="'+(r.lost.includes(j)?'fail':'')+'">'+esc(v)+(r.auto?.includes(j)?'（代选）':'')+'</span>',m===9?'<b>收锅 '+r.hits[j]+' · 保护 '+r.guards[j]+' · 剩 '+r.netHits[j]+'</b>':'<b>'+r.scores[j]+' 分</b>')).join('')+'</article>'+(m===10?flightLog(r):'')
 }
 function aimPick(j){
  if(room.phase!=='aim'||room.done)return
  if(choices.hit==null||choices.hit===j){choices={hit:choices.hit===j?null:j}}
  else choices.guard=choices.guard===j?null:j
  extraUI()
+}
+function assistRound(){
+ if(!room?.canAssist||!isOwner())return
+ const who=room.pending.map(j=>room.names[j]).join('、')
+ const tip=room.mode===9?'随机选定甩锅和保护对象':'按当前 '+room.value+' 分撤离'
+ if(confirm('确认替尚未提交的玩家（'+who+'）'+tip+'？已提交的选择会保留。'))net('assist')
 }
 function extraUI(){
  const r=room,{names,i,phase,code,mode:m}=r,host=isOwner(),N=j=>esc(names[j]),cmd=(t,a,j=0)=>btn(t,'sure(&quot;'+a+'&quot;,'+j+')','alt')
@@ -798,6 +827,7 @@ function extraUI(){
    h+=safe?'<p>你已安全，可以继续观战。</p>':r.done?'<p>已锁定，等待其他玩家。</p>':'<div class="duelActions">'+act('撤离 · 保住 '+r.value+' 分','fly',false,'safe')+act('继续 · 冲 '+r.next+' 分','fly',true,'risk')+'</div><small>一键锁定，全员决定后统一揭晓。最低分输。</small>'
   }
   h+='<p>等待 '+r.pending.map(N).join('、')+'</p>'
+  if(host)h+=r.canAssist?btn(m===9?'为未提交者随机代选':'让未提交者安全撤离','assistRound()','wide'):'<small>'+(m===9?'开局满 45 秒可为未提交者随机代选':'本站满 45 秒可让未提交者安全撤离')+'</small>'
   if(m===10)h+=flightLog(r)
  }
  if(host)h+=(phase==='wait'?'':cmd(r.lost?'返回准备区':'放弃本轮','reset'))+cmd('解散房间','close')
@@ -909,7 +939,8 @@ function bombUI(){
  h+='<p>下一位 · '+N((turn+1)%names.length)+'</p>'
  }
  if(phase!=='play'){
- h+=host?row('数字范围','<select onchange="bombMax=+this.value">'+[50,100,500].map(v=>'<option value="'+v+'" '+(bombMax===v?'selected':'')+'>1～'+v+'</option>').join('')+'</select>')+(names.length>=2?act(boom?'再来一局':'开始游戏','start','bombMax'):'<p>至少 2 人即可开始</p>'):'<p>等待房主开局</p>'+act('退出房间','leave',null,'alt')
+ const active=room.members.filter(m=>!m.away).length
+ h+=host?row('数字范围','<select onchange="saveRoomSetting(this)">'+[50,100,500].map(v=>'<option value="'+v+'" '+(bombMax===v?'selected':'')+'>1～'+v+'</option>').join('')+'</select>')+(active>=2?act(boom?'再来一局':'开始游戏','start','bombMax'):'<p>至少 2 人即可开始</p>'):'<p>等待房主开局</p>'+act('退出房间','leave',null,'alt')
  }
  if(host)h+=(phase!=='wait'?cmd(boom?'返回准备区':'放弃本局','reset'):'')+cmd('解散房间','close')
  if(log.length)h+='<article><h2>猜数记录</h2>'+log.map((e,j)=>row('<small>'+ (log.length-j)+' · '+N(e.i)+'</small>','<b>'+e.x+' · '+e.hint+'</b>')).join('')+'</article>'
