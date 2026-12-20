@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="2.1.0"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="2.2.0"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}dialog{background:#282140;border:1px solid #514567;color:white;border-radius:24px;width:min(90%,420px)}dialog::backdrop{background:#090617cf}progress{width:100%;accent-color:#c8ff67}em{font-style:normal;font-size:22px}footer{text-align:center;color:#ada2ca;font-size:13px;margin-top:24px}
 .picked{background:#d9fa74;color:#112233}main{overflow-wrap:anywhere}
@@ -13,7 +13,7 @@ main:has(.hall){padding-bottom:env(safe-area-inset-bottom)}.hall header{gap:7px;
 @media(max-width:365px){.hall header span{font-size:14px}.hall header button{padding:7px}.tiles{gap:8px}}
 @media(max-height:640px){.hall header{margin-bottom:6px}.tiles{margin-top:7px;gap:7px}.tiles svg{height:42%}main:has(.hall){padding:9px 12px}}
 @media(orientation:landscape) and (max-height:540px){main:has(.hall){max-width:870px}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.tiles>*{height:calc((100svh - 132px)/2)}}
-.blast{text-align:center;background:linear-gradient(120deg,#d34247,#9c265a);overflow-wrap:anywhere}.blast.safe{background:linear-gradient(125deg,#7340dd,#40218a)}.blast h1{font-size:clamp(38px,10vw,52px);margin:10px 0;color:#ffeb93;font-variant-numeric:tabular-nums}#guess{margin-top:12px;font-size:22px;text-align:center}@media(prefers-reduced-motion:no-preference){.blast:not(.safe){animation:popBomb .48s ease-out}@keyframes popBomb{0%{transform:scale(.72) rotate(-6deg)}65%{transform:scale(1.04)}}}.roomBar{margin:12px 0;padding:9px 11px;border-radius:16px;background:#30274c;font-size:14px}.roomBar button,.switchGame{padding:9px 12px;font-size:14px;background:#d9fa74;color:#19152c}.roomBar button:first-child{background:transparent;color:#d9fa74;border:0;padding:6px}.pickGame{display:block;width:100%;margin:9px 0;background:#503596}header .switchGame{white-space:nowrap}@media(max-width:370px){header button.alt,header .switchGame{font-size:13px;padding:7px}} .tabHero{background:linear-gradient(130deg,#2461c3,#42249b);margin:14px 0;overflow-wrap:anywhere;padding:18px}.tabHero h2{font-size:28px;margin:7px 0}.tagGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}.tagGrid article{padding:13px;margin:0;border-radius:18px;overflow-wrap:anywhere}.tagGrid h2{font-size:22px;color:#ffe185}.tagBtn,.yesTag{background:#d9fa74;color:#18132c;padding:10px 14px}.tagBtn{width:100%;margin-top:4px}.tagNotice{border:2px solid #ffd56c;overflow-wrap:anywhere}.tagNotice button{flex:1}#panel{max-height:88dvh;overflow:auto}</style><dialog id=missionRules><h2>秘密任务 · 玩法</h2><p>① 3～12 人，房主分发任务。每个人都有一位不同的目标人物，只有你能看到自己的任务。</p><p>② 在聊天中自然引导目标完成指定行为，不要直接出示任务或强迫对方。完成后悄悄点「我完成了」。</p><p>③ 房主揭晓后，大家给其他人的申报匿名投票。严格超过其他玩家的一半认可才得分。4 人局需 2 票，5 人局需 3 票。</p><p>④ 轻松任务 1 分，挑战任务 2 分。最高分获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">明白了</button></dialog><dialog id=qRules><h2>默契大考验</h2><p>每题猜一猜，全场最多人会选谁？可以投自己，提交后不能更改。</p><p>全员提交后公开票数，不展示谁投给谁。投中最高票者得 1 分，并列最高也算。若每人最多只得一票，无人加分。</p><p>至少 3 人投票后房主可提前揭晓。未投票者该题不得分。累计得分最高者获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">我知道了</button></dialog><main></main><dialog id="panel"></dialog><dialog><h2>谁是卧底 · 玩法</h2><p>① 联网时各自在手机看词，单机时按座位传手机，记住自己的词。多数人拿到同一个词，卧底拿到一个相似的词。没人知道自己的身份。</p><p>② 从指定玩家开始顺时针发言，每人一句，不能直接说出词语，也不能重复别人的描述。</p><p>③ 存活玩家同时指认，每人一票，不能投自己。联网时在手机投票，单机时录入票数，最高票出局。平票者补充发言，全员在并列者中重投。</p><p>④ 卧底全部出局，平民胜。卧底人数达到或超过平民，卧底胜。每轮出局只公开身份，结束再揭词。</p><button class=go onclick="this.parentNode.close()">知道了</button></dialog>
+.blast{text-align:center;background:linear-gradient(120deg,#d34247,#9c265a);overflow-wrap:anywhere}.blast.safe{background:linear-gradient(125deg,#7340dd,#40218a)}.blast h1{font-size:clamp(38px,10vw,52px);margin:10px 0;color:#ffeb93;font-variant-numeric:tabular-nums}#guess{margin-top:12px;font-size:22px;text-align:center}@media(prefers-reduced-motion:no-preference){.blast:not(.safe){animation:popBomb .48s ease-out}@keyframes popBomb{0%{transform:scale(.72) rotate(-6deg)}65%{transform:scale(1.04)}}}.roomBar{margin:12px 0;padding:9px 11px;border-radius:16px;background:#30274c;font-size:14px}.roomBar button,.switchGame{padding:9px 12px;font-size:14px;background:#d9fa74;color:#19152c}.roomBar button:first-child{background:transparent;color:#d9fa74;border:0;padding:6px}.pickGame{display:block;width:100%;margin:9px 0;background:#503596}header .switchGame{white-space:nowrap}@media(max-width:370px){header button.alt,header .switchGame{font-size:13px;padding:7px}} .tabHero{background:linear-gradient(130deg,#2461c3,#42249b);margin:14px 0;overflow-wrap:anywhere;padding:18px}.tabHero h2{font-size:28px;margin:7px 0}.tagGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}.tagGrid article{padding:13px;margin:0;border-radius:18px;overflow-wrap:anywhere}.tagGrid h2{font-size:22px;color:#ffe185}.tagBtn,.yesTag{background:#d9fa74;color:#18132c;padding:10px 14px}.tagBtn{width:100%;margin-top:4px}.tagNotice{border:2px solid #ffd56c;overflow-wrap:anywhere}.tagNotice button{flex:1}#panel{max-height:88dvh;overflow:auto}#peopleBar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;padding:10px 12px;margin:-15px 0 14px;background:#30274c}#peopleBar span{text-overflow:ellipsis;overflow:hidden;white-space:nowrap}#peopleBar b{white-space:nowrap}#peopleDlg{max-height:85dvh;overflow:auto;text-align:left}#peopleDlg p{font-size:13px;margin:9px 0}.memberLine{border-top:1px solid #ffffff24;padding:9px 0;margin:0}.memberLine div:first-child{overflow-wrap:anywhere}.memberLine div:last-child{flex-shrink:0}.personBtn{font-size:13px;padding:10px;margin:3px 2px;border-radius:11px}.gone{color:#ffae86}</style><dialog id="peopleDlg"></dialog><dialog id=missionRules><h2>秘密任务 · 玩法</h2><p>① 3～12 人，房主分发任务。每个人都有一位不同的目标人物，只有你能看到自己的任务。</p><p>② 在聊天中自然引导目标完成指定行为，不要直接出示任务或强迫对方。完成后悄悄点「我完成了」。</p><p>③ 房主揭晓后，大家给其他人的申报匿名投票。严格超过其他玩家的一半认可才得分。4 人局需 2 票，5 人局需 3 票。</p><p>④ 轻松任务 1 分，挑战任务 2 分。最高分获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">明白了</button></dialog><dialog id=qRules><h2>默契大考验</h2><p>每题猜一猜，全场最多人会选谁？可以投自己，提交后不能更改。</p><p>全员提交后公开票数，不展示谁投给谁。投中最高票者得 1 分，并列最高也算。若每人最多只得一票，无人加分。</p><p>至少 3 人投票后房主可提前揭晓。未投票者该题不得分。累计得分最高者获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">我知道了</button></dialog><main></main><dialog id="panel"></dialog><dialog><h2>谁是卧底 · 玩法</h2><p>① 联网时各自在手机看词，单机时按座位传手机，记住自己的词。多数人拿到同一个词，卧底拿到一个相似的词。没人知道自己的身份。</p><p>② 从指定玩家开始顺时针发言，每人一句，不能直接说出词语，也不能重复别人的描述。</p><p>③ 存活玩家同时指认，每人一票，不能投自己。联网时在手机投票，单机时录入票数，最高票出局。平票者补充发言，全员在并列者中重投。</p><p>④ 卧底全部出局，平民胜。卧底人数达到或超过平民，卧底胜。每轮出局只公开身份，结束再揭词。</p><button class=go onclick="this.parentNode.close()">知道了</button></dialog>
 <script>
 const $=s=>document.querySelector(s),key='partySpy1',bank={
 '美食':'可乐/雪碧 饺子/馄饨 火锅/串串 豆浆/牛奶 西瓜/哈密瓜 烧烤/铁板烧 拉面/刀削面 酸奶/奶昔 馒头/花卷 汉堡/三明治 榴莲/菠萝蜜 大闸蟹/小龙虾 奶茶/咖啡 蛋挞/泡芙 麻辣烫/冒菜 红烧肉/回锅肉 烤鸭/烧鹅 葡萄/提子',
@@ -23,7 +23,70 @@ const $=s=>document.querySelector(s),key='partySpy1',bank={
 let s={},draft=[],random=n=>Math.floor(Math.random()*n),pick=a=>a[random(a.length)],esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),btn=(t,f,c='go')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',row=(a,b)=>'<section>'+a+b+'</section>',name=i=>esc(s.names[i]),all=()=>s.names.map((_,i)=>i),live=()=>all().filter(i=>!s.out.includes(i)),role=i=>s.spies.includes(i)?'卧底':'平民'
 try{s=JSON.parse(localStorage.getItem(key))||{}}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
-function page(html,home=false){$('main').innerHTML='<header>'+(home?'<span><b>✦</b> 微醺派对</span><i>游戏大厅</i>':btn('‹ 大厅','lobby()','alt')+(unified&&room?.i===0?btn('切换游戏','picker()','switchGame'):'')+btn('玩法说明','rules()','alt'))+'</header>'+html;scrollTo(0,0)}
+
+function isOwner(){return room?.isHost??(room?.i===0)}
+function isSeatHost(j){return j===(room.host??0)}
+function rosterStatus(m){
+ const state=m.away?(m.seat<0?'已离席':'下局离席'):m.seat<0?'观战 · 下局加入':''
+ return [m.host?'房主':'',state,m.offline?'离线':'在线'].filter(Boolean).join(' · ')
+}
+function roomStrip(){
+ if(!unified||!room?.members)return ''
+ const members=room.members,owner=members.find(m=>m.host),me=members.find(m=>m.me)
+ const missing=members.filter(m=>m.offline).length
+ const tip=owner.offline?(owner.eligible?'房主离线 · 查看接管':'房主离线 · 等待接管'):me.away?'已申请离席':missing?missing+' 人离线':'房主 '+esc(owner.name)
+ return '<button id="peopleBar" onclick="people()"><b>房间管理 · '+members.length+'/12</b><span>'+tip+' ›</span></button>'
+}
+function people(){
+ let d=$('#peopleDlg')
+ if(!d||!room?.members)return
+ const members=room.members,owner=members.find(m=>m.host),me=members.find(m=>m.me),wait=room.phase==='wait'
+ const control=(title,a,m)=>btn(title,'manageMember(&quot;'+a+'&quot;,&quot;'+(m?.ref||'')+'&quot;)','personBtn')
+ let h=row('<h2>房间 '+room.code+'</h2>',btn('关闭','closePeople()','alt'))
+ h+=row('<small>'+room.names.length+' 人在场 · '+members.length+' 人入房</small>',btn('复制邀请链接','shareRoom()','personBtn'))
+ if(owner.offline){
+ h+='<p>房主已离线。'+(owner.eligible?'在场成员可主动接管。':'心跳中断满 120 秒后可接管。')+'</p>'
+ if(!me.away&&owner.eligible&&!me.host&&(me.seat>=0||members.every(m=>m.seat<0||m.eligible)))h+=control(me.seat<0?'接管并结束本局':'接管房主','takeover')
+ }
+ if(me.host)h+='<p>临时离席前请先转让房主。转让不会交换座位。</p>'
+ else h+=control(me.away?'我要归队':wait||me.seat<0?'临时离席':'下一局离席','away')
+ h+='<p>离席保留名额。本局名单固定，下一局只安排未离席成员。离线 90 秒后显示提醒。</p>'
+ for(let m of members){
+ let actions=''
+ if(me.host&&!m.me){
+ if(m.seat>=0&&!m.away&&!m.offline)actions+=control('转让', 'transfer',m)
+ if(m.offline&&!m.away)actions+=control('暂停','bench',m)
+ if(wait||m.seat<0)actions+=control('移除','remove',m)
+ }
+ h+='<section class="memberLine"><div>'+esc(m.name)+(m.me?'（我）':'')+'<br><small class="'+(m.offline?'gone':'')+'">'+rosterStatus(m)+'</small></div><div>'+actions+'</div></section>'
+ }
+ if(me.host){
+ if(!wait)h+=control('强制结束本局','reset')
+ h+=control('解散房间','close')
+ }else if(wait||me.seat<0)h+=control('退出房间','leave')
+ const y=d.open?d.scrollTop:0;d.innerHTML=h;if(!d.open)d.showModal();d.scrollTop=y
+}
+function closePeople(){$('#peopleDlg').close()}
+function manageMember(a,ref){
+ const m=room.members.find(t=>t.ref===ref),me=room.members.find(t=>t.me),n=m?.name
+ let prompts={transfer:'把房主权限交给 '+n+'？你将保留自己的座位。',bench:'让 '+n+' 暂停参加下一局？本人可主动归队。',remove:'将 '+n+' 移出房间？',away:me.away?'确认归队？本局进行中时将从下局加入。':'保留名额并暂停参加下一局？若正在游戏，本局仍需完成操作。',takeover:me.seat<0?'全体在场成员已离线。接管将结束本局，返回准备区。确认？':'确认接管房主权限并继续本局？',reset:'结束本局并清除本局进度？全员保留在房间内。',close:'解散整个房间，所有人退出？',leave:'退出并释放自己的名额？'}
+ if(!confirm(prompts[a]))return
+ closePeople()
+ net(a,a==='away'?!me.away:a==='takeover'&&me.seat<0?'reset':ref)
+}
+function watchUI(){
+ const {members,mode,code,phase,names,watch:w}=room,me=members.find(m=>m.me)
+ let h=row('<small>'+titles[mode]+' · '+code+'</small>','<small id=sync>● 已连接</small>')
+ h+='<h1>'+(me.away?'暂时离席':'观战中')+'</h1><article><h2>'+({wait:'准备中',talk:'自由发言',word:'查看词语',poll:'投票中',play:'猜数中',run:'任务进行中',review:'任务评审',choose:'答题中',result:'本题揭晓',hunt:'挑战中'}[phase]||'本局已结束')+'</h2>'
+ if(w?.lo)h+='<p>范围 '+w.lo+'～'+w.hi+' · '+esc(names[w.turn])+(phase==='boom'?' 猜中了 '+w.last.x:' 正在猜数')+'</p>'
+ if(w?.round)h+='<p>第 '+w.round+' 轮 · 剩余 '+w.remaining+' 人</p>'
+ if(w?.total)h+='<p>第 '+w.seq+'/'+w.total+' 题 · 已投 '+w.submitted+' 票</p>'
+ if(w?.left)h+='<p>还有 '+w.left+' 人没中招</p>'
+ h+='<p>'+names.map(esc).join('、')+'</p></article>'+(me.away?act('我要归队','away',false):'<p>下一局自动加入，无需重新输入房间号。</p>')+btn('退出房间','manageMember(&quot;leave&quot;)','alt')
+ page(h)
+}
+
+function page(html,home=false){$('main').innerHTML='<header>'+(home?'<span><b>✦</b> 微醺派对</span><i>游戏大厅</i>':btn('‹ 大厅','lobby()','alt')+(unified&&room&&isOwner()?btn('切换游戏','picker()','switchGame'):'')+btn('玩法说明','rules()','alt'))+'</header>'+roomStrip()+html;scrollTo(0,0)}
 function rules(){if(taboo)return tabooRules();if(bomb)return modal("数字炸弹 · 玩法","<p>房主选择范围，系统随机埋下一个数字并抽取首位玩家。之后按入座顺序轮流猜，每次只能猜当前范围内的整数，包含两端。</p><p>猜小了就提高下限，猜大了就降低上限。例如范围为 1～100，猜 40 小了，下次只能猜 41～100。</p><p>猜中即引爆，所有人同时看到结果。只剩一个数也要由下一位确认。房主可以直接再来一局。</p>");$(quiz?'#qRules':mission?'#missionRules':'dialog:not([id])').showModal()}
 function art(){return '<svg viewBox="0 0 320 200"><g fill="#d9fa74"><path id="star" d="M35 25l5 16 15 5-15 5-5 16-5-16-15-5 15-5z"/><use href="#star" transform="translate(255 95) scale(.7)"/></g><g transform="rotate(14 220 100)"><rect x="154" y="17" width="114" height="163" rx="17" fill="#ffabc9" stroke="#24163e" stroke-width="5"/><text x="210" y="129" text-anchor="middle" font-size="90" font-weight="1000" fill="#31194a">?</text></g><g transform="rotate(-12 125 100)" stroke="#201636" stroke-width="5"><rect x="62" y="15" width="126" height="170" rx="17" fill="#fff4ce"/><path fill="#302449" d="M76 177q44-100 98 0Z"/><circle cx="125" cy="102" r="39" fill="#fac295"/><path d="M83 93h84q-5 37-42 13-37 24-42-13M90 75l13-41 22 6 22-6 13 41Z" fill="#251b40"/><path d="M96 59h58" stroke="#be92ff" stroke-width="9"/><path d="M75 77h100" stroke-width="12" stroke-linecap="round"/><path d="M101 98h8m31 0h8" stroke="white"/></g></svg>'}
 const homeURL='https://winterous-bot.github.io/poker-chip-manager/party/'
@@ -96,11 +159,12 @@ function roomBar(){
 }
 function picker(){
  let r=room
- if(!r||!unified||r.i!==0)return
- modal('切换游戏','<p>保留房间 '+r.code+' 和 '+r.names.length+' 位玩家。切换后全员进入新游戏准备区，当前进度会清除。</p>'+titles.map((t,j)=>j===r.mode?'<p>正在玩 · '+t+'</p>':btn(t+'　'+(r.names.length<minimum[j]?'还差 '+(minimum[j]-r.names.length)+' 人':'可开局'),'changeMode('+j+')','pickGame')).join(''))
+ if(!r||!unified||!isOwner())return
+ const nextCount=r.members?.filter(m=>!m.away).length??r.names.length
+ modal('切换游戏','<p>保留房间 '+r.code+' 和 '+(r.members?.length??r.names.length)+' 位玩家。切换后全员进入新游戏准备区，当前进度会清除。</p>'+titles.map((t,j)=>j===r.mode?'<p>正在玩 · '+t+'</p>':btn(t+'　'+(nextCount<minimum[j]?'还差 '+(minimum[j]-nextCount)+' 人':'可开局'),'changeMode('+j+')','pickGame')).join(''))
 }
 function changeMode(m){
- if(!room||room.i!==0||busy&&busy!=='read')return
+ if(!room||!isOwner()||busy&&busy!=='read')return
  if(!confirm('结束当前游戏，带全员切换到「'+titles[m]+'」？'))return
  dismiss();net('switch',m)
 }
@@ -112,7 +176,7 @@ function online(m=false,legacy=false,joinOnly=false){
  let h='<small>'+(unified?'统一房间':'旧版房间')+' · 多人联网</small><h1>'+(joinOnly?'加入好友房间':titles[modeId()])+'</h1>'
  if(saved)h+=btn('返回房间 '+esc(saved),'net(&quot;read&quot;)')
  h+='<article><p>你的昵称</p><input id=nick maxlength=10 placeholder="输入昵称" value="'+esc(localStorage.spyPartyName||'')+'"><p>房间号</p><input id=code inputmode=numeric maxlength=4 value="'+esc(code)+'" placeholder="加入时填写 4 位数字">'+btn('加入房间','enter(false)')+(unified&&!joinOnly?btn('新建统一房间','enter(true)','alt'):'')+'</article>'
- h+=unified?'<p>房主可随时切换游戏，全员沿用同一个房间号。连续 6 小时无操作，房间自动失效。</p>':'<p>旧房间仅支持原游戏。要使用全员切换，请回大厅新建统一房间。</p>'
+ h+=unified?'<p>中途加入先观战，下一局自动入场。点「房间管理」可离席或转让房主。连续 6 小时无操作，房间自动失效。</p>':'<p>旧房间仅支持原游戏。要使用全员切换，请回大厅新建统一房间。</p>'
  if(unified&&!joinOnly&&!taboo)h+=btn('进入旧版房间','online('+modeId()+',true)','alt')
  page(h)
 }
@@ -135,7 +199,11 @@ if(unified){
 clearInvite()
 localStorage[roomKey()]=z.code
 if(!room){clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)net('read')},unified||bomb?1500:2500)}
-if(JSON.stringify(room)!==JSON.stringify(z)){if(room?.phase!==z.phase||room?.game!==z.game){shown=false;choices={};scrollTo(0,0)}room=z;paint()}
+if(JSON.stringify(room)!==JSON.stringify(z)){
+ if(unified&&room&&z.members&&JSON.stringify({...room,members:null})===JSON.stringify({...z,members:null})){
+ room=z;let bar=$('#peopleBar');if(bar)bar.outerHTML=roomStrip();if($('#peopleDlg')?.open)people();return
+ }
+ if(room?.phase!==z.phase||room?.game!==z.game){shown=false;choices={};scrollTo(0,0)}room=z;paint();if($('#peopleDlg')?.open)people()}
 }catch{if(id===gen){if($('#sync'))$('#sync').textContent='重连中…';if(a!='read'||!room)alert('网络异常，请检查连接后重试')}}
 finally{if(id===gen)busy=false}
 }
@@ -151,14 +219,14 @@ function tagPlayer(j){
 }
 function finishTaboo(){if(confirm('现在结束并向所有人揭晓全部禁忌词？'))net('finish')}
 function tabooUI(){
- const {names,i,code,phase,words,log=[],pending:p}=room,host=i===0,done=phase==='final'
+ const {names,i,code,phase,words,log=[],pending:p}=room,host=isOwner(),done=phase==='final'
  const ids=names.map((_,j)=>j),N=j=>esc(names[j]),hit=j=>log.some(e=>e.to===j),score=j=>log.filter(e=>e.from===j).length
  const alive=ids.filter(j=>!hit(j)),cmd=(t,a,x=0)=>btn(t,'sure(&quot;'+a+'&quot;,'+x+')','alt')
  const levels=['轻松 · 日常话题','标准 · 口头禅','困难 · 高频字']
  const startPanel=()=>row('词库', '<select onchange="tabooLevel=+this.value">'+levels.map((t,j)=>'<option value="'+j+'" '+(j===tabooLevel?'selected':'')+'>'+t+'</option>').join('')+'</select>')+(names.length<3?'<p>至少 3 人才能开始</p>':act(done?'换词再来一局':'分发禁忌词','start','tabooLevel'))
  let h=row('<small>禁忌词挑战 · '+code+' · '+N(i)+'</small>','<small id=sync>● 已连接</small>')
  if(phase==='wait'){
-  h+='<h1>等待好友 · '+names.length+'/12</h1>'+row('<strong>'+code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<article>'+ids.map(j=>row(N(j)+(j===i?' · 我':''),!j?'<b>房主</b>':host?cmd('移除','kick',j):'')).join('')+'</article><p>你能看见所有人的禁忌词，唯独看不见自己的。谁能坚持到最后？</p>'
+  h+='<h1>等待好友 · '+names.length+'/12</h1>'+row('<strong>'+code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<article>'+ids.map(j=>row(N(j)+(j===i?' · 我':''),isSeatHost(j)?'<b>房主</b>':host?cmd('移除','kick',j):'')).join('')+'</article><p>你能看见所有人的禁忌词，唯独看不见自己的。谁能坚持到最后？</p>'
   h+=host?startPanel():'<p>等待房主发词</p>'+act('退出房间','leave',null,'alt')
  }else{
   if(done){
@@ -176,11 +244,11 @@ function tabooUI(){
  let y=scrollY;page(h);if(!p&&!done)scrollTo(0,y)
 }
 
-function paint(){if(taboo)return tabooUI();if(bomb)return bombUI();if(quiz)return quizUI();if(mission)return missionUI();
-let r=room,{i,names,phase:p,out=[],tie,k,counts,ready,voted,roles}=r,N=j=>esc(names[j]),ids=names.map((_,j)=>j),live=ids.filter(j=>!out.includes(j)),me=!i,can=live.includes(i),h=row('<small>谁是卧底 · <b>'+r.code+'</b> · '+N(i)+'</small>','<small id=sync>● 已连接</small>'),title=t=>'<h1>'+t+'</h1>',confirmBtn=(t,a,j,c='')=>btn(t,'sure(&quot;'+a+'&quot;,'+j+')',c)
+function paint(){if(unified&&room.i<0)return watchUI();if(taboo)return tabooUI();if(bomb)return bombUI();if(quiz)return quizUI();if(mission)return missionUI();
+let r=room,{i,names,phase:p,out=[],tie,k,counts,ready,voted,roles}=r,N=j=>esc(names[j]),ids=names.map((_,j)=>j),live=ids.filter(j=>!out.includes(j)),me=isOwner(),can=live.includes(i),h=row('<small>谁是卧底 · <b>'+r.code+'</b> · '+N(i)+'</small>','<small id=sync>● 已连接</small>'),title=t=>'<h1>'+t+'</h1>',confirmBtn=(t,a,j,c='')=>btn(t,'sure(&quot;'+a+'&quot;,'+j+')',c)
 if(p==='wait'){
 let old=$('#spies')?.value
-h+=title('等待好友 · '+names.length+'/12')+row('<strong>'+r.code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<article>'+ids.map(j=>row(N(j)+(j===i?' · 我':''),!j?'<b>房主</b>':me?confirmBtn('移除','kick',j,'alt'):'')).join('')+'</article>'
+h+=title('等待好友 · '+names.length+'/12')+row('<strong>'+r.code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<article>'+ids.map(j=>row(N(j)+(j===i?' · 我':''),isSeatHost(j)?'<b>房主</b>':me?confirmBtn('移除','kick',j,'alt'):'')).join('')+'</article>'
 h+=me?row('卧底人数','<select id=spies>'+[1,2,3].filter(j=>j===1||j*3<=names.length).map(j=>'<option '+(j==old?'selected':'')+'>'+j+'</option>').join('')+'</select>')+(names.length>=4?act('开始发词','start',"+document.getElementById(&quot;spies&quot;).value"):'<p>至少 4 人才能开始</p>'): '<p>请等房主开始游戏</p>'+act('退出房间','leave',null,'alt')
 }else if(p==='end'){
 h+=title(r.win+'胜利！')+[0,1].map(j=>'<article><small>'+['平民','卧底'][j]+'</small><h2>'+r.words[j]+'</h2>'+ids.filter(t=>roles[t]===['平民','卧底'][j]).map(N).join('、')+'</article>').join('')+(me?act('再来一局 · 返回准备区','reset'):'<p>等待房主开启新一局</p>')
@@ -204,12 +272,12 @@ let mission=false,choices={},level=0
 
 function missionUI(){
 let {i,names,phase:p,code,claims=[],voted=[],cards,results,card,claimed}=room
-let ids=names.map((_,j)=>j),N=j=>esc(names[j]),host=i===0
+let ids=names.map((_,j)=>j),N=j=>esc(names[j]),host=isOwner()
 let h=row('<small>秘密任务 · '+code+' · '+N(i)+'</small>','<small id=sync>● 已连接</small>')
 let big=t=>'<h1>'+t+'</h1>',cmd=(t,a,x=0,c='alt')=>btn(t,'sure(&quot;'+a+'&quot;,'+x+')',c)
 let show=c=>'<b>目标 · '+N(c.target)+'</b><h2 style="font-size:21px">'+c.text+'</h2><small>'+(c.points===1?'轻松 · 1 分':'挑战 · 2 分')+'</small>'
 if(p==='wait'){
-h+=big('等待好友 · '+names.length+'/12')+row('<strong>'+code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<article>'+ids.map(j=>row(N(j)+(j===i?' · 我':''),!j?'<b>房主</b>':host?cmd('移除','kick',j):'')).join('')+'</article>'
+h+=big('等待好友 · '+names.length+'/12')+row('<strong>'+code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<article>'+ids.map(j=>row(N(j)+(j===i?' · 我':''),isSeatHost(j)?'<b>房主</b>':host?cmd('移除','kick',j):'')).join('')+'</article>'
 h+=host?row('任务难度','<select onchange="level=+this.value">'+['混合','轻松','挑战'].map((t,j)=>'<option value="'+j+'" '+(j===level?'selected':'')+'>'+t+'</option>').join('')+'</select>')+(names.length>=3?btn('分发秘密任务','net(&quot;start&quot;,level)'):'<p>至少 3 人才能开始</p>'):'<p>等待房主发放任务</p>'+act('退出房间','leave',null,'alt')
 }else if(p==='run'){
 h+=big(claimed?'已申报完成':'行动中')+'<aside style="background:linear-gradient(125deg,#12414a,#116655)"><small>仅自己可见</small><center style="padding:30px 0">'+(shown?show(card):'<strong>✦　✦　✦</strong>')+'</center>'+btn(shown?'隐藏任务':'查看我的任务','shown=!shown;paint()')+'</aside><p>自然引导对方完成动作，不要直接念出任务。揭晓前可以撤销申报。</p>'+btn(claimed?'撤销完成申报':'我完成了','claimTask()')
@@ -243,11 +311,11 @@ let quiz=false,pack=0,lengthQ=5
 
 function quizUI(){
 let {names,i,code,phase:p,seq,total,question,submitted,mine,counts,leaders,scores}=room
-let ids=names.map((_,j)=>j),N=j=>esc(names[j]),host=i===0
+let ids=names.map((_,j)=>j),N=j=>esc(names[j]),host=isOwner()
 let h=row('<small>默契大考验 · '+code+' · '+N(i)+'</small>','<small id=sync>● 已连接</small>')
 let big=t=>'<h1>'+t+'</h1>',cmd=(t,a,x=0,c='alt')=>btn(t,'sure(&quot;'+a+'&quot;,'+x+')',c)
 if(p==='wait'){
-h+=big('等待好友 · '+names.length+'/12')+row('<strong>'+code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<article>'+ids.map(j=>row(N(j)+(j===i?' · 我':''),!j?'<b>房主</b>':host?cmd('移除','kick',j):'')).join('')+'</article>'
+h+=big('等待好友 · '+names.length+'/12')+row('<strong>'+code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<article>'+ids.map(j=>row(N(j)+(j===i?' · 我':''),isSeatHost(j)?'<b>房主</b>':host?cmd('移除','kick',j):'')).join('')+'</article>'
 let select=(arr,key,v)=>'<select onchange="'+key+'=+this.value">'+arr.map(([a,t])=>'<option value="'+a+'" '+(a===v?'selected':'')+'>'+t+'</option>').join('')+'</select>'
 h+=host?row('题库',select(['随机混合','轻松破冰','好友调侃','老友畅聊'].map((t,j)=>[j,t]),'pack',pack))+row('题数',select([5,10,15].map(j=>[j,j+' 题']),'lengthQ',lengthQ))+(names.length>=3?btn('开始游戏','net(&quot;start&quot;,[pack,lengthQ])'):'<p>至少 3 人才能开始</p>'):'<p>等待房主选择题库</p>'+act('退出房间','leave',null,'alt')
 }else if(p==='final'){
@@ -279,11 +347,11 @@ function submitBomb(){
 }
 function bombUI(){
  let {i,names,phase,turn,lo,hi,history:log,code}=room
- let host=i===0,N=j=>esc(names[j]),cmd=(t,a,x=0)=>btn(t,'sure(&quot;'+a+'&quot;,'+x+')','alt')
+ let host=isOwner(),N=j=>esc(names[j]),cmd=(t,a,x=0)=>btn(t,'sure(&quot;'+a+'&quot;,'+x+')','alt')
  let h=row('<small>数字炸弹 · '+code+' · '+N(i)+'</small>','<small id=sync>● 已连接</small>')
  let last=log[0],boom=phase==='boom'
  if(phase==='wait'){
- h+='<h1>等待好友 · '+names.length+'/12</h1>'+row('<strong>'+code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<article>'+names.map((n,j)=>row((j+1)+' · '+N(j)+(j===i?'（我）':''),!j?'<b>房主</b>':host?cmd('移除','kick',j):'')).join('')+'</article><p>随机选择首位玩家，按入座顺序轮流猜数。猜中即引爆！</p>'
+ h+='<h1>等待好友 · '+names.length+'/12</h1>'+row('<strong>'+code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<article>'+names.map((n,j)=>row((j+1)+' · '+N(j)+(j===i?'（我）':''),isSeatHost(j)?'<b>房主</b>':host?cmd('移除','kick',j):'')).join('')+'</article><p>随机选择首位玩家，按入座顺序轮流猜数。猜中即引爆！</p>'
  }else if(boom){
  h+='<article class="blast" role="status">💥 第 '+log.length+' 次猜中<h1>'+last.x+'</h1><h2>'+N(turn)+' 引爆了炸弹！</h2></article>'
  }else{
