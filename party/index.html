@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.0.1"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.0.2"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}dialog{background:#282140;border:1px solid #514567;color:white;border-radius:24px;width:min(90%,420px)}dialog::backdrop{background:#090617cf}progress{width:100%;accent-color:#c8ff67}em{font-style:normal;font-size:22px}footer{text-align:center;color:#ada2ca;font-size:13px;margin-top:24px}
 .picked{background:#d9fa74;color:#112233}main{overflow-wrap:anywhere}
@@ -141,6 +141,9 @@ body:has(#playGuide[open]){overflow:hidden}
  .guideBody thead th{font-size:11px}
  .guideBody th,.guideBody td{padding-inline:1px}
 }
+.hall .tiles .soon{height:100%;min-height:0;gap:1px;padding:4px;border:1.5px dashed #a596dc99;background:radial-gradient(ellipse at 50% 30%,#59478577,transparent 70%),linear-gradient(145deg,#342a52,#211c38);color:#e0d7ff}
+.hall .tiles .soon svg{height:54%;min-height:0;flex-shrink:1}
+.hall .tiles .soon small{color:#c0b4de}
 </style><dialog id="peopleDlg"></dialog><dialog id=missionRules><h2>秘密任务 · 玩法</h2><p>① 3～12 人，房主分发任务。每个人都有一位不同的目标人物，只有你能看到自己的任务。</p><p>② 在聊天中自然引导目标完成指定行为，不要直接出示任务或强迫对方。完成后悄悄点「我完成了」。</p><p>③ 房主揭晓后，大家给其他人的申报匿名投票。严格超过其他玩家的一半认可才得分。4 人局需 2 票，5 人局需 3 票。</p><p>④ 轻松任务 1 分，挑战任务 2 分。最高分获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">明白了</button></dialog><dialog id=qRules><h2>默契大考验</h2><p>每题猜一猜，全场最多人会选谁？可以投自己，提交后不能更改。</p><p>全员提交后公开票数，不展示谁投给谁。投中最高票者得 1 分，并列最高也算。若每人最多只得一票，无人加分。</p><p>至少 3 人投票后房主可提前揭晓。未投票者该题不得分。累计得分最高者获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">我知道了</button></dialog><main></main><dialog id="playGuide" aria-labelledby="guideTitle">
 <section><h2 id="guideTitle">推荐顺序</h2><button aria-label="关闭推荐顺序" onclick="this.closest('dialog').close()">×</button></section>
 <nav class="guideTabs" aria-label="选择聚会时长"><button>完整推荐</button><button>2 小时</button><button>4 小时</button></nav>
@@ -301,6 +304,19 @@ const pageSize=8, pages=Math.ceil(games.length/pageSize)
 hallPage=Math.max(0,Math.min(hallPage,pages-1))
 const version=document.querySelector('meta[name=party-version]').content
 $('main').innerHTML='<div class="hall"><header><span>✦ 微醺派对<small>V'+version+'</small></span><button class="topAction" id="openGuide">推荐顺序</button><button class="topAction" onclick="updateApp(this)">检查更新</button><button onclick="qr()" id="scan"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 11v4h3v3m3-7v2m0 3v3m-7-1h2"/></svg>二维码</button></header>'+roomBar(pages)+'<div class="tiles">'+games.slice(hallPage*pageSize,(hallPage+1)*pageSize).map(([title,hint,fn,svg,color])=>'<button style="background:linear-gradient(140deg,'+color+')" onclick="'+fn+'">'+svg+'<span>'+title+'</span><small>'+hint+'</small></button>').join('')+'</div></div>'
+if(hallPage===1&&games.length===11){
+ $('.hall .tiles').insertAdjacentHTML('beforeend',`<div class="soon">
+ <svg viewBox="0 0 144 110" aria-hidden="true">
+ <path fill="#dcfb88" d="M21 22l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM119 49l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+ <g transform="rotate(-7 72 57)" stroke="#251944" stroke-width="5" stroke-linejoin="round">
+ <path fill="#a38ae4" d="M37 46h70v44q0 8-8 8H45q-8 0-8-8z"/>
+ <path fill="#e1d4ff" d="M72 32Q43 1 42 23Q40 36 72 32Q104 36 102 23Q101 1 72 32Z"/>
+ <rect x="30" y="30" width="84" height="21" rx="6" fill="#cebbff"/>
+ <path fill="#ffe89a" d="M63 30h18v21H63z"/>
+ <path d="M63 67c0-12 20-12 19-1-1 7-10 6-10 12" fill="none" stroke-linecap="round" stroke-width="7"/>
+ <circle cx="72" cy="88" r="3.5" fill="#251944" stroke="none"/>
+ </g></svg><span>敬请期待</span><small>更多游戏即将解锁</small></div>`)
+}
 $('#openGuide').onclick=()=>openGuide(games)
 if(pages>1){
  const turn=step=>{
