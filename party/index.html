@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="2.7.0"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="2.9.0"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}dialog{background:#282140;border:1px solid #514567;color:white;border-radius:24px;width:min(90%,420px)}dialog::backdrop{background:#090617cf}progress{width:100%;accent-color:#c8ff67}em{font-style:normal;font-size:22px}footer{text-align:center;color:#ada2ca;font-size:13px;margin-top:24px}
 .picked{background:#d9fa74;color:#112233}main{overflow-wrap:anywhere}
@@ -36,13 +36,34 @@ button.clue{width:100%;color:#ffe3b2;border:1px dashed #ffce7480}
 @media(prefers-reduced-motion:no-preference){#outcome[open]{animation:roundIn .19s ease-out}@keyframes roundIn{from{opacity:.3;transform:translateY(12px) scale(.96)}}}
 .parks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.parks button{padding:14px 2px;font-size:15px}.slots button{background:#184981;border:2px solid #7edcff;border-top-style:dashed;font-size:21px;min-height:62px}.road{background:linear-gradient(120deg,#105b91,#202759);line-height:1.6}.road small{color:#e1f4ff}.road h2{color:#ffe174}
 @media(orientation:portrait){.hall .tiles>*{height:clamp(87px,calc((100svh - 258px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/4),172px)}.hall .tiles svg{min-height:0;flex-shrink:1}}
-@media(orientation:portrait){
-.hall .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.hall .tiles>button,.hall .tiles>button:last-child:nth-child(odd){display:flex;grid-column:auto;height:clamp(89px,calc((100svh - 239px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/3),176px);text-align:center;padding:4px 0}
-.hall .tiles button svg{height:47%;width:94%}
-.hall .tiles button span{font-size:clamp(12px,3.55vw,19px)}
-.hall .tiles button small{font-size:clamp(9px,2.48vw,13px)}
+
+main:has(.hall){max-width:540px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom))}
+.hall{height:clamp(548px,calc(100svh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),940px);display:flex;flex-direction:column;gap:10px}
+.hall header,.hall .roomBar,.hall .tiles{margin:0}
+.hall header,.hallTitle{white-space:nowrap}
+.hall header small{font-size:11px;font-weight:600;margin-left:5px}
+.hallTitle{justify-content:flex-start;gap:12px}
+.hallTitle small{font-size:clamp(12px,3.4vw,15px)}
+.hall .roomBar{padding:4px 6px;gap:4px}
+.hall .roomBar button{min-height:40px;padding:6px 9px;font-size:13px;white-space:nowrap}
+.hall .roomBar .joinRoom{background:#d9fa74;color:#19152c}
+.hall .roomBar:has(.joinRoom:only-child){justify-content:flex-end}
+.hallPager{display:flex;align-items:center;gap:5px;margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums}
+.hallPager button{background:#493969;color:white}
+.hall .hallPager button:first-child{color:white;background:#493969}
+.hall .tiles{flex:1;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:9px}
+.hall .tiles>button{height:100%;min-height:0;padding:4px;gap:1px}
+.hall .tiles button svg{min-height:0;flex-shrink:1;height:54%}
+.hall .tiles small{line-height:1.4}
+@media(max-width:380px){
+ main:has(.hall){padding-inline:9px}
+ .hall header button{padding:6px;font-size:12px}
+ .hall header{gap:4px}
+ .hall header small{margin-left:3px;font-size:10px}
+ .hall .roomBar button{padding-inline:5px;font-size:12px}
+ .hallPager{gap:3px}
 }
+@media(max-height:650px){.hall{gap:6px}.hall .tiles{gap:6px}.hall h1{font-size:20px}.hall .tiles span{font-size:15px}}
 .beatPanel{text-align:center;font-variant-numeric:tabular-nums;background:linear-gradient(145deg,#401641,#15162f);border-radius:24px;padding:18px 6px;margin:12px 0;color:white}
 .beatPanel strong{font-size:38px;color:#ffaacc}
 #pulsePad{display:block;margin:16px auto;width:min(56vw,25svh,235px);aspect-ratio:1;border-radius:50%;background:linear-gradient(155deg,#f75489,#992264);color:white;border:5px solid #ffb8d644;box-shadow:0 0 0 8px #ff65921c;font-size:22px;touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
@@ -148,6 +169,7 @@ modal('已是最新版本','<p>微醺派对 V'+version+' · 已检查服务器�
 finally{el.disabled=false;el.textContent='检查更新'}
 }
 function modes(){let active=s.phase&&s.phase!=='end';modal('谁是卧底','<p>4–12 人 · 选择游玩方式</p>'+btn('多人联网','dismiss();online()')+btn(active?'继续单机游戏':'单机传递','dismiss();'+(active?'render()':'setup()'),'wide')+row(btn('玩法说明','dismiss();rules()','alt'),active?btn('结束并新开','dismiss();restart()','alt'):s.phase?btn('上局结果','dismiss();render()','alt'):''))}
+let hallPage=0
 function lobby(){
 stopNet();heartbeat=false;parking=false;auction=false;minority=false;taboo=false;clearInvite();bomb=false;mission=false;quiz=false
 let games=[['谁是卧底','4–12 人 · 单机 / 联网','modes()',art(),'#8956f3,#4524ab'],['默契大考验','3–12 人 · 联网','online(2)','<svg viewBox="0 0 120 120"><g stroke="#321a3a" stroke-width="4" stroke-linejoin="round"><path d="M30 26h70q12 0 12 12v34q0 12-12 12v18L77 84H30Z" fill="#ffd461"/><path d="M20 10h56q12 0 12 12v32q0 12-12 12H46L21 85V66Q8 66 8 54V22Q8 10 20 10Z" fill="#fff4dd"/><path d="M48 54C13 33 40 16 48 31C62 15 79 36 48 54" fill="#ff5973"/></g></svg>','#e95770,#a52463'],['秘密任务','3–12 人 · 联网','online(1)','<svg viewBox="0 0 120 120"><g transform="rotate(12 60 60)" stroke="#162738" stroke-width="4" stroke-linejoin="round"><rect x="11" y="31" width="98" height="69" rx="10" fill="#fff4cb"/><path d="M13 36L60 77 107 36M14 95L47 66M106 95L73 66" fill="#ffc853"/><circle cx="60" cy="70" r="17" fill="#ff796a"/><path d="M60 61v17M52 69h16" stroke="#fff4cb"/></g><path d="M21 5l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#d9fa74"/></svg>','#13927d,#105353']]
@@ -157,7 +179,20 @@ games.push(['少数派博弈','4–12 人 · 联网','online(5)','<svg viewBox="
 games.push(['暗箱拍卖会','4–12 人 · 联网','online(6)','<svg viewBox="0 0 120 112" aria-hidden="true"><g stroke="#362039" stroke-width="4" stroke-linejoin="round"><path fill="#ffc061" d="M12 36L60 15L108 36V85L60 105L12 85Z"/><path fill="#ffdf88" d="M12 36L60 15L108 36L60 57Z"/><path fill="#e47939" d="M60 57L108 36V85L60 105Z"/><path fill="#fff1c9" d="M33 27L79 49V70L91 65V44L46 21Z"/><path fill="none" stroke-linecap="round" stroke-width="6" d="M25 58C26 44 51 61 38 68L35 71M35 80v1"/></g><path fill="#fff1a1" d="M95 0L99 11L110 15L99 19L95 30L91 19L80 15L91 11Z"/></svg>','#b25a25,#662242'])
 games.push(['车位争夺战','4–12 人 · 联网','online(7)','<svg viewBox="0 0 150 110" aria-hidden="true"><g stroke="#11203c" stroke-width="5" stroke-linejoin="round"><rect x="97" y="4" width="43" height="44" rx="9" fill="#194bd6"/><path d="M111 39V14h10a7 7 0 0 1 0 14h-10" fill="none" stroke="white"/><path d="M20 70V99H39V78H97V99H116V69Z" fill="#19253c"/><path d="M12 83V62L26 51 37 26Q65 19 96 26L109 52 121 63V85Z" fill="#ffd343"/><path d="M35 50L43 33H90L99 50Z" fill="#9eedff"/><path d="M53 68H80L74 75H60Z"/><circle cx="33" cy="68" r="8" fill="white"/><circle cx="101" cy="68" r="8" fill="white"/></g></svg>','#1682b7,#17438e'])
 games.push(['盲数心跳','2–12 人 · 联网','online(8)','<svg viewBox="0 0 150 110" aria-hidden="true"><path fill="#ff91b2" stroke="#341443" stroke-width="6" d="M75 98Q-8 40 35 14Q55 3 75 25Q97 2 116 14Q158 40 75 98Z"/><path d="M11 54H54L65 32L79 76L92 48L99 54H139" fill="none" stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="7"/></svg>','#ba195c,#6339bb'])
-$('main').innerHTML='<div class="hall"><header><span>✦ 微醺派对</span><button onclick="updateApp(this)">检查更新</button><button onclick="qr()" id="scan"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 11v4h3v3m3-7v2m0 3v3m-7-1h2"/></svg>二维码</button></header>'+row('<h1>游戏大厅</h1>','<small>V'+document.querySelector('meta[name=party-version]').content+'</small>')+roomBar()+'<div class="tiles">'+games.map(([title,hint,fn,svg,color])=>'<button style="background:linear-gradient(140deg,'+color+')" onclick="'+fn+'">'+svg+'<span>'+title+'</span><small>'+hint+'</small></button>').join('')+'</div></div>'
+const pageSize=8, pages=Math.ceil(games.length/pageSize)
+hallPage=Math.max(0,Math.min(hallPage,pages-1))
+const version=document.querySelector('meta[name=party-version]').content
+$('main').innerHTML='<div class="hall"><header><span>✦ 微醺派对<small>V'+version+'</small></span><button onclick="updateApp(this)">检查更新</button><button onclick="qr()" id="scan"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 11v4h3v3m3-7v2m0 3v3m-7-1h2"/></svg>二维码</button></header><section class="hallTitle"><h1>游戏大厅</h1><small>一次入房 · 全场换游戏</small></section>'+roomBar(pages)+'<div class="tiles">'+games.slice(hallPage*pageSize,(hallPage+1)*pageSize).map(([title,hint,fn,svg,color])=>'<button style="background:linear-gradient(140deg,'+color+')" onclick="'+fn+'">'+svg+'<span>'+title+'</span><small>'+hint+'</small></button>').join('')+'</div></div>'
+if(pages>1){
+ const turn=step=>{
+  hallPage+=step
+  lobby()
+  const target=$(step>0?'#nextPage':'#prevPage')
+  ;(target.disabled?$(step>0?'#prevPage':'#nextPage'):target).focus({preventScroll:true})
+ }
+ $('#prevPage').onclick=()=>turn(-1)
+ $('#nextPage').onclick=()=>turn(1)
+}
 scrollTo(0,0)
 }
 
@@ -275,9 +310,14 @@ function setMode(m){heartbeat=m===8;parking=m===7;auction=m===6;minority=m===5;t
 function modeId(){return heartbeat?8:parking?7:auction?6:minority?5:taboo?4:bomb?3:quiz?2:mission?1:0}
 function clearInvite(){if(/[?&](party|room|quiz|mission|bomb)=/.test(location.search))history.replaceState(null,'',location.pathname)}
 function resumeParty(){online(0);net('read')}
-function roomBar(){
+function roomBar(pages){
  const saved=localStorage.partyRoomV2
- return '<section class="roomBar">'+(saved?btn('返回房间 '+esc(saved),'resumeParty()',''): '<b>一次入房 · 全场换游戏</b>')+btn('加入房间','online(0,true)','')+'</section>'
+ const pager=pages>1?`<nav class="hallPager" aria-label="游戏翻页">
+  <button id="prevPage" ${hallPage===0?'disabled':''}>上一页</button>
+  <span aria-live="polite">${hallPage+1} / ${pages}</span>
+  <button id="nextPage" ${hallPage===pages-1?'disabled':''}>下一页</button>
+ </nav>`:''
+ return '<section class="roomBar">'+(saved?btn('返回房间 '+esc(saved),'resumeParty()',''):'')+btn('加入房间','online(0,true)','joinRoom')+pager+'</section>'
 }
 function picker(){
  let r=room
