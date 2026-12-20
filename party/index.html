@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel=apple-touch-icon href="icon.svg"><meta name=theme-color content="#16132b">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}dialog{background:#282140;border:1px solid #514567;color:white;border-radius:24px;width:min(90%,420px)}dialog::backdrop{background:#090617cf}progress{width:100%;accent-color:#c8ff67}em{font-style:normal;font-size:22px}footer{text-align:center;color:#ada2ca;font-size:13px;margin-top:24px}
-.picked{background:#d9fa74;color:#112233}main{overflow-wrap:anywhere}</style><dialog id=missionRules><h2>秘密任务 · 玩法</h2><p>① 3～12 人，房主分发任务。每个人都有一位不同的目标人物，只有你能看到自己的任务。</p><p>② 在聊天中自然引导目标完成指定行为，不要直接出示任务或强迫对方。完成后悄悄点「我完成了」。</p><p>③ 房主揭晓后，大家给其他人的申报匿名投票。严格超过其他玩家的一半认可才得分。4 人局需 2 票，5 人局需 3 票。</p><p>④ 轻松任务 1 分，挑战任务 2 分。最高分获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">明白了</button></dialog><main></main><dialog><h2>谁是卧底 · 玩法</h2><p>① 联网时各自在手机看词，单机时按座位传手机，记住自己的词。多数人拿到同一个词，卧底拿到一个相似的词。没人知道自己的身份。</p><p>② 从指定玩家开始顺时针发言，每人一句，不能直接说出词语，也不能重复别人的描述。</p><p>③ 存活玩家同时指认，每人一票，不能投自己。联网时在手机投票，单机时录入票数，最高票出局。平票者补充发言，全员在并列者中重投。</p><p>④ 卧底全部出局，平民胜。卧底人数达到或超过平民，卧底胜。每轮出局只公开身份，结束再揭词。</p><button class=go onclick="this.parentNode.close()">知道了</button></dialog>
+.picked{background:#d9fa74;color:#112233}main{overflow-wrap:anywhere}</style><dialog id=missionRules><h2>秘密任务 · 玩法</h2><p>① 3～12 人，房主分发任务。每个人都有一位不同的目标人物，只有你能看到自己的任务。</p><p>② 在聊天中自然引导目标完成指定行为，不要直接出示任务或强迫对方。完成后悄悄点「我完成了」。</p><p>③ 房主揭晓后，大家给其他人的申报匿名投票。严格超过其他玩家的一半认可才得分。4 人局需 2 票，5 人局需 3 票。</p><p>④ 轻松任务 1 分，挑战任务 2 分。最高分获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">明白了</button></dialog><dialog id=qRules><h2>默契大考验</h2><p>每题猜一猜，全场最多人会选谁？可以投自己，提交后不能更改。</p><p>全员提交后公开票数，不展示谁投给谁。投中最高票者得 1 分，并列最高也算。若每人最多只得一票，无人加分。</p><p>至少 3 人投票后房主可提前揭晓。未投票者该题不得分。累计得分最高者获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">我知道了</button></dialog><main></main><dialog><h2>谁是卧底 · 玩法</h2><p>① 联网时各自在手机看词，单机时按座位传手机，记住自己的词。多数人拿到同一个词，卧底拿到一个相似的词。没人知道自己的身份。</p><p>② 从指定玩家开始顺时针发言，每人一句，不能直接说出词语，也不能重复别人的描述。</p><p>③ 存活玩家同时指认，每人一票，不能投自己。联网时在手机投票，单机时录入票数，最高票出局。平票者补充发言，全员在并列者中重投。</p><p>④ 卧底全部出局，平民胜。卧底人数达到或超过平民，卧底胜。每轮出局只公开身份，结束再揭词。</p><button class=go onclick="this.parentNode.close()">知道了</button></dialog>
 <script>
 const $=s=>document.querySelector(s),key='partySpy1',bank={
 '美食':'可乐/雪碧 饺子/馄饨 火锅/串串 豆浆/牛奶 西瓜/哈密瓜 烧烤/铁板烧 拉面/刀削面 酸奶/奶昔 馒头/花卷 汉堡/三明治 榴莲/菠萝蜜 大闸蟹/小龙虾 奶茶/咖啡 蛋挞/泡芙 麻辣烫/冒菜 红烧肉/回锅肉 烤鸭/烧鹅 葡萄/提子',
@@ -12,9 +12,9 @@ let s={},draft=[],random=n=>Math.floor(Math.random()*n),pick=a=>a[random(a.lengt
 try{s=JSON.parse(localStorage.getItem(key))||{}}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
 function page(html,home=false){$('main').innerHTML='<header>'+(home?'<span><b>✦</b> 微醺派对</span><i>游戏大厅</i>':btn('‹ 大厅','lobby()','alt')+btn('玩法说明','rules()','alt'))+'</header>'+html;scrollTo(0,0)}
-function rules(){$(mission?'#missionRules':'dialog:not(#missionRules)').showModal()}
+function rules(){$(quiz?'#qRules':mission?'#missionRules':'dialog:not(#missionRules):not(#qRules)').showModal()}
 function art(){return '<svg viewBox="0 0 320 200"><g fill="#d9fa74"><path id="star" d="M35 25l5 16 15 5-15 5-5 16-5-16-15-5 15-5z"/><use href="#star" transform="translate(255 95) scale(.7)"/></g><g transform="rotate(14 220 100)"><rect x="154" y="17" width="114" height="163" rx="17" fill="#ffabc9" stroke="#24163e" stroke-width="5"/><text x="210" y="129" text-anchor="middle" font-size="90" font-weight="1000" fill="#31194a">?</text></g><g transform="rotate(-12 125 100)" stroke="#201636" stroke-width="5"><rect x="62" y="15" width="126" height="170" rx="17" fill="#fff4ce"/><path fill="#302449" d="M76 177q44-100 98 0Z"/><circle cx="125" cy="102" r="39" fill="#fac295"/><path d="M83 93h84q-5 37-42 13-37 24-42-13M90 75l13-41 22 6 22-6 13 41Z" fill="#251b40"/><path d="M96 59h58" stroke="#be92ff" stroke-width="9"/><path d="M75 77h100" stroke-width="12" stroke-linecap="round"/><path d="M101 98h8m31 0h8" stroke="white"/></g></svg>'}
-function lobby(){stopNet();mission=false;let active=s.phase&&s.phase!='end';page('<aside><small>社交推理　/　4–12 人</small><h1>谁是卧底</h1><i>好友联网 · 单机传递</i>'+art()+btn('多人联网　→','online()')+btn(active?'继续单机　→':'单机游戏　→',active?'render()':'setup()')+'</aside>'+row(btn('玩法说明','rules()','alt'),active?btn('结束并新开','restart()','alt'):s.phase?btn('上局结果','render()','alt'):'')+missionTile()+'<article>'+row('<span>数字炸弹</span><small>计划中</small>','<span>默契大考验</span><small>计划中</small>')+'</article><footer>微醺派对　·　V1.3</footer>',true)}
+function lobby(){stopNet();mission=false;quiz=false;let active=s.phase&&s.phase!='end';page('<aside><small>社交推理　/　4–12 人</small><h1>谁是卧底</h1><i>好友联网 · 单机传递</i>'+art()+btn('多人联网　→','online()')+btn(active?'继续单机　→':'单机游戏　→',active?'render()':'setup()')+'</aside>'+row(btn('玩法说明','rules()','alt'),active?btn('结束并新开','restart()','alt'):s.phase?btn('上局结果','render()','alt'):'')+quizTile()+missionTile()+'<article>'+row('<span>数字炸弹</span><small>计划中</small>','<span>反应挑战</span><small>计划中</small>')+'</article><footer>微醺派对　·　V1.4</footer>',true)}
 function restart(){if(confirm('结束本局并清除当前进度？')){s.phase=null;save();setup()}}
 function setup(){draft=s.names?.slice()||Array(6).fill('');page('<small>谁是卧底 / 开局设置</small><h1>今晚谁在场？</h1><article>'+row('玩家人数','<select id=n onchange="fields()">'+Array.from({length:9},(_,i)=>'<option '+(i+4==draft.length?'selected':'')+'>'+(i+4)+'</option>').join('')+'</select>')+row('卧底人数','<select id=k></select>')+row('词库','<select id=cat>'+['随机混合',...Object.keys(bank)].map(t=>'<option '+(s.cat==t?'selected':'')+'>'+t+'</option>').join('')+'</select>')+'</article><h2>座位昵称</h2><small>按顺时针填写，留空使用号码</small><div class=grid></div>'+btn('随机发词','start()'));fields()}
 function fields(){let n=+$('#n').value;$('#k').innerHTML=[1,2,3].filter(x=>3*x<=n).map(x=>'<option '+(x==s.k?'selected':'')+'>'+x+'</option>').join('');$('.grid').innerHTML=Array.from({length:n},(_,i)=>'<label><small>'+(i+1)+'</small><input maxlength=8 placeholder="'+(i+1)+'号" value="'+esc(draft[i]||'')+'" oninput="draft['+i+']=this.value"></label>').join('')}
@@ -41,21 +41,21 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
 let room=null,timer,gen=0,busy=false,shown=false,token=localStorage.spyPartyToken||crypto.randomUUID()
 localStorage.spyPartyToken=token
 function stopNet(){clearInterval(timer);gen++;busy=false;room=null;shown=false}
-function online(m=false){mission=m;choices={};
+function online(m=false){quiz=m===2;mission=m===true;choices={};
 stopNet()
-let code=new URLSearchParams(location.search).get(mission?'mission':'room')||localStorage[mission?'missionCode':'spyPartyCode']||''
-page('<small>'+(mission?'秘密任务':'谁是卧底')+'　/　多人联网</small><h1>和朋友一起玩</h1><article><p>你的昵称</p><input id=nick maxlength=10 placeholder="输入昵称" value="'+esc(localStorage.spyPartyName||'')+'"><p>房间号</p><input id=code inputmode=numeric maxlength=4 value="'+esc(code)+'" placeholder="加入时填写 4 位数字">'+btn('加入房间','enter(false)')+btn('新建房间','enter(true)','alt')+'</article>'+(localStorage[mission?'missionCode':'spyPartyCode']?btn('返回房间 '+esc(localStorage[mission?'missionCode':'spyPartyCode']),'net(&quot;read&quot;)'):'')+'<p>每人使用自己的手机。房主建房后，其他人输入房间号。连续 6 小时无游戏操作后房间失效。</p>')
+let code=new URLSearchParams(location.search).get(quiz?'quiz':mission?'mission':'room')||localStorage[quiz?'quizCode':mission?'missionCode':'spyPartyCode']||''
+page('<small>'+(quiz?'默契大考验':mission?'秘密任务':'谁是卧底')+'　/　多人联网</small><h1>和朋友一起玩</h1><article><p>你的昵称</p><input id=nick maxlength=10 placeholder="输入昵称" value="'+esc(localStorage.spyPartyName||'')+'"><p>房间号</p><input id=code inputmode=numeric maxlength=4 value="'+esc(code)+'" placeholder="加入时填写 4 位数字">'+btn('加入房间','enter(false)')+btn('新建房间','enter(true)','alt')+'</article>'+(localStorage[quiz?'quizCode':mission?'missionCode':'spyPartyCode']?btn('返回房间 '+esc(localStorage[quiz?'quizCode':mission?'missionCode':'spyPartyCode']),'net(&quot;read&quot;)'):'')+'<p>每人使用自己的手机。房主建房后，其他人输入房间号。连续 6 小时无游戏操作后房间失效。</p>')
 }
 function enter(create){let nick=$('#nick').value.trim();if(!nick)return alert('请填写昵称');localStorage.spyPartyName=nick;net(create?'new':'join',null,$('#code').value.trim())}
-async function net(a,x,code=localStorage[mission?'missionCode':'spyPartyCode']){
+async function net(a,x,code=localStorage[quiz?'quizCode':mission?'missionCode':'spyPartyCode']){
 if(busy){if(a!='read'&&busy==='read'){gen++;busy=false}else return}
 busy=a;let id=gen
-try{let res=await fetch('https://wfvuhgcgqdxncbvxcyyd.supabase.co/functions/v1/'+(mission?'party-mission':'party-play'),{method:'POST',headers:{apikey:'sb_publishable_8BHylyKfeQQrSngfULzZzQ_KF4uTUBo','Content-Type':'application/json'},body:JSON.stringify({token,a,x,code,nick:localStorage.spyPartyName,game:room?.game,seq:room?.seq}),signal:AbortSignal.timeout(9000)}),z=await res.json()
+try{let res=await fetch('https://wfvuhgcgqdxncbvxcyyd.supabase.co/functions/v1/'+(quiz?'party-syncquiz':mission?'party-mission':'party-play'),{method:'POST',headers:{apikey:'sb_publishable_8BHylyKfeQQrSngfULzZzQ_KF4uTUBo','Content-Type':'application/json'},body:JSON.stringify({token,a,x,code,nick:localStorage.spyPartyName,game:room?.game,seq:room?.seq}),signal:AbortSignal.timeout(9000)}),z=await res.json()
 if(id!==gen)return
-if(z.left||['请重新加入','房间不存在或已结束'].includes(z.error)&&a=='read'){delete localStorage[mission?'missionCode':'spyPartyCode'];online(mission);if(z.error)alert(z.error);return}
+if(z.left||['请重新加入','房间不存在或已结束'].includes(z.error)&&a=='read'){delete localStorage[quiz?'quizCode':mission?'missionCode':'spyPartyCode'];online(quiz?2:mission);if(z.error)alert(z.error);return}
 if(z.error){if(a==='read'&&room){if($('#sync'))$('#sync').textContent='重连中…'}else alert(z.error);return}
 if($('#sync'))$('#sync').textContent='● 已连接'
-localStorage[mission?'missionCode':'spyPartyCode']=z.code
+localStorage[quiz?'quizCode':mission?'missionCode':'spyPartyCode']=z.code
 if(!room){clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)net('read')},2500)}
 if(JSON.stringify(room)!==JSON.stringify(z)){if(room?.phase!==z.phase||room?.game!==z.game){shown=false;choices={};scrollTo(0,0)}room=z;paint()}
 }catch{if(id===gen){if($('#sync'))$('#sync').textContent='重连中…';if(a!='read'||!room)alert('网络异常，请检查连接后重试')}}
@@ -63,8 +63,8 @@ finally{if(id===gen)busy=false}
 }
 const act=(title,a,x=null,c='go')=>btn(title,'net(&quot;'+a+'&quot;,'+x+')',c)
 function sure(a,x){if(confirm(a==='cast'?'确认投给 '+room.names[x]+'？本轮不可修改。':a==='kick'?'移除此玩家？':a==='reset'?'结束此局，全员返回准备区？':'关闭房间并让所有人退出？'))net(a,x)}
-function shareRoom(){let link=new URL('./',location.href).href+(mission?'?mission=':'?room=')+room.code; navigator.clipboard.writeText(link).then(()=>alert('邀请链接已复制')).catch(()=>prompt('复制邀请链接',link))}
-function paint(){if(mission)return missionUI();
+function shareRoom(){let link=new URL('./',location.href).href+(quiz?'?quiz=':mission?'?mission=':'?room=')+room.code; navigator.clipboard.writeText(link).then(()=>alert('邀请链接已复制')).catch(()=>prompt('复制邀请链接',link))}
+function paint(){if(quiz)return quizUI();if(mission)return missionUI();
 let r=room,{i,names,phase:p,out=[],tie,k,counts,ready,voted,roles}=r,N=j=>esc(names[j]),ids=names.map((_,j)=>j),live=ids.filter(j=>!out.includes(j)),me=!i,can=live.includes(i),h=row('<small>房间 <b>'+r.code+'</b> · '+N(i)+'</small>','<small id=sync>● 已连接</small>'),title=t=>'<h1>'+t+'</h1>',confirmBtn=(t,a,j,c='')=>btn(t,'sure(&quot;'+a+'&quot;,'+j+')',c)
 if(p==='wait'){
 let old=$('#spies')?.value
@@ -127,6 +127,38 @@ function revealTasks(){if(confirm('立即公开全部任务？未申报的任务
 function earlyFinish(){if(confirm('还有玩家未投票。未投出的票不计认可，确定结算？'))net('finish')}
 function ballot(){let targets=room.claims.filter(j=>j!==room.i);if(targets.some(j=>choices[j]===undefined))return alert('请完成每一项判断');if(confirm('提交后不能修改，确认提交？'))net('ballot',targets.filter(j=>choices[j]))}
 
-if(location.search.includes('mission='))online(true);else if(location.search.includes('room='))online();else lobby()
+let quiz=false,pack=0,lengthQ=5
+function quizTile(){return '<aside style="margin-top:16px;background:linear-gradient(120deg,#a72362,#e55855)"><svg style="float:right;width:34%" viewBox="0 0 120 120"><g stroke="#321a3a" stroke-width="4" stroke-linejoin="round"><path d="M30 26h70q12 0 12 12v34q0 12-12 12v18L77 84H30Z" fill="#ffd461"/><path d="M20 10h56q12 0 12 12v32q0 12-12 12H46L21 85V66Q8 66 8 54V22Q8 10 20 10Z" fill="#fff4dd"/><path d="M48 54C13 33 40 16 48 31C62 15 79 36 48 54" fill="#ff5973"/></g></svg><small>匿名投票　/　3–12 人</small><h1 style="font-size:29px">默契大考验</h1><p style="color:white">猜猜大家会选谁</p>'+btn('多人联网　→','online(2)')+'</aside>'}
+function quizUI(){
+let {names,i,code,phase:p,seq,total,question,submitted,mine,counts,leaders,scores}=room
+let ids=names.map((_,j)=>j),N=j=>esc(names[j]),host=i===0
+let h=row('<small>默契大考验 · '+code+' · '+N(i)+'</small>','<small id=sync>● 已连接</small>')
+let big=t=>'<h1>'+t+'</h1>',cmd=(t,a,x=0,c='alt')=>btn(t,'sure(&quot;'+a+'&quot;,'+x+')',c)
+if(p==='wait'){
+h+=big('等待好友 · '+names.length+'/12')+row('<strong>'+code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<article>'+ids.map(j=>row(N(j)+(j===i?' · 我':''),!j?'<b>房主</b>':host?cmd('移除','kick',j):'')).join('')+'</article>'
+let select=(arr,key,v)=>'<select onchange="'+key+'=+this.value">'+arr.map(([a,t])=>'<option value="'+a+'" '+(a===v?'selected':'')+'>'+t+'</option>').join('')+'</select>'
+h+=host?row('题库',select(['随机混合','轻松破冰','好友调侃','老友畅聊'].map((t,j)=>[j,t]),'pack',pack))+row('题数',select([5,10,15].map(j=>[j,j+' 题']),'lengthQ',lengthQ))+(names.length>=3?btn('开始游戏','net(&quot;start&quot;,[pack,lengthQ])'):'<p>至少 3 人才能开始</p>'):'<p>等待房主选择题库</p>'+act('退出房间','leave',null,'alt')
+}else if(p==='final'){
+let ranking=ids.sort((a,b)=>scores[b]-scores[a]),best=scores[ranking[0]]
+h+=big('默契排行榜')+'<aside style="background:linear-gradient(135deg,#af2566,#de514b)"><small>共答 '+seq+' 题</small><h2>'+(best?'🏆 '+ranking.filter(j=>scores[j]===best).map(N).join('、'):'本局无人得分')+'</h2></aside><article>'+ranking.map(j=>row((1+scores.filter(t=>t>scores[j]).length)+'　'+N(j)+(j===i?' · 我':''),'<b>'+scores[j]+' 分</b>')).join('')+'</article>'
+h+=host?act('再来一局','reset'):'<p>等待房主重新开局</p>'
+}else{
+h+='<aside style="background:linear-gradient(135deg,#a72362,#dd514b)"><small>第 '+seq+' / '+total+' 题　·　我的积分 '+scores[i]+'</small><h2 style="margin:18px 0">'+question+'</h2></aside>'
+if(p==='choose'){
+h+='<p>已提交 '+submitted+' / '+names.length+' 人</p><progress value="'+submitted+'" max="'+names.length+'"></progress>'
+h+=mine===null?'<p>选出你猜的最高票人选，可以投自己。</p><div class=grid>'+ids.map(j=>btn(N(j)+(j===i?' · 我':''),'voteQ('+j+')')).join('')+'</div>':'<article>你选了 <b>'+N(mine)+'</b><p>等待其他人提交后自动揭晓</p></article>'
+if(host&&submitted>=3)h+=btn('提前揭晓','revealQ()','alt')
+}else{
+h+='<article><b>'+(leaders.length?'最高票 · '+leaders.map(N).join('、'):'选票分散，本题无人得分')+'</b><p>'+(mine===null?'未投票':'你选了 '+N(mine)+(leaders.includes(mine)?'　+1 分':'　+0 分'))+'</p>'+ids.sort((a,b)=>counts[b]-counts[a]).map(j=>row(N(j),'<b>'+counts[j]+' 票</b>')+'<progress max="'+submitted+'" value="'+counts[j]+'"></progress>').join('')+'</article>'
+h+=host?(seq===total?act('查看最终排名','finish'):act('下一题','next')+btn('提前结算','finishQ()','alt')):'<p>等待房主继续</p>'
+}}
+if(host){if(p==='choose'||p==='result')h+=cmd('放弃本局','reset');h+=cmd('关闭房间','close')}
+let y=scrollY;page(h);scrollTo(0,y)
+}
+function voteQ(j){if(confirm('选「'+room.names[j]+'」？提交后不能更改。'))net('cast',j)}
+function revealQ(){if(confirm('还有人未投票，立即揭晓？未投票者本题不得分。'))net('reveal')}
+function finishQ(){if(confirm('按已答题目结算本局？'))net('finish')}
+
+if(location.search.includes('quiz='))online(2);else if(location.search.includes('mission='))online(true);else if(location.search.includes('room='))online();else lobby()
 
 </script></html>
