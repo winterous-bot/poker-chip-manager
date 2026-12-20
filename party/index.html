@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="2.9.1"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.0.0"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}dialog{background:#282140;border:1px solid #514567;color:white;border-radius:24px;width:min(90%,420px)}dialog::backdrop{background:#090617cf}progress{width:100%;accent-color:#c8ff67}em{font-style:normal;font-size:22px}footer{text-align:center;color:#ada2ca;font-size:13px;margin-top:24px}
 .picked{background:#d9fa74;color:#112233}main{overflow-wrap:anywhere}
@@ -76,6 +76,22 @@ main:has(.hall){max-width:540px;padding:calc(10px + env(safe-area-inset-top)) 14
 #pulsePad{display:block;margin:16px auto;width:min(56vw,25svh,235px);aspect-ratio:1;border-radius:50%;background:linear-gradient(155deg,#f75489,#992264);color:white;border:5px solid #ffb8d644;box-shadow:0 0 0 8px #ff65921c;font-size:22px;touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
 #pulsePad b{display:block;font-size:30px;line-height:1.6}
 #pulsePad.running{background:#100e21}
+.duelBox{padding:18px 12px;text-align:center;background:linear-gradient(140deg,#7d2946,#2f183e);border-radius:22px;margin:12px 0;overflow-wrap:anywhere}
+.duelBox.space{background:radial-gradient(circle at 80% 0,#284f9d,transparent 65%),#241d51}
+.duelBox h2{font-size:26px;margin:8px 0;color:#ffdf97}
+.space h2{color:#a5f5ff}
+.duelBox p{margin:6px 0;color:#eee7ff;font-size:14px}
+.duelActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.duelActions button{padding:12px 5px;overflow-wrap:anywhere}
+.duelActions .fire{background:#ff8065;color:#301624}
+.duelActions .guard{background:#80edcf;color:#102a2e}
+.duelActions .risk{background:#ffcd6b;color:#34162c}
+.duelActions .safe{background:#9eedff;color:#132842}
+.duelLog{overflow-wrap:anywhere;font-size:14px}
+.duelLog section{padding:8px 0;border-bottom:1px solid #ffffff15}
+.duelLog section b{flex-shrink:0}
+.duelLog p{margin:6px 0}
+.duelLog .fail{color:#ffab99}
 </style><dialog id="peopleDlg"></dialog><dialog id=missionRules><h2>秘密任务 · 玩法</h2><p>① 3～12 人，房主分发任务。每个人都有一位不同的目标人物，只有你能看到自己的任务。</p><p>② 在聊天中自然引导目标完成指定行为，不要直接出示任务或强迫对方。完成后悄悄点「我完成了」。</p><p>③ 房主揭晓后，大家给其他人的申报匿名投票。严格超过其他玩家的一半认可才得分。4 人局需 2 票，5 人局需 3 票。</p><p>④ 轻松任务 1 分，挑战任务 2 分。最高分获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">明白了</button></dialog><dialog id=qRules><h2>默契大考验</h2><p>每题猜一猜，全场最多人会选谁？可以投自己，提交后不能更改。</p><p>全员提交后公开票数，不展示谁投给谁。投中最高票者得 1 分，并列最高也算。若每人最多只得一票，无人加分。</p><p>至少 3 人投票后房主可提前揭晓。未投票者该题不得分。累计得分最高者获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">我知道了</button></dialog><main></main><dialog id="outcome" aria-labelledby="outTitle"></dialog><dialog id="panel"></dialog><dialog><h2>谁是卧底 · 玩法</h2><p>① 联网时各自在手机看词，单机时按座位传手机，记住自己的词。多数人拿到同一个词，卧底拿到一个相似的词。没人知道自己的身份。</p><p>② 从指定玩家开始顺时针发言，每人一句，不能直接说出词语，也不能重复别人的描述。</p><p>③ 存活玩家同时指认，每人一票，不能投自己。联网时在手机投票，单机时录入票数，最高票出局。平票者补充发言，全员在并列者中重投。</p><p>④ 卧底全部出局，平民胜。卧底人数达到或超过平民，卧底胜。每轮出局只公开身份，结束再揭词。</p><button class=go onclick="this.parentNode.close()">知道了</button></dialog>
 <script>
 const $=s=>document.querySelector(s),key='partySpy1',bank={
@@ -140,7 +156,8 @@ function manageMember(a,ref){
 function watchUI(){
  const {members,mode,code,phase,names,watch:w}=room,me=members.find(m=>m.me)
  let h=row('<small>'+titles[mode]+' · '+code+'</small>','<small id=sync>● 已连接</small>')
- h+='<h1>'+(me.away?'暂时离席':'观战中')+'</h1><article><h2>'+({counting:'盲数中',timed:'成绩揭晓',parking:'秘密选位',parked:'车位揭晓',wait:'准备中',trade:'交换情报',sealed:'密封竞价',sold:'开标结果',discuss:'讨论拉票',talk:'自由发言',word:'查看词语',poll:'投票中',play:'猜数中',run:'任务进行中',review:'任务评审',choose:'答题中',result:'本题揭晓',hunt:'挑战中'}[phase]||'本局已结束')+'</h2>'
+ h+='<h1>'+(me.away?'暂时离席':'观战中')+'</h1><article><h2>'+({aim:'秘密选择',blamed:'甩锅揭晓',flight:'航行中',landed:'航行结束',counting:'盲数中',timed:'成绩揭晓',parking:'秘密选位',parked:'车位揭晓',wait:'准备中',trade:'交换情报',sealed:'密封竞价',sold:'开标结果',discuss:'讨论拉票',talk:'自由发言',word:'查看词语',poll:'投票中',play:'猜数中',run:'任务进行中',review:'任务评审',choose:'答题中',result:'本题揭晓',hunt:'挑战中'}[phase]||'本局已结束')+'</h2>'
+ if(mode>=9&&w)h+=w.lost?extraBoard(w,mode):'<p>等待 '+w.pending.length+' 人决定</p>'+(mode===10?flightLog(w):'')
  if(mode===8&&w&&phase!=='wait')h+=phase==='timed'?beatBoard(w):'<p>已完成 '+(names.length-w.pending.length)+' / '+names.length+' 人</p>'
  if(mode===7&&w)h+='<p>'+(phase==='parked'?'本轮输家 · '+w.lost.map(j=>esc(names[j])).join('、'):'已锁定 '+(names.length-w.pending.length)+' / '+names.length+' 人')+'</p>'
  if(mode!==7&&w?.lots)h+='<p>第 '+w.seq+'/'+w.lots+' 轮 · 已提交 '+w.count+' 人</p>'
@@ -153,7 +170,7 @@ function watchUI(){
 }
 
 function page(html,home=false){$('main').innerHTML='<header>'+(home?'<span><b>✦</b> 微醺派对</span><i>游戏大厅</i>':btn('‹ 大厅','lobby()','alt')+(room&&isOwner()?btn('切换游戏','picker()','switchGame'):'')+btn('玩法说明','rules()','alt'))+'</header>'+roomStrip()+html;scrollTo(0,0)}
-function rules(){if(heartbeat)return beatRules();if(parking)return parkRules();if(auction)return auctionRules();if(minority)return minorRules();if(taboo)return tabooRules();if(bomb)return modal("数字炸弹 · 玩法","<p>房主选择范围，系统随机埋下一个数字并抽取首位玩家。之后按入座顺序轮流猜，每次只能猜当前范围内的整数，包含两端。</p><p>猜小了就提高下限，猜大了就降低上限。例如范围为 1～100，猜 40 小了，下次只能猜 41～100。</p><p>猜中即引爆，所有人同时看到结果。只剩一个数也要由下一位确认。房主可以直接再来一局。</p>");$(quiz?'#qRules':mission?'#missionRules':'dialog:not([id])').showModal()}
+function rules(){if(extraMode)return extraRules();if(heartbeat)return beatRules();if(parking)return parkRules();if(auction)return auctionRules();if(minority)return minorRules();if(taboo)return tabooRules();if(bomb)return modal("数字炸弹 · 玩法","<p>房主选择范围，系统随机埋下一个数字并抽取首位玩家。之后按入座顺序轮流猜，每次只能猜当前范围内的整数，包含两端。</p><p>猜小了就提高下限，猜大了就降低上限。例如范围为 1～100，猜 40 小了，下次只能猜 41～100。</p><p>猜中即引爆，所有人同时看到结果。只剩一个数也要由下一位确认。房主可以直接再来一局。</p>");$(quiz?'#qRules':mission?'#missionRules':'dialog:not([id])').showModal()}
 function art(){return '<svg viewBox="0 0 320 200"><g fill="#d9fa74"><path id="star" d="M35 25l5 16 15 5-15 5-5 16-5-16-15-5 15-5z"/><use href="#star" transform="translate(255 95) scale(.7)"/></g><g transform="rotate(14 220 100)"><rect x="154" y="17" width="114" height="163" rx="17" fill="#ffabc9" stroke="#24163e" stroke-width="5"/><text x="210" y="129" text-anchor="middle" font-size="90" font-weight="1000" fill="#31194a">?</text></g><g transform="rotate(-12 125 100)" stroke="#201636" stroke-width="5"><rect x="62" y="15" width="126" height="170" rx="17" fill="#fff4ce"/><path fill="#302449" d="M76 177q44-100 98 0Z"/><circle cx="125" cy="102" r="39" fill="#fac295"/><path d="M83 93h84q-5 37-42 13-37 24-42-13M90 75l13-41 22 6 22-6 13 41Z" fill="#251b40"/><path d="M96 59h58" stroke="#be92ff" stroke-width="9"/><path d="M75 77h100" stroke-width="12" stroke-linecap="round"/><path d="M101 98h8m31 0h8" stroke="white"/></g></svg>'}
 const homeURL='https://winterous-bot.github.io/poker-chip-manager/party/'
 function dismiss(){$('#panel').close()}
@@ -178,7 +195,7 @@ finally{el.disabled=false;el.textContent='检查更新'}
 function modes(){let active=s.phase&&s.phase!=='end';modal('谁是卧底','<p>4–12 人 · 选择游玩方式</p>'+btn('多人联网','dismiss();online()')+btn(active?'继续单机游戏':'单机传递','dismiss();'+(active?'render()':'setup()'),'wide')+row(btn('玩法说明','dismiss();rules()','alt'),active?btn('结束并新开','dismiss();restart()','alt'):s.phase?btn('上局结果','dismiss();render()','alt'):''))}
 let hallPage=0
 function lobby(){
-stopNet();heartbeat=false;parking=false;auction=false;minority=false;taboo=false;clearInvite();bomb=false;mission=false;quiz=false
+stopNet();extraMode=0;heartbeat=false;parking=false;auction=false;minority=false;taboo=false;clearInvite();bomb=false;mission=false;quiz=false
 let games=[['谁是卧底','4–12 人 · 单机 / 联网','modes()',art(),'#8956f3,#4524ab'],['默契大考验','3–12 人 · 联网','online(2)','<svg viewBox="0 0 120 120"><g stroke="#321a3a" stroke-width="4" stroke-linejoin="round"><path d="M30 26h70q12 0 12 12v34q0 12-12 12v18L77 84H30Z" fill="#ffd461"/><path d="M20 10h56q12 0 12 12v32q0 12-12 12H46L21 85V66Q8 66 8 54V22Q8 10 20 10Z" fill="#fff4dd"/><path d="M48 54C13 33 40 16 48 31C62 15 79 36 48 54" fill="#ff5973"/></g></svg>','#e95770,#a52463'],['秘密任务','3–12 人 · 联网','online(1)','<svg viewBox="0 0 120 120"><g transform="rotate(12 60 60)" stroke="#162738" stroke-width="4" stroke-linejoin="round"><rect x="11" y="31" width="98" height="69" rx="10" fill="#fff4cb"/><path d="M13 36L60 77 107 36M14 95L47 66M106 95L73 66" fill="#ffc853"/><circle cx="60" cy="70" r="17" fill="#ff796a"/><path d="M60 61v17M52 69h16" stroke="#fff4cb"/></g><path d="M21 5l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#d9fa74"/></svg>','#13927d,#105353']]
 games.push(['数字炸弹','2–12 人 · 联网','online(3)','<svg viewBox="0 0 120 120"><path d="M64 46Q58 4 92 22" stroke="#ffdc78" stroke-width="7" fill="none"/><path fill="#ffef84" d="M94 0l5 14 16-5-10 13 14 10-17-1-3 15-8-15-14 5 9-14-9-12 14 4z"/><g stroke="#25172d" stroke-width="5"><rect x="45" y="28" width="29" height="25" rx="6" fill="#ffc860"/><circle cx="56" cy="74" r="38" fill="#32274c"/></g><path d="M29 70Q32 53 48 49" stroke="#a897db" stroke-width="7" fill="none" stroke-linecap="round"/><text x="57" y="91" text-anchor="middle" font-size="45" fill="#ffe47d">?</text></svg>','#ff8644,#b33042'])
 games.push(['禁忌词挑战','3–12 人 · 联网','online(4)','<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#19193d" stroke-width="5" stroke-linejoin="round"><path d="M9 33Q9 15 27 15H91Q110 15 110 33V70Q110 87 92 87H59L32 108V87H27Q9 87 9 70Z" fill="#dcfaff"/><path d="M28 50h64m-52-9v18m20-18v18m20-18v18" stroke-linecap="round"/><path d="M87 66l8 8-45 39-8-8z" fill="#ff7f9e"/><circle cx="97" cy="90" r="19" fill="#ffd86c"/><path d="M85 78l24 24"/></g></svg>','#2789d6,#243695'])
@@ -186,6 +203,9 @@ games.push(['少数派博弈','4–12 人 · 联网','online(5)','<svg viewBox="
 games.push(['暗箱拍卖会','4–12 人 · 联网','online(6)','<svg viewBox="0 0 120 112" aria-hidden="true"><g stroke="#362039" stroke-width="4" stroke-linejoin="round"><path fill="#ffc061" d="M12 36L60 15L108 36V85L60 105L12 85Z"/><path fill="#ffdf88" d="M12 36L60 15L108 36L60 57Z"/><path fill="#e47939" d="M60 57L108 36V85L60 105Z"/><path fill="#fff1c9" d="M33 27L79 49V70L91 65V44L46 21Z"/><path fill="none" stroke-linecap="round" stroke-width="6" d="M25 58C26 44 51 61 38 68L35 71M35 80v1"/></g><path fill="#fff1a1" d="M95 0L99 11L110 15L99 19L95 30L91 19L80 15L91 11Z"/></svg>','#b25a25,#662242'])
 games.push(['车位争夺战','4–12 人 · 联网','online(7)','<svg viewBox="0 0 150 110" aria-hidden="true"><g stroke="#11203c" stroke-width="5" stroke-linejoin="round"><rect x="97" y="4" width="43" height="44" rx="9" fill="#194bd6"/><path d="M111 39V14h10a7 7 0 0 1 0 14h-10" fill="none" stroke="white"/><path d="M20 70V99H39V78H97V99H116V69Z" fill="#19253c"/><path d="M12 83V62L26 51 37 26Q65 19 96 26L109 52 121 63V85Z" fill="#ffd343"/><path d="M35 50L43 33H90L99 50Z" fill="#9eedff"/><path d="M53 68H80L74 75H60Z"/><circle cx="33" cy="68" r="8" fill="white"/><circle cx="101" cy="68" r="8" fill="white"/></g></svg>','#1682b7,#17438e'])
 games.push(['盲数心跳','2–12 人 · 联网','online(8)','<svg viewBox="0 0 150 110" aria-hidden="true"><path fill="#ff91b2" stroke="#341443" stroke-width="6" d="M75 98Q-8 40 35 14Q55 3 75 25Q97 2 116 14Q158 40 75 98Z"/><path d="M11 54H54L65 32L79 76L92 48L99 54H139" fill="none" stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="7"/></svg>','#ba195c,#6339bb'])
+games.push(['精准甩锅','3–12 人 · 联网','online(9)','<svg viewBox="0 0 144 110" aria-hidden="true"><g transform="rotate(-24 72 55)" stroke="#341839" stroke-width="5" stroke-linejoin="round"><rect x="72" y="48" width="70" height="16" rx="8" fill="#ffc953"/><circle cx="49" cy="56" r="42" fill="#ded8ff"/><circle cx="49" cy="56" r="33" fill="#473865"/><path fill="#fff8e1" d="M24 57Q19 38 39 36Q54 24 65 43Q84 58 66 69Q63 84 44 77Q23 78 24 57Z"/><circle cx="49" cy="56" r="12" fill="#ffb530" stroke-width="3"/></g><path d="M99 4l4 10 11 4-11 4-4 10-4-10-10-4 10-4Z" fill="#fff7ae"/></svg>','#e55636,#90255c'])
+games.push(['贪婪逃生舱','2–12 人 · 联网','online(10)','<svg viewBox="0 0 144 110" aria-hidden="true"><g stroke="#211a4b" stroke-width="5" stroke-linejoin="round" transform="rotate(35 72 55)"><path d="M58 79L72 111L86 79" fill="#ffd34f"/><path d="M57 44Q25 59 37 90L61 72M87 44Q119 59 107 90L83 72" fill="#ff6974"/><path d="M72 2Q40 28 54 80H90Q104 28 72 2Z" fill="#e5f6ff"/><path d="M72 2Q60 13 56 26H88Q84 13 72 2Z" fill="#ff6974"/><circle cx="72" cy="48" r="12" fill="#55e4ec"/></g><path fill="#f5f89d" d="M24 12l4 12 12 4-12 4-4 12-4-12-12-4 12-4ZM118 60l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/></svg>','#346be1,#47218c'])
+
 const pageSize=8, pages=Math.ceil(games.length/pageSize)
 hallPage=Math.max(0,Math.min(hallPage,pages-1))
 const version=document.querySelector('meta[name=party-version]').content
@@ -260,6 +280,7 @@ function roundSummary(r,m,local=false){
   const hit=r.log.at(-1)
   if(hit)return result('本轮中招',names[hit.to],names[hit.from]+' 的指认已确认，禁忌词为「'+r.words[hit.to]+'」。','','',r.log.length)
  }
+ if((m===9&&p==='blamed')||(m===10&&p==='landed'))return result(titles[m]+' · '+(r.lost.length?'本轮输家':'平局'),r.lost.length?list(r.lost):'无人落败',extraWhy(r),'start','再来一轮')
  if(m===8&&p==='timed')return result('盲数心跳 · 本轮输家',list(r.lost),beatWhy(r),'start','再来一轮')
  if(m===7&&p==='parked')return result(parkTypes[r.rule]+' · 本轮输家',list(r.lost),parkWhy(r),'parkAgain','再来一轮')
  if(m===6&&p==='sold'){
@@ -311,10 +332,10 @@ let room=null,timer,gen=0,busy=false,shown=false,token=localStorage.spyPartyToke
 localStorage.spyPartyToken=token
 function stopNet(){hideOutcome();outcome=null;clearInterval(timer);gen++;busy=false;room=null;shown=false}
 let bomb=false,bombMax=100
-const titles=['谁是卧底','秘密任务','默契大考验','数字炸弹','禁忌词挑战','少数派博弈','暗箱拍卖会','车位争夺战','盲数心跳'],minimum=[4,3,3,2,3,4,4,4,2]
+const titles=['谁是卧底','秘密任务','默契大考验','数字炸弹','禁忌词挑战','少数派博弈','暗箱拍卖会','车位争夺战','盲数心跳','精准甩锅','贪婪逃生舱'],minimum=[4,3,3,2,3,4,4,4,2,3,2]
 let taboo=false,tabooLevel=1
-function setMode(m){heartbeat=m===8;parking=m===7;auction=m===6;minority=m===5;taboo=m===4;bomb=m===3;quiz=m===2;mission=m===1}
-function modeId(){return heartbeat?8:parking?7:auction?6:minority?5:taboo?4:bomb?3:quiz?2:mission?1:0}
+function setMode(m){extraMode=m>=9?m:0;heartbeat=m===8;parking=m===7;auction=m===6;minority=m===5;taboo=m===4;bomb=m===3;quiz=m===2;mission=m===1}
+function modeId(){return extraMode|| (heartbeat?8:parking?7:auction?6:minority?5:taboo?4:bomb?3:quiz?2:mission?1:0)}
 function clearInvite(){if(/[?&](party|room|quiz|mission|bomb)=/.test(location.search))history.replaceState(null,'',location.pathname)}
 function resumeParty(){online(0);net('read')}
 function roomBar(pages){
@@ -419,7 +440,7 @@ function tabooUI(){
 }
 
 function paint(){paintRoom();updateOutcome()}
-function paintRoom(){if(room.i<0)return watchUI();if(heartbeat)return beatUI();if(parking)return parkUI();if(auction)return auctionUI();if(minority)return minorUI();if(taboo)return tabooUI();if(bomb)return bombUI();if(quiz)return quizUI();if(mission)return missionUI();
+function paintRoom(){if(room.i<0)return watchUI();if(extraMode)return extraUI();if(heartbeat)return beatUI();if(parking)return parkUI();if(auction)return auctionUI();if(minority)return minorUI();if(taboo)return tabooUI();if(bomb)return bombUI();if(quiz)return quizUI();if(mission)return missionUI();
 let r=room,{i,names,phase:p,out=[],tie,k,counts,ready,voted,roles}=r,N=j=>esc(names[j]),ids=names.map((_,j)=>j),live=ids.filter(j=>!out.includes(j)),me=isOwner(),can=live.includes(i),h=row('<small>谁是卧底 · <b>'+r.code+'</b> · '+N(i)+'</small>','<small id=sync>● 已连接</small>'),title=t=>'<h1>'+t+'</h1>',confirmBtn=(t,a,j,c='')=>btn(t,'sure(&quot;'+a+'&quot;,'+j+')',c)
 if(p==='wait'){
 let old=$('#spies')?.value
@@ -618,6 +639,63 @@ function submitBomb(){
  if(!/^[0-9]{1,3}$/.test(v)||+v<room.lo||+v>room.hi)return alert('请输入 '+room.lo+'～'+room.hi+' 之间的整数')
  net('guess',+v)
 }
+let extraMode=0
+const duelText=[
+ '秘密选两位不同的其他玩家，甩锅给一人，保护另一人。每份保护抵消一口锅，剩余锅最多者输。',
+ '每站同时暗选撤离或继续。撤离保住当前分数，继续有机会加分，爆炸则舱内全员归零。最终分数最低者输。'
+]
+function extraRules(){
+ modal(titles[extraMode]+' · 玩法','<p>'+duelText[extraMode-9]+'</p>'+(extraMode===9?
+ '<p>3～12 人。可以谈判、结盟，也可以临时改变主意。不能选自己。全员锁定后只公布每人的收锅数、保护数和剩余锅数，不公开谁选了谁。</p><p>例如收到 3 口锅和 1 份保护，剩 2 口。最多者并列同输，全部抵消则平局。</p>':
+ '<p>2～12 人，同舱出发。起始 1 分，安全前进可升到 2、4、7、12 分。每站只抽一次，全舱共用结果，爆炸概率依次是 12%、25%、45%、70%。</p><p>先撤离，再判定爆炸。到达 12 分自动撤离。撤离后可以继续观战、劝说。最低分并列同输，全员同分安全撤离算平局，全员爆炸则全输。</p>')+'<p>提交后不可更改。有人掉线可重进房间，房主也可放弃本轮返回准备区。</p>')
+}
+function extraWhy(r){
+ if(r.netHits)return r.lost.length?'最多剩 '+Math.max(...r.netHits)+' 口锅，已扣除保护。':'所有锅都被保护抵消了。'
+ return r.journey.at(-1).boom?'第 '+r.seq+' 站爆炸，仍在舱内的玩家归零。':r.lost.length?'全员安全，最低 '+Math.min(...r.scores)+' 分。':'全员安全撤离，得分相同。'
+}
+function flightLog(r){
+ return r.journey.slice().reverse().map((e,k)=>'<article class="duelLog"><b>第 '+(r.journey.length-k)+' 站 · '+(e.boom?'爆炸':e.stay.length?'安全通过':'全部撤离')+'</b>'+
+ [e.leave,e.stay].map((ids,i)=>ids.length?'<p>'+ids.map(j=>esc(r.names[j])).join('、')+' · '+(i?e.boom?'爆炸归零':e.next===12?'到达终点 12 分':'升至 '+e.next+' 分':e.value+' 分撤离')+'</p>':'').join('')+'</article>').join('')
+}
+function extraBoard(r,m){
+ return '<div class="duelBox '+(m===10?'space':'')+'">'+(r.lost.length?'本轮输家':'本轮平局')+'<h2>'+(r.lost.map(j=>esc(r.names[j])).join('、')||'无人落败')+'</h2><p>'+extraWhy(r)+'</p></div><article class="duelLog">'+
+ r.names.map((v,j)=>row('<span class="'+(r.lost.includes(j)?'fail':'')+'">'+esc(v)+'</span>',m===9?'<b>收锅 '+r.hits[j]+' · 保护 '+r.guards[j]+' · 剩 '+r.netHits[j]+'</b>':'<b>'+r.scores[j]+' 分</b>')).join('')+'</article>'+(m===10?flightLog(r):'')
+}
+function aimPick(j){
+ if(room.phase!=='aim'||room.done)return
+ if(choices.hit==null||choices.hit===j){choices={hit:choices.hit===j?null:j}}
+ else choices.guard=choices.guard===j?null:j
+ extraUI()
+}
+function extraUI(){
+ const r=room,{names,i,phase,code,mode:m}=r,host=isOwner(),N=j=>esc(names[j]),cmd=(t,a,j=0)=>btn(t,'sure(&quot;'+a+'&quot;,'+j+')','alt')
+ let h=row('<small>'+titles[m]+' · '+code+' · '+N(i)+'</small>','<small id=sync>● 已连接</small>')
+ if(phase==='wait'){
+  h+='<h1>等待好友 · '+names.length+'/12</h1>'+row('<strong>'+code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<article>'+names.map((_,j)=>row(N(j)+(i===j?' · 我':''),isSeatHost(j)?'<b>房主</b>':host?cmd('移除','kick',j):'')).join('')+'</article>'
+  h+='<p>'+duelText[m-9]+'</p>'
+  h+=host?(names.length>=minimum[m]?act('开始挑战','start'):'<p>至少 '+minimum[m]+' 人才能开始</p>'):'<p>等待房主开局</p>'+act('退出房间','leave',null,'alt')
+ }else if(r.lost){
+  h+=extraBoard(r,m)+(host?act('再来一轮','start'):'<p>等待房主继续</p>')
+ }else{
+  if(m===9){
+   const {hit,guard}=choices
+   h+='<div class="duelBox">精准甩锅<h2>'+(r.done?'选择已锁定':hit==null?'先选甩锅对象':guard==null?'再选一人保护':'确认你的选择')+'</h2><p>'+(r.done?'等全员提交后揭晓，不公开选择明细。':'甩锅给 '+(hit==null?'？':N(hit))+'　保护 '+(guard==null?'？':N(guard)))+'</p></div>'
+   if(!r.done){
+    h+='<div class="duelActions">'+names.map((_,j)=>j===i?'':btn((j===hit?'甩锅 · ':j===guard?'保护 · ':'')+N(j),'aimPick('+j+')',j===hit?'fire':j===guard?'guard':'')).join('')+'</div>'
+    h+=guard!=null?act('锁定选择','aim',JSON.stringify([hit,guard])):'<small>点已选的甩锅对象可重选，锁定后不可更改。</small>'
+   }
+  }else{
+   const safe=r.scores[i]!==null
+   h+='<div class="duelBox space">第 '+(r.seq+1)+' / 4 站 · 舱内 '+r.scores.filter(v=>v===null).length+' 人<h2>'+(safe?'已撤离 · '+r.scores[i]+' 分':r.value+' 分 → '+r.next+' 分')+'</h2><p>继续航行有 '+r.risk+'% 概率爆炸归零</p></div>'
+   h+=safe?'<p>你已安全，可以继续观战。</p>':r.done?'<p>已锁定，等待其他玩家。</p>':'<div class="duelActions">'+act('撤离 · 保住 '+r.value+' 分','fly',false,'safe')+act('继续 · 冲 '+r.next+' 分','fly',true,'risk')+'</div><small>一键锁定，全员决定后统一揭晓。最低分输。</small>'
+  }
+  h+='<p>等待 '+r.pending.map(N).join('、')+'</p>'
+  if(m===10)h+=flightLog(r)
+ }
+ if(host)h+=(phase==='wait'?'':cmd(r.lost?'返回准备区':'放弃本轮','reset'))+cmd('解散房间','close')
+ const y=scrollY;page(h);scrollTo(0,y)
+}
+
 let heartbeat=false
 function beatRules(){modal('盲数心跳','<p>2～12 人，同一目标，随机 4～9 秒。大家一起喊开始，轻点圆盘计时，前 2 秒可校准，随后凭感觉再点一次停止。目标包含校准时间。</p><p>可以出声干扰，别看手表。切到后台计时继续。全员完成后揭晓，绝对误差最大者输，并列同输。</p><p>开局满 45 秒且已有两人完成，房主可提前结算，未完成者不排名。</p>')}
 const secs=v=>(v/1000).toFixed(3)+' 秒',targetSec=r=>(r.target/1000).toFixed(2)+' 秒'
