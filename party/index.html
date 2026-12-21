@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.1.4"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.1.5"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}dialog{background:#282140;border:1px solid #514567;color:white;border-radius:24px;width:min(90%,420px)}dialog::backdrop{background:#090617cf}progress{width:100%;accent-color:#c8ff67}em{font-style:normal;font-size:22px}footer{text-align:center;color:#ada2ca;font-size:13px;margin-top:24px}
 .picked{background:#d9fa74;color:#112233}main{overflow-wrap:anywhere}
@@ -165,7 +165,7 @@ body:has(#playGuide[open]){overflow:hidden}
 .pool table{width:100%;text-align:right;table-layout:fixed;border-collapse:collapse}.pool td,.pool th{padding:9px 0;border-bottom:1px solid #ffffff20}.pool th{font-size:14px;color:#c9c2de}.pool td:last-child{font-weight:900}.pool :is(td,th):first-child{text-align:left;width:34%}.pool details{padding:14px;background:#ffffff0a;border-radius:14px;margin-bottom:8px}.pool summary{cursor:pointer}.step button,.step input{width:42px;padding:0;margin:0;height:44px;text-align:center}.step input{width:62px}
 .step.poolNet{gap:12px;margin:16px 0}.step.poolNet input{width:42%;font-size:26px;font-weight:800}.step.poolNet button{width:52px;font-size:26px}.poolNet>*{height:54px!important}.pool section:has(>button+button)>button{flex:1 1 0;width:auto;margin:0;padding:12px 4px;white-space:nowrap}.poolSets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 12px}.poolSets button{margin:0;padding:10px 0;font-size:16px;min-height:44px}.poolSets button[aria-pressed=true]{background:#455435;border-color:#dcfb88;color:#dcfb88}.pool button.go[aria-pressed=true]{opacity:1}
 .balls.seven{flex-wrap:wrap;gap:8px;max-width:300px;margin:auto}.balls.seven button{width:calc(25% - 7px);max-width:64px}
-</style><dialog id="peopleDlg"></dialog><dialog id=missionRules><h2>秘密任务 · 玩法</h2><p>① 3～12 人，房主分发任务。每个人都有一位不同的目标人物，只有你能看到自己的任务。</p><p>② 在聊天中自然引导目标完成指定行为，不要直接出示任务或强迫对方。完成后悄悄点「我完成了」。</p><p>③ 房主揭晓后，大家给其他人的申报匿名投票。严格超过其他玩家的一半认可才得分。4 人局需 2 票，5 人局需 3 票。</p><p>④ 轻松任务 1 分，挑战任务 2 分。最高分获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">明白了</button></dialog><dialog id=qRules><h2>默契大考验</h2><p>每题猜一猜，全场最多人会选谁？可以投自己，提交后不能更改。</p><p>全员提交后公开票数，不展示谁投给谁。投中最高票者得 1 分，并列最高也算。若每人最多只得一票，无人加分。</p><p>至少 3 人投票后房主可提前揭晓。未投票者该题不得分。累计得分最高者获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">我知道了</button></dialog><main></main><dialog id="playGuide" aria-labelledby="guideTitle">
+.poolNext{display:flex;align-items:center;gap:10px;margin:12px 0}.poolNext .go{flex:1;margin:0;padding:15px 4px;font-size:17px}.poolNext .personBtn{width:auto;margin:0;min-height:48px}.poolCounts{display:block;margin-top:8px}</style><dialog id="peopleDlg"></dialog><dialog id=missionRules><h2>秘密任务 · 玩法</h2><p>① 3～12 人，房主分发任务。每个人都有一位不同的目标人物，只有你能看到自己的任务。</p><p>② 在聊天中自然引导目标完成指定行为，不要直接出示任务或强迫对方。完成后悄悄点「我完成了」。</p><p>③ 房主揭晓后，大家给其他人的申报匿名投票。严格超过其他玩家的一半认可才得分。4 人局需 2 票，5 人局需 3 票。</p><p>④ 轻松任务 1 分，挑战任务 2 分。最高分获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">明白了</button></dialog><dialog id=qRules><h2>默契大考验</h2><p>每题猜一猜，全场最多人会选谁？可以投自己，提交后不能更改。</p><p>全员提交后公开票数，不展示谁投给谁。投中最高票者得 1 分，并列最高也算。若每人最多只得一票，无人加分。</p><p>至少 3 人投票后房主可提前揭晓。未投票者该题不得分。累计得分最高者获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">我知道了</button></dialog><main></main><dialog id="playGuide" aria-labelledby="guideTitle">
 <section><h2 id="guideTitle">推荐顺序</h2><button aria-label="关闭推荐顺序" onclick="this.closest('dialog').close()">×</button></section>
 <nav class="guideTabs" aria-label="选择聚会时长"><button>完整推荐</button><button>2 小时</button><button>4 小时</button></nav>
 <div class="guideBody" tabindex="0"></div>
@@ -821,8 +821,8 @@ function poolSubmit(){
  if(!/^[+-]?[0-9]+$/.test(v))return alert('请输入整数，打平填 0')
  net('poolNet',String(BigInt(v)))
 }
-function poolUI(){
- const r=room,{phase:p,i,names,log,sizes}=r,host=isOwner(),final=p==='poolFinal',y=scrollY
+function poolUI(resetScroll=false){
+ const r=room,{phase:p,i,names,log,sizes}=r,host=isOwner(),final=p==='poolFinal';let y=resetScroll?0:scrollY
  const ns=names.map(esc),list=f=>ns.map((n,j)=>row('<b>'+n+(i===j?'（我）':'')+'</b>',f(j))).join('')
  let h='<div class="pool"><small>🎱 桌球三国杀　·　'+(final?'本场结束':p==='wait'?'准备开球':'第 '+(log.length+Number(p!=='booked'))+' 局')+'</small>'
  if(p==='wait')h+=row('<strong>'+r.code+'</strong>',btn('复制邀请链接','shareRoom()','alt'))
@@ -855,19 +855,18 @@ function poolUI(){
  if(p==='review'){
   h+='<h2>核对本局</h2><article>'+poolBoard(r.points)+'</article>'+list(j=>r.ok[j]?'✓ 已确认':'待确认')+(r.ok[i]?'':act('确认本局结果','poolOK'))+act('有误，重新填分','poolRedo',null,'alt')
  }
- if(p==='booked')h+='<h2>本局已入账</h2><article>'+poolBoard(log.at(-1))+'</article>'
- if(log.length){
-  let total=ns.map((_,j)=>ns.map((_,k)=>log.reduce((v,m)=>v+BigInt(m[j][k]),0n)))
-  h+='<article><h2>本场累计 · '+log.length+' 局</h2>'+poolBoard(total,true)+'</article>'
-  log.forEach((m,k)=>h+='<details><summary>第 '+(k+1)+' 局明细</summary>'+poolBoard(m)+'</details>')
+ const next=p==='booked',can=host&&ns.length===3
+ if(choices.sizeSeq!==r.seq&&choices.sizeDraft){delete choices.sizeDraft;y=0}
+ const editing=next&&can&&!!choices.sizeDraft
+ if(next&&!editing){
+  if(can)h+='<div class="poolNext">'+act('下一局 · 重新发球','poolDeal')+btn('调整球数','poolSet(room.sizes.slice())','personBtn')+'</div>'
+  h+='<small class="poolCounts">下一局　'+ns.map((n,j)=>n+' '+sizes[j]+' 球').join(' · ')+'</small>'
+  if(!host)h+='<p>等待房主发球</p>'
  }
- if(p==='wait'||p==='booked'){
-  const next=p==='booked',can=host&&ns.length===3
-  if(choices.sizeSeq!==r.seq)delete choices.sizeDraft
-  const editing=next&&can&&!!choices.sizeDraft
+ if(p==='wait'||editing){
   const counts=editing?choices.sizeDraft:sizes,diff=counts.some(n=>n!==5)
-  const editable=can&&(!next||editing)
-  h+=row('<h2>'+(next?'下一局球数':'球号分配')+'</h2>',next&&can&&!editing?btn('调整球数','poolSet(room.sizes.slice())','personBtn'):'')
+  const editable=can
+  h+='<h2>'+(editing?'调整下一局球数':'球号分配')+'</h2>'
   if(editable){
    h+=row(btn('平均分配','poolSet([5,5,5])',diff?'alt':'go'),diff?'<button class="go" aria-pressed="true" disabled>让球模式</button>':btn('让球模式','poolSet([4,5,6])','alt'))
    if(diff){
@@ -878,13 +877,19 @@ function poolUI(){
   h+=list(j=>editable&&diff?btn(counts[j]+' 球 ⇄','poolSwap('+j+')','personBtn'):counts[j]+' 球')
   if(editable&&diff)h+='<p>点球数与下一位交换，自动跳过同球数。</p>'
   if(editing){
-   h+=row(btn('取消','delete choices.sizeDraft;poolUI()','alt'),act('保存分配','poolSize','choices.sizeDraft'))
+   h+=row(btn('取消','delete choices.sizeDraft;poolUI(true)','alt'),act('保存分配','poolSize','choices.sizeDraft'))
   }else{
    if(ns.length===3)h+='<p>每人球数保持不变，直到房主调整。每局随机重发球号。</p>'
-   h+=can?act(next?'下一局 · 重新发球':'随机发球','poolDeal'):'<p>'+(ns.length<3?'还差 '+(3-ns.length)+' 人，邀请好友加入房间':'等待房主发球')+'</p>'
-   if(can&&next)h+=btn('结束本场','if(confirm(&quot;结束本场并查看总成绩？&quot;))net(&quot;poolFinish&quot;)','alt')
+   h+=can?act('随机发球','poolDeal'):'<p>'+(ns.length<3?'还差 '+(3-ns.length)+' 人，邀请好友加入房间':'等待房主发球')+'</p>'
   }
  }
+ if(p==='booked')h+='<h2>本局已入账</h2><article>'+poolBoard(log.at(-1))+'</article>'
+ if(log.length){
+  let total=ns.map((_,j)=>ns.map((_,k)=>log.reduce((v,m)=>v+BigInt(m[j][k]),0n)))
+  h+='<article><h2>本场累计 · '+log.length+' 局</h2>'+poolBoard(total,true)+'</article>'
+  log.forEach((m,k)=>h+='<details><summary>第 '+(k+1)+' 局明细</summary>'+poolBoard(m)+'</details>')
+ }
+ if(can&&next&&!editing)h+=btn('结束本场','if(confirm(&quot;结束本场并查看总成绩？&quot;))net(&quot;poolFinish&quot;)','alt')
  if(final)h+='<p>请截图留存。重新开场、切换游戏、解散或房间过期后记录会清除。</p>'+(host?btn('清空记录，重新开场','if(confirm(&quot;清空本场全部记录？&quot;))net(&quot;reset&quot;)','alt'):'')
  page(h+'</div>');scrollTo(0,y)
 }
