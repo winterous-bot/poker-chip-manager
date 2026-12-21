@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.1.0"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.1.1"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}dialog{background:#282140;border:1px solid #514567;color:white;border-radius:24px;width:min(90%,420px)}dialog::backdrop{background:#090617cf}progress{width:100%;accent-color:#c8ff67}em{font-style:normal;font-size:22px}footer{text-align:center;color:#ada2ca;font-size:13px;margin-top:24px}
 .picked{background:#d9fa74;color:#112233}main{overflow-wrap:anywhere}
@@ -157,7 +157,10 @@ body:has(#playGuide[open]){overflow:hidden}
 #wxFriendCode{display:block;margin:auto;width:min(100%,max(172px,23svh),222px);border-radius:12px;background:white}
 @media(max-height:670px){#panel:has(.wxFriend) #qr{width:164px}}
 .pool{overflow-wrap:anywhere;margin-top:18px}.pool section{gap:8px;padding:8px 0}.pool section>b{min-width:0}.pool .felt{background:radial-gradient(ellipse at top,#12786d,#093f43);border:2px solid #4caa95}
-.balls,.step{display:flex;align-items:center;justify-content:center;gap:5px}.balls{padding:14px 0;gap:1%}.balls i{width:15.7%;max-width:62px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--felt,#216e69);box-shadow:inset 2px 3px 5px #fff7,inset -3px -5px 6px #0005,0 4px 6px #0005;font-style:normal}.balls i.stripe{background:linear-gradient(white 21%,var(--felt) 21% 79%,white 79%)}
+.balls,.step{display:flex;align-items:center;justify-content:center;gap:5px}.balls{padding:14px 0;gap:1%}.balls button{appearance:none;border:none;margin:0;padding:0;min-height:0;touch-action:manipulation;width:15.7%;max-width:62px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--felt,#216e69);box-shadow:inset 2px 3px 5px #fff7,inset -3px -5px 6px #0005,0 4px 6px #0005;font-style:normal}.balls button.stripe{background:linear-gradient(white 21%,var(--felt) 21% 79%,white 79%)}
+.balls button[aria-pressed=true]{background:#8b9299;box-shadow:inset 0 -4px 6px #0003;opacity:.78}
+.balls button[aria-pressed=true] b{background:#d9dedf;color:#353945;text-decoration:line-through}
+.pool .felt small{display:block;text-align:center;color:#def5ef}
 .balls b{border-radius:50%;background:#fff;color:#19142a;width:55%;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(13px,4vw,20px)}
 .pool table{width:100%;text-align:right;table-layout:fixed;border-collapse:collapse}.pool td,.pool th{padding:9px 0;border-bottom:1px solid #ffffff20}.pool th{font-size:14px;color:#c9c2de}.pool td:last-child{font-weight:900}.pool :is(td,th):first-child{text-align:left;width:34%}.pool details{padding:14px;background:#ffffff0a;border-radius:14px;margin-bottom:8px}.pool summary{cursor:pointer}.step button,.step input{width:42px;padding:0;margin:0;height:44px;text-align:center}.step input{width:62px}
 </style><dialog id="peopleDlg"></dialog><dialog id=missionRules><h2>秘密任务 · 玩法</h2><p>① 3～12 人，房主分发任务。每个人都有一位不同的目标人物，只有你能看到自己的任务。</p><p>② 在聊天中自然引导目标完成指定行为，不要直接出示任务或强迫对方。完成后悄悄点「我完成了」。</p><p>③ 房主揭晓后，大家给其他人的申报匿名投票。严格超过其他玩家的一半认可才得分。4 人局需 2 票，5 人局需 3 票。</p><p>④ 轻松任务 1 分，挑战任务 2 分。最高分获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">明白了</button></dialog><dialog id=qRules><h2>默契大考验</h2><p>每题猜一猜，全场最多人会选谁？可以投自己，提交后不能更改。</p><p>全员提交后公开票数，不展示谁投给谁。投中最高票者得 1 分，并列最高也算。若每人最多只得一票，无人加分。</p><p>至少 3 人投票后房主可提前揭晓。未投票者该题不得分。累计得分最高者获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">我知道了</button></dialog><main></main><dialog id="playGuide" aria-labelledby="guideTitle">
@@ -774,9 +777,22 @@ function submitBomb(){
 function poolRules(){
  modal('桌球三国杀 · 玩法','<p>三人固定顺序轮流击球，直到清台。房主选每人 5 球，或指定各拿 4、5、6 球。1–15 号随机分配，14 对应小王，15 对应大王。</p><p>先打完自己的球，再打进谁的球就从谁那里赢 1 分。犯规捞回的球再次打进也计分。</p><p>清台后房主点「本局结束」。每人只填从两位对手分别赢的分数，输分自动计算。三人确认后才计入总分。有人改分，全员重新提交确认。</p><p>解散、重置、切换游戏或连续 6 小时无操作会清除记录，请提前截图。</p>')
 }
+function poolMask(){
+ const key=poolDealKey()+':',value=localStorage.getItem('partyPoolMarks')||''
+ return value.startsWith(key)?Number(value.slice(key.length)):0
+}
+function poolDealKey(){
+ return room.members.find(m=>m.me).ref+':'+room.game
+}
+function poolMark(el,n){
+ const mask=poolMask()^(1<<n)
+ localStorage.setItem('partyPoolMarks',poolDealKey()+':'+mask)
+ el.setAttribute('aria-pressed',String(Boolean(mask&(1<<n))))
+}
 function poolBall(n){
+ const marked=Boolean(poolMask()&(1<<n))
  let color=['','#ffbd00','#2060ce','#e43742','#7848c7','#f57c16','#08846e','#952937','#171628'][(n-1)%8+1]
- return '<i style="--felt:'+color+'" class="'+(n>8?'stripe':'')+'"><b>'+n+'</b></i>'
+ return '<button type="button" aria-label="'+n+' 号球" aria-pressed="'+marked+'" onclick="poolMark(this,'+n+')" style="--felt:'+color+'" class="'+(n>8?'stripe':'')+'"><b>'+n+'</b></button>'
 }
 function poolBoard(matrix,final=false){
  const ns=room.names.map(esc),m=matrix.map(a=>a.map(BigInt)),sum=a=>a.reduce((x,y)=>x+y,0n)
@@ -800,7 +816,7 @@ function poolUI(){
  let h='<div class="pool"><small>🎱 桌球三国杀　·　'+(final?'本场结束':p==='wait'?'准备开球':'第 '+(log.length+Number(p!=='booked'))+' 局')+'</small>'
  if(p==='wait')h+=row('<strong>'+r.code+'</strong>',btn('复制邀请链接','shareRoom()','alt'))
  if(r.balls){
-  h+='<article class="felt">'+row('<b>我的球号</b>',btn(shown?'隐藏':'查看球号','shown=!shown;poolUI()','personBtn'))+'<div class="balls">'+r.balls.map(n=>shown?poolBall(n):'<i>?</i>').join('')+'</div></article>'
+  h+='<article class="felt"><b>我的球号</b><div class="balls">'+r.balls.map(poolBall).join('')+'</div><small>点灰，再点恢复 · 仅作个人记录</small></article>'
  }
  if(p==='table'){
   h+='<p>按顺序轮流击球，清完自己的球后，记住分别打进了谁的几个球。</p>'+list(j=>sizes[j]+' 球')+(host?btn('本局结束','if(confirm(&quot;已经清台，开始填分？&quot;))net(&quot;poolEnd&quot;)'):'<p>清台后等待房主开启填分</p>')
