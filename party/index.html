@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.1.3"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.1.4"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}dialog{background:#282140;border:1px solid #514567;color:white;border-radius:24px;width:min(90%,420px)}dialog::backdrop{background:#090617cf}progress{width:100%;accent-color:#c8ff67}em{font-style:normal;font-size:22px}footer{text-align:center;color:#ada2ca;font-size:13px;margin-top:24px}
 .picked{background:#d9fa74;color:#112233}main{overflow-wrap:anywhere}
@@ -777,7 +777,7 @@ function submitBomb(){
  net('guess',+v)
 }
 function poolRules(){
- modal('桌球三国杀 · 玩法','<p>三人固定顺序轮流击球，直到清台。房主选每人 5 球，或选择 4＋5＋6、4＋4＋7、3＋5＋7，让球时可点球数交换分配。1–15 号随机分配，14 对应小王，15 对应大王。</p><p>先打完自己的球，再打进谁的球就从谁那里赢 1 分。犯规捞回的球再次打进也计分。</p><p>清台后房主点「本局结束」。每人只填本局净分，赢为正、输为负、平为 0。三人合计必须为 0。三人确认后才计入总分。有人改分，全员重新提交确认。</p><p>解散、重置、切换游戏或连续 6 小时无操作会清除记录，请提前截图。</p>')
+ modal('桌球三国杀 · 玩法','<p>三人固定顺序轮流击球，直到清台。房主选每人 5 球，或选择 4＋5＋6、4＋4＋7、3＋5＋7，让球时可点球数交换分配。每局只随机重发球号，每人球数固定，房主可在局间点「调整球数」修改。1–15 号随机分配，14 对应小王，15 对应大王。</p><p>先打完自己的球，再打进谁的球就从谁那里赢 1 分。犯规捞回的球再次打进也计分。</p><p>清台后房主点「本局结束」。每人只填本局净分，赢为正、输为负、平为 0。三人合计必须为 0。三人确认后才计入总分。有人改分，全员重新提交确认。</p><p>解散、重置、切换游戏或连续 6 小时无操作会清除记录，请提前截图。</p>')
 }
 function poolMask(){
  const key=poolDealKey()+':',value=localStorage.getItem('partyPoolMarks')||''
@@ -862,24 +862,41 @@ function poolUI(){
   log.forEach((m,k)=>h+='<details><summary>第 '+(k+1)+' 局明细</summary>'+poolBoard(m)+'</details>')
  }
  if(p==='wait'||p==='booked'){
-  h+='<h2>'+(p==='wait'?'球号分配':'下一局分配')+'</h2>'
-  const can=host&&ns.length===3,diff=sizes[0]!==5||sizes[1]!==5
-  if(can)h+=row(act('平均分配','poolSize','[5,5,5]',diff?'alt':'go'),diff?'<button class="go" aria-pressed="true" disabled>让球模式</button>':act('让球模式','poolSize','[4,5,6]','alt'))
-  if(can&&diff){
-   const active=[...sizes].sort().join('')
-   h+='<div class="poolSets">'+['456','447','357'].map(v=>'<button class="alt" aria-pressed="'+(active===v)+'" onclick="net(&quot;poolSize&quot;,['+v.split('').join(',')+'])">'+v.split('').join('＋')+'</button>').join('')+'</div>'
+  const next=p==='booked',can=host&&ns.length===3
+  if(choices.sizeSeq!==r.seq)delete choices.sizeDraft
+  const editing=next&&can&&!!choices.sizeDraft
+  const counts=editing?choices.sizeDraft:sizes,diff=counts.some(n=>n!==5)
+  const editable=can&&(!next||editing)
+  h+=row('<h2>'+(next?'下一局球数':'球号分配')+'</h2>',next&&can&&!editing?btn('调整球数','poolSet(room.sizes.slice())','personBtn'):'')
+  if(editable){
+   h+=row(btn('平均分配','poolSet([5,5,5])',diff?'alt':'go'),diff?'<button class="go" aria-pressed="true" disabled>让球模式</button>':btn('让球模式','poolSet([4,5,6])','alt'))
+   if(diff){
+    const active=[...counts].sort().join('')
+    h+='<div class="poolSets">'+['456','447','357'].map(v=>'<button class="alt" aria-pressed="'+(active===v)+'" onclick="poolSet(['+v.split('').join(',')+'])">'+v.split('').join('＋')+'</button>').join('')+'</div>'
+   }
   }
-  h+=list(j=>can&&diff?btn(sizes[j]+' 球 ⇄','poolSwap('+j+')','personBtn'):sizes[j]+' 球')
-  if(can&&diff)h+='<p>点球数与下一位交换，自动跳过同球数。</p>'
-  h+=can?act(p==='wait'?'随机发球':'下一局 · 重新发球','poolDeal'):'<p>'+(ns.length<3?'还差 '+(3-ns.length)+' 人，邀请好友加入房间':'等待房主发球')+'</p>'
-  if(host&&p==='booked')h+=btn('结束本场','if(confirm(&quot;结束本场并查看总成绩？&quot;))net(&quot;poolFinish&quot;)','alt')
+  h+=list(j=>editable&&diff?btn(counts[j]+' 球 ⇄','poolSwap('+j+')','personBtn'):counts[j]+' 球')
+  if(editable&&diff)h+='<p>点球数与下一位交换，自动跳过同球数。</p>'
+  if(editing){
+   h+=row(btn('取消','delete choices.sizeDraft;poolUI()','alt'),act('保存分配','poolSize','choices.sizeDraft'))
+  }else{
+   if(ns.length===3)h+='<p>每人球数保持不变，直到房主调整。每局随机重发球号。</p>'
+   h+=can?act(next?'下一局 · 重新发球':'随机发球','poolDeal'):'<p>'+(ns.length<3?'还差 '+(3-ns.length)+' 人，邀请好友加入房间':'等待房主发球')+'</p>'
+   if(can&&next)h+=btn('结束本场','if(confirm(&quot;结束本场并查看总成绩？&quot;))net(&quot;poolFinish&quot;)','alt')
+  }
  }
  if(final)h+='<p>请截图留存。重新开场、切换游戏、解散或房间过期后记录会清除。</p>'+(host?btn('清空记录，重新开场','if(confirm(&quot;清空本场全部记录？&quot;))net(&quot;reset&quot;)','alt'):'')
  page(h+'</div>');scrollTo(0,y)
 }
+function poolSet(a){
+ if(room.phase==='wait')return net('poolSize',a)
+ choices.sizeSeq=room.seq
+ choices.sizeDraft=a
+ poolUI()
+}
 function poolSwap(j){
- const a=room.sizes.slice(),k=a[(j+1)%3]===a[j]?(j+2)%3:(j+1)%3
- ;[a[j],a[k]]=[a[k],a[j]];net('poolSize',a)
+ const a=(choices.sizeDraft||room.sizes).slice(),k=a[(j+1)%3]===a[j]?(j+2)%3:(j+1)%3
+ ;[a[j],a[k]]=[a[k],a[j]];poolSet(a)
 }
 let extraMode=0
 const duelText=[
