@@ -7,7 +7,7 @@ if(r.method!=='GET'||!r.url.startsWith(base))return
 e.respondWith((async()=>{
 let c=await caches.open(key),u=new URL(r.url),isPage=[base,base+'index.html'].includes(u.origin+u.pathname)
 try{
-let res=await fetch(r)
+let res=await fetch(r,isPage?{cache:'no-cache'}:{})
 if(res.ok&&isPage&&r.mode==='navigate')try{await c.put('./',res.clone())}catch{}
 return res
 }catch{
