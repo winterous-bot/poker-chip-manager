@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.2.0"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.2.1"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}dialog{background:#282140;border:1px solid #514567;color:white;border-radius:24px;width:min(90%,420px)}dialog::backdrop{background:#090617cf}progress{width:100%;accent-color:#c8ff67}em{font-style:normal;font-size:22px}footer{text-align:center;color:#ada2ca;font-size:13px;margin-top:24px}
 .picked{background:#d9fa74;color:#112233}main{overflow-wrap:anywhere}
@@ -188,7 +188,8 @@ function roomStrip(){
  if(!room?.members)return ''
  const members=room.members,owner=members.find(m=>m.host),me=members.find(m=>m.me)
  const missing=members.filter(m=>m.offline).length
- const tip=owner.offline?(owner.eligible?'房主离线 · 查看接管':'房主离线 · 等待接管'):me.away?'已申请离席':missing?missing+' 人离线':'房主 '+esc(owner.name)
+ const pending=members.filter(m=>m.request).length
+ const tip=pending?'<b style="color:#d9fa74">'+pending+' 人申请接回座位</b>':owner.offline?(owner.eligible?'房主离线 · 查看接管':'房主离线 · 等待接管'):me.away?'已申请离席':missing?missing+' 人离线':'房主 '+esc(owner.name)
  return '<button id="peopleBar" onclick="people()"><b>房间管理 · '+members.length+(room.mode===11?'/3':'/12')+'</b><span>'+tip+' ›</span></button>'
 }
 function people(){
@@ -198,11 +199,15 @@ function people(){
  const control=(title,a,m)=>btn(title,'manageMember(&quot;'+a+'&quot;,&quot;'+(m?.ref||'')+'&quot;)','personBtn')
  let h=row('<h2>房间 '+room.code+'</h2>',btn('关闭','closePeople()','alt'))
  h+=row('<small>'+members.filter(m=>m.seat>=0).length+' 人在场 · '+members.length+' 人入房</small>',btn('复制邀请链接','shareRoom()','personBtn'))
+ for(const m of members.filter(t=>t.request)){
+  const q=m.request
+  h+='<article class="tagNotice"><b>'+esc(m.name)+' · 接回座位</b><h2>核对码 '+esc(q.pin)+'</h2><p>请核对本人新手机上的数字。同意后旧页面将退出，当前进度和积分保留。</p>'+row(...[true,false].map(v=>btn(v?'同意接回':'拒绝','seatDecision(&quot;'+q.id+'&quot;,'+v+')',v?'yesTag':'alt')))+'</article>'
+ }
  if(owner.offline){
  h+='<p>房主已离线。'+(owner.eligible?'在场成员可主动接管。':'心跳中断满 120 秒后可接管。')+'</p>'
  if(!me.away&&owner.eligible&&!me.host&&(me.seat>=0||members.every(m=>m.seat<0||m.eligible)))h+=control(me.seat<0?'接管并结束本局':'接管房主','takeover')
  }
- const locked=room.mode===11&&!wait;if(locked)h+='<p>本场固定三人，离线后请用原设备返回。</p>';else if(me.host)h+='<p>临时离席前请先转让房主。转让不会交换座位。</p>'
+ const locked=room.mode===11&&!wait;if(locked)h+='<p>本场固定三人，换浏览器可用原昵称申请接回。</p>';else if(me.host)h+='<p>临时离席前请先转让房主。转让不会交换座位。</p>'
  else h+=control(me.away?'我要归队':wait||me.seat<0?'临时离席':'下一局离席','away')
  if(!locked)h+='<p>离席保留名额。本局名单固定，下一局只安排未离席成员。离线 90 秒后显示提醒。</p>'
  for(let m of members){
@@ -261,7 +266,7 @@ if(!r.ok||r.headers.get('X-Party-Offline'))throw Error()
 let doc=new DOMParser().parseFromString(await r.clone().text(),'text/html'),version=doc.querySelector('meta[name=party-version]')?.content
 if(!version||!/^\d+\.\d+(\.\d+)?$/.test(version))throw Error()
 if('serviceWorker'in navigator)navigator.serviceWorker.getRegistration().then(reg=>reg?.update()).catch(()=>{})
-if('caches'in window)try{let c=await caches.open('party-lobby-17');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
+if('caches'in window)try{let c=await caches.open('party-lobby-18');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
 if(version!==document.querySelector('meta[name=party-version]').content){location.replace(url.href);return}
 modal('已是最新版本','<p>微醺派对 V'+version+' · 已检查服务器版本</p>'+btn('重新加载','location.reload()'))
 }catch{modal('暂时无法检查更新','<p>请确认网络连接后重试。当前游戏记录已保留。</p>'+btn('知道了','dismiss()'))}
@@ -445,7 +450,7 @@ function updateOutcome(local=false){
 
 let room=null,timer,gen=0,busy=false,shown=false,token=localStorage.spyPartyToken||crypto.randomUUID()
 localStorage.spyPartyToken=token
-function stopNet(){syncSide(null);hideOutcome();outcome=null;clearInterval(timer);gen++;busy=false;room=null;shown=false}
+function stopNet(){stopRecovery();syncSide(null);hideOutcome();outcome=null;clearInterval(timer);gen++;busy=false;room=null;shown=false}
 let bomb=false,bombMax=100
 const titles=['谁是卧底','秘密任务','默契大考验','数字炸弹','禁忌词挑战','少数派博弈','暗箱拍卖会','车位争夺战','盲数心跳','精准甩锅','贪婪逃生舱','桌球三国杀'],minimum=[4,3,3,2,3,4,4,4,2,3,2,3]
 let taboo=false,tabooLevel=1
@@ -582,6 +587,14 @@ async function saveRoomSetting(select){
   controls.forEach(c=>c.disabled=false)
  }
 }
+let recoveryTimer
+function stopRecovery(){clearInterval(recoveryTimer);recoveryTimer=null}
+function seatDecision(id,accept){
+ const m=room?.members.find(t=>t.request?.id===id)
+ if(!m||!isOwner())return
+ if(accept&&!confirm('已当面核对 '+m.name+' 的核对码 '+m.request.pin+'？原页面将退出。'))return
+ net('decideSeat',{id,accept})
+}
 async function net(a,x,code=localStorage.partyRoomV2,op){
 if(busy){if(a!='read'&&busy==='read'){gen++;busy=false}else return}
 busy=a;let id=gen
@@ -589,6 +602,25 @@ try{let payload={token,a,x,code,op,sideEpoch:room?.side?.epoch,sideSeq:room?.sid
 let res=await fetch('https://wfvuhgcgqdxncbvxcyyd.supabase.co/functions/v1/party-unified',{method:'POST',headers:{apikey:'sb_publishable_8BHylyKfeQQrSngfULzZzQ_KF4uTUBo','Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(9000)}),z=await res.json()
 if(id!==gen)return
 if(!res.ok)throw Error()
+if(z.duplicate&&a==='join'){
+ modal('接回原座位','<p>房间 '+esc(code)+' 已有「'+esc(payload.nick)+'」。如果是你本人，可请房主确认，原有角色、积分和进度都保留。</p>'+btn('申请接回原座位','dismiss();net(&quot;recover&quot;,null,&quot;'+code+'&quot;)')+btn('换个昵称','dismiss()','alt'))
+ return
+}
+if(z.waiting){
+ if(a==='recover'){
+  stopRecovery()
+  modal('等待房主确认','<p>请让房主打开「房间管理」，当面核对以下数字并同意接回。</p><center><strong>'+esc(z.pin)+'</strong></center><p>2 分钟内有效。通过后会自动回到原座位。房主本人换设备，可由原页面确认，或离线满 2 分钟后由其他在场成员接管再确认。</p>')
+  const panel=$('#panel')
+  const until=Date.now()+125000
+  recoveryTimer=setInterval(()=>{
+   if(!panel.open||Date.now()>until){stopRecovery();if(panel.open){dismiss();alert('请重新加入房间')}return}
+   net('recoverStatus',z.id,code)
+  },1500)
+ }
+ return
+}
+if(a==='recoverStatus'){stopRecovery();dismiss()}
+
 if(z.left||['请重新加入','房间不存在或已结束'].includes(z.error)&&a=='read'){delete localStorage.partyRoomV2;closePanels();lobby();if(z.error)alert(z.error);return}
 if(z.error){if(a==='read'&&room){if($('#sync'))$('#sync').textContent='重连中…'}else alert(z.error);return}
 if($('#sync'))$('#sync').textContent='● 已连接'
@@ -624,7 +656,7 @@ if(JSON.stringify(room)!==JSON.stringify(z)){
  let bar=$('#peopleBar');if(bar)bar.outerHTML=roomStrip();if($('#peopleDlg')?.open)people();return
  }
  if(room?.phase!==z.phase||room?.game!==z.game){shown=false;choices={};scrollTo(0,0)}room=z;paint();if($('#peopleDlg')?.open)people()}
-}catch{if(id===gen){if($('#sync'))$('#sync').textContent='重连中…';if(a!='read'||!room)alert('网络异常，请检查连接后重试')}}
+}catch{if(id===gen){if($('#sync'))$('#sync').textContent='重连中…';if(a==='recoverStatus'){if($('#panel p'))$('#panel p').textContent='网络不稳定，正在重试。请房主核对数字。'}else if(a!='read'||!room)alert('网络异常，请检查连接后重试')}}
 finally{if(id===gen)busy=false}
 }
 const act=(title,a,x=null,c='go')=>btn(title,'net(&quot;'+a+'&quot;,'+x+')',c)
