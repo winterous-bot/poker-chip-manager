@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.2.2"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.2.3"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}dialog{background:#282140;border:1px solid #514567;color:white;border-radius:24px;width:min(90%,420px)}dialog::backdrop{background:#090617cf}progress{width:100%;accent-color:#c8ff67}em{font-style:normal;font-size:22px}footer{text-align:center;color:#ada2ca;font-size:13px;margin-top:24px}
 .picked{background:#d9fa74;color:#112233}main{overflow-wrap:anywhere}
@@ -161,7 +161,8 @@ body:has(#playGuide[open]){overflow:hidden}
 #longGame{max-height:88dvh;overscroll-behavior:contain;overflow-wrap:anywhere;padding-top:0}
 .backLong{position:sticky;top:0;padding:12px 0;background:#292141;z-index:2}
 .backLong button{font-size:14px;padding:11px;margin:0;width:auto}
-</style><dialog id="longGame" aria-label="长期游戏"></dialog><dialog id="peopleDlg"></dialog><dialog id=missionRules><h2>秘密任务 · 玩法</h2><p>① 3～12 人，房主分发任务。每个人都有一位不同的目标人物，只有你能看到自己的任务。</p><p>② 在聊天中自然引导目标完成指定行为，不要直接出示任务或强迫对方。完成后悄悄点「我完成了」。</p><p>③ 房主揭晓后，大家给其他人的申报匿名投票。严格超过其他玩家的一半认可才得分。4 人局需 2 票，5 人局需 3 票。</p><p>④ 轻松任务 1 分，挑战任务 2 分。最高分获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">明白了</button></dialog><dialog id=qRules><h2>默契大考验</h2><p>每题猜一猜，全场最多人会选谁？可以投自己，提交后不能更改。</p><p>全员提交后公开票数，不展示谁投给谁。投中最高票者得 1 分，并列最高也算。若每人最多只得一票，无人加分。</p><p>至少 3 人投票后房主可提前揭晓。未投票者该题不得分。累计得分最高者获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">我知道了</button></dialog><main></main><dialog id="playGuide" aria-labelledby="guideTitle">
+.workAnswers{display:grid;gap:10px}.workOption{display:flex;gap:12px;align-items:center;text-align:left;width:100%;font-size:17px;padding:13px;background:#433465;border:1px solid #8269b4;color:white}.workOption b{display:grid;place-items:center;background:#d9fa74;color:#251e39;border-radius:10px;width:32px;height:32px;flex:none}
+</style><dialog id="longGame" aria-label="长期游戏"></dialog><dialog id="peopleDlg"></dialog><dialog id=missionRules><h2>秘密任务 · 玩法</h2><p>① 3～12 人，房主分发任务。每个人都有一位不同的目标人物，只有你能看到自己的任务。</p><p>② 在聊天中自然引导目标完成指定行为，不要直接出示任务或强迫对方。完成后悄悄点「我完成了」。</p><p>③ 房主揭晓后，大家给其他人的申报匿名投票。严格超过其他玩家的一半认可才得分。4 人局需 2 票，5 人局需 3 票。</p><p>④ 轻松任务 1 分，挑战任务 2 分。最高分获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">明白了</button></dialog><dialog id=qRules><h2>默契大考验</h2><p><b>同事模式</b>　不用点名。每题三个选项，猜大家会选哪一个。选中最高票答案得 1 分，并列也算。所有答案各得一票时无人得分。</p><b>其他题库</b><p>每题猜一猜，全场最多人会选谁？可以投自己，提交后不能更改。</p><p>全员提交后公开票数，不展示谁投给谁。投中最高票者得 1 分，并列最高也算。若每人最多只得一票，无人加分。</p><p>至少 3 人投票后房主可提前揭晓。未投票者该题不得分。累计得分最高者获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">我知道了</button></dialog><main></main><dialog id="playGuide" aria-labelledby="guideTitle">
 <section><h2 id="guideTitle">推荐顺序</h2><button aria-label="关闭推荐顺序" onclick="this.closest('dialog').close()">×</button></section>
 <nav class="guideTabs" aria-label="选择聚会时长"><button>完整推荐</button><button>2 小时</button><button>4 小时</button></nav>
 <div class="guideBody" tabindex="0"></div>
@@ -266,7 +267,7 @@ if(!r.ok||r.headers.get('X-Party-Offline'))throw Error()
 let doc=new DOMParser().parseFromString(await r.clone().text(),'text/html'),version=doc.querySelector('meta[name=party-version]')?.content
 if(!version||!/^\d+\.\d+(\.\d+)?$/.test(version))throw Error()
 if('serviceWorker'in navigator)navigator.serviceWorker.getRegistration().then(reg=>reg?.update()).catch(()=>{})
-if('caches'in window)try{let c=await caches.open('party-lobby-19');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
+if('caches'in window)try{let c=await caches.open('party-lobby-20');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
 if(version!==document.querySelector('meta[name=party-version]').content){location.replace(url.href);return}
 modal('已是最新版本','<p>微醺派对 V'+version+' · 已检查服务器版本</p>'+btn('重新加载','location.reload()'))
 }catch{modal('暂时无法检查更新','<p>请确认网络连接后重试。当前游戏记录已保留。</p>'+btn('知道了','dismiss()'))}
@@ -387,7 +388,7 @@ function roundSummary(r,m,local=false){
   const quiz=m===2,win=quiz?r.counts.map((_,j)=>r.leaders.includes(j)):r.win
   const won=r.counts.reduce((n,c,j)=>n+(win[j]?c:0),0),lost=won?r.submitted-won:0
   const mine=r.mine==null?'你未投票':!won?'本题平局':win[r.mine]?'你赢了':'你输了'
-  const why=!won?'无人满足获胜条件，本题不判负。':(quiz?'投中最高票者获胜。':stylesM[r.real]+' · '+hintsM[r.real])+' 已投 '+r.submitted+' 人，'+lost+' 人落败。'
+  const why=!won?'无人满足获胜条件，本题不判负。':(quiz?(r.options?'最高票 · '+r.leaders.map(j=>r.options[j]).join('、')+'。':'投中最高票者获胜。'):stylesM[r.real]+' · '+hintsM[r.real])+' 已投 '+r.submitted+' 人，'+lost+' 人落败。'
   return result('第 '+seq+' / '+total+' 题 · 匿名投票',mine,why,seq===total?'finish':'next',seq===total?'查看总排名':'下一题')
  }
  if(m===3&&p==='boom')return result('本轮输家',names[r.turn],'第 '+r.history.length+' 次猜数命中炸弹 '+r.history[0].x+'。','bomb',r.members.filter(m=>!m.away).length<2?'回准备区等好友':'再来一轮')
@@ -599,7 +600,7 @@ function seatDecision(id,accept){
 async function net(a,x,code=localStorage.partyRoomV2,op){
 if(busy){if(a!='read'&&busy==='read'){gen++;busy=false}else return}
 busy=a;let id=gen
-try{let payload={token,a,x,code,op,sideEpoch:room?.side?.epoch,sideSeq:room?.side?.seq,nick:localStorage.spyPartyName,game:room?.game,seq:room?.seq,mode:modeId(),epoch:room?.epoch}
+try{let payload={quizChoices:true,token,a,x,code,op,sideEpoch:room?.side?.epoch,sideSeq:room?.side?.seq,nick:localStorage.spyPartyName,game:room?.game,seq:room?.seq,mode:modeId(),epoch:room?.epoch}
 let res=await fetch('https://wfvuhgcgqdxncbvxcyyd.supabase.co/functions/v1/party-unified',{method:'POST',headers:{apikey:'sb_publishable_8BHylyKfeQQrSngfULzZzQ_KF4uTUBo','Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(9000)}),z=await res.json()
 if(id!==gen)return
 if(!res.ok)throw Error()
@@ -864,12 +865,13 @@ function minorUI(){
 function quizUI(){
 let {names,i,code,phase:p,seq,total,question,submitted,mine,counts,leaders,scores}=room
 let ids=names.map((_,j)=>j),N=j=>esc(names[j]),host=isOwner()
-let h=row('<small>默契大考验 · '+code+' · '+N(i)+'</small>','<small id=sync>● 已连接</small>')
+const choicesQ=room.options,optionsQ=choicesQ||names,labelQ=j=>esc(optionsQ[j])
+let h=row('<small>'+(choicesQ?'同事模式':'默契大考验')+' · '+code+' · '+N(i)+'</small>','<small id=sync>● 已连接</small>')
 let big=t=>'<h1>'+t+'</h1>',cmd=(t,a,x=0,c='alt')=>btn(t,'sure(&quot;'+a+'&quot;,'+x+')',c)
 if(p==='wait'){
 h+=big('等待好友 · '+names.length+'/12')+row('<strong>'+code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<article>'+ids.map(j=>row(N(j)+(j===i?' · 我':''),isSeatHost(j)?'<b>房主</b>':host?cmd('移除','kick',j):'')).join('')+'</article>'
-let select=(arr,key,v)=>'<select onchange="'+key+'=+this.value">'+arr.map(([a,t])=>'<option value="'+a+'" '+(a===v?'selected':'')+'>'+t+'</option>').join('')+'</select>'
-h+=host?row('题库',select(['随机混合','轻松破冰','好友调侃','老友畅聊'].map((t,j)=>[j,t]),'pack',pack))+row('题数',select([5,10,15].map(j=>[j,j+' 题']),'lengthQ',lengthQ))+(names.length>=3?btn('开始游戏','net(&quot;start&quot;,[pack,lengthQ])'):'<p>至少 3 人才能开始</p>'):'<p>等待房主选择题库</p>'+act('退出房间','leave',null,'alt')
+let select=(arr,key,v)=>'<select onchange="'+key+'=+this.value;document.getElementById(&quot;workHint&quot;).hidden=pack!==4">'+arr.map(([a,t])=>'<option value="'+a+'" '+(a===v?'selected':'')+'>'+t+'</option>').join('')+'</select>'
+h+=host?row('题库',select(['随机混合','轻松破冰','好友调侃','老友畅聊','同事模式'].map((t,j)=>[j,t]),'pack',pack))+'<p id="workHint" '+(pack===4?'':'hidden')+'>适合刚认识的同事 · 36 道情境题，匿名三选一，不用点名。请全员更新至 V3.2.3 或更高版本。</p>'+row('题数',select([5,10,15].map(j=>[j,j+' 题']),'lengthQ',lengthQ))+(names.length>=3?btn('开始游戏','net(&quot;start&quot;,[pack,lengthQ])'):'<p>至少 3 人才能开始</p>'):'<p>等待房主选择题库</p>'+act('退出房间','leave',null,'alt')
 }else if(p==='final'){
 let ranking=ids.sort((a,b)=>scores[b]-scores[a]),best=scores[ranking[0]]
 h+=big('默契排行榜')+'<aside style="background:linear-gradient(135deg,#af2566,#de514b)"><small>共答 '+seq+' 题</small><h2>'+(best?'🏆 '+ranking.filter(j=>scores[j]===best).map(N).join('、'):'本局无人得分')+'</h2></aside><article>'+ranking.map(j=>row((1+scores.filter(t=>t>scores[j]).length)+'　'+N(j)+(j===i?' · 我':''),'<b>'+scores[j]+' 分</b>')).join('')+'</article>'
@@ -878,16 +880,16 @@ h+=host?act('再来一局','reset'):'<p>等待房主重新开局</p>'
 h+='<aside style="background:linear-gradient(135deg,#a72362,#dd514b)"><small>第 '+seq+' / '+total+' 题　·　我的积分 '+scores[i]+'</small><h2 style="margin:18px 0">'+question+'</h2></aside>'
 if(p==='choose'){
 h+='<p>已提交 '+submitted+' / '+names.length+' 人</p><progress value="'+submitted+'" max="'+names.length+'"></progress>'
-h+=mine===null?'<p>选出你猜的最高票人选，可以投自己。</p><div class=grid>'+ids.map(j=>btn(N(j)+(j===i?' · 我':''),'voteQ('+j+')')).join('')+'</div>':'<article>你选了 <b>'+N(mine)+'</b><p>等待其他人提交后自动揭晓</p></article>'
+h+=mine===null?(choicesQ?'<p>猜猜哪项票数最高？匿名投票，选中得 1 分。</p><div class="workAnswers">'+choicesQ.map((t,j)=>btn('<b>'+('ABC'[j])+'</b>'+esc(t),'voteQ('+j+')','workOption')).join('')+'</div>':'<p>选出你猜的最高票人选，可以投自己。</p><div class=grid>'+ids.map(j=>btn(N(j)+(j===i?' · 我':''),'voteQ('+j+')')).join('')+'</div>'):'<article>你选了 <b>'+labelQ(mine)+'</b><p>等待其他人提交后自动揭晓</p></article>'
 if(host&&submitted>=3)h+=btn('提前揭晓','revealQ()','alt')
 }else{
-h+='<article><b>'+(leaders.length?'最高票 · '+leaders.map(N).join('、'):'选票分散，本题无人得分')+'</b><p>'+(mine===null?'未投票':'你选了 '+N(mine)+(leaders.includes(mine)?'　+1 分':'　+0 分'))+'</p>'+ids.sort((a,b)=>counts[b]-counts[a]).map(j=>row(N(j),'<b>'+counts[j]+' 票</b>')+'<progress max="'+submitted+'" value="'+counts[j]+'"></progress>').join('')+'</article>'
+h+='<article><b>'+(leaders.length?'最高票 · '+leaders.map(labelQ).join('、'):'选票分散，本题无人得分')+'</b><p>'+(mine===null?'未投票':'你选了 '+labelQ(mine)+(leaders.includes(mine)?'　+1 分':'　+0 分'))+'</p>'+optionsQ.map((_,j)=>j).sort((a,b)=>counts[b]-counts[a]).map(j=>row(labelQ(j),'<b>'+counts[j]+' 票</b>')+'<progress max="'+submitted+'" value="'+counts[j]+'"></progress>').join('')+'</article>'
 h+=host?(seq===total?act('查看最终排名','finish'):act('下一题','next')+btn('提前结算','finishQ()','alt')):'<p>等待房主继续</p>'
 }}
 if(host){if(p==='choose'||p==='result')h+=cmd('放弃本局','reset');h+=cmd('解散房间','close')}
 let y=scrollY;page(h);scrollTo(0,y)
 }
-function voteQ(j){if(confirm('选「'+room.names[j]+'」？提交后不能更改。'))net('cast',j)}
+function voteQ(j){if(confirm('选「'+(room.options||room.names)[j]+'」？提交后不能更改。'))net('cast',j)}
 function revealQ(){if(confirm('还有人未投票，立即揭晓？未投票者本题不得分。'))net('reveal')}
 function finishQ(){if(confirm('按已答题目结算本局？'))net('finish')}
 
