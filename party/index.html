@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.9.0"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.9.1"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}.agentCase{border:1px solid #ac89dc}.agentCase b{color:#ddfa82}.agentCase h2,.agentEnd h2{font-size:21px;overflow-wrap:anywhere}.agentEnd{background:linear-gradient(130deg,#16504f,#432768)}.agentEnd p{color:#fff;overflow-wrap:anywhere}.playHelp{max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;line-height:1.55;overflow-wrap:anywhere}
 .playHelp h2{font-size:21px;margin:2px 0 12px}
@@ -156,6 +156,39 @@ body:has(#playGuide[open]){overflow:hidden}
  .guideBody th div span{display:none}
  .guideBody thead th{font-size:11px}
  .guideBody th,.guideBody td{padding-inline:1px}
+}
+#playGuide .guideMeta{display:flex;justify-content:space-between;align-items:center;margin:3px 2px 8px}
+.guideMeta b{font-size:15px}
+.guideTracks{background:#171329a6;border:1px solid #ffffff18;border-radius:15px;padding:10px 12px}
+.guideTrack{display:grid;grid-template-columns:1fr auto 58px;align-items:center;gap:5px;font-size:13px;--ink:#c5acff}
+.guideTrack+.guideTrack{margin-top:10px;--ink:#72e2d1}
+.guideTrack>div:first-child{display:flex;gap:5px;align-items:center;font-weight:700}
+.guideTrack span{display:flex}
+.guideTrack svg{width:21px;height:21px}
+.guideTrack strong{font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink)}
+.guideTrack small{text-align:right;font-size:12px;color:#e4dcff}
+.guideRail{grid-column:1/-1;background:#ffffff1a}
+.guideRail,.guideRail div{height:4px;border-radius:8px}
+.guideRail div{background:var(--ink)}
+#playGuide .guideBody p{margin:7px 2px 9px;color:#c7bedf}
+.guideBody th .guideLabel{flex-direction:column;align-items:flex-start;gap:0;line-height:1.3}
+.guideLabel small{font-weight:500;font-size:10px;color:#c1b5e6}
+.guideTag{display:inline-block;padding:3px 9px;border-radius:8px;background:#d9fa741a;color:#d9fa74;font-size:11px}
+.guideBody .end .guideTag{color:#d2bbff;background:#b693ff24}
+.guideBody .meal .guideTag{color:#f7cf98;background:#ffbe741a}
+.guideBody .meal th{color:#f7cf98}
+.guideBody .start td:first-child{color:#d9fa74}
+.guideBody .end td:first-child{color:#d2bbff}
+@media(max-width:360px){
+ .guideTrack{grid-template-columns:1fr auto 48px;font-size:12px}
+ .guideTrack strong,.guideTrack small{font-size:11px}
+ .guideTracks{padding:8px}
+ .guideTrack span{display:none}
+}
+@media(max-height:480px){
+ #playGuide[open]{gap:3px;padding-block:5px}
+ #playGuide button{min-height:30px}
+ .guideFoot{padding-top:3px}
 }
 .hall .tiles .soon{height:100%;min-height:0;gap:1px;padding:4px;border:1.5px dashed #a596dc99;background:radial-gradient(ellipse at 50% 30%,#59478577,transparent 70%),linear-gradient(145deg,#342a52,#211c38);color:#e0d7ff}
 .hall .tiles .soon svg{height:54%;min-height:0;flex-shrink:1}
@@ -323,7 +356,7 @@ if(!r.ok||r.headers.get('X-Party-Offline'))throw Error()
 let doc=new DOMParser().parseFromString(await r.clone().text(),'text/html'),version=doc.querySelector('meta[name=party-version]')?.content
 if(!version||!/^\d+\.\d+(\.\d+)?$/.test(version))throw Error()
 if('serviceWorker'in navigator)navigator.serviceWorker.getRegistration().then(reg=>reg?.update()).catch(()=>{})
-if('caches'in window)try{let c=await caches.open('party-lobby-31');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
+if('caches'in window)try{let c=await caches.open('party-lobby-32');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
 if(version!==document.querySelector('meta[name=party-version]').content){location.replace(url.href);return}
 modal('已是最新版本','<p>微醺派对 V'+version+' · 已检查服务器版本</p>'+btn('重新加载','location.reload()'))
 }catch{modal('暂时无法检查更新','<p>请确认网络连接后重试。当前游戏记录已保留。</p>'+btn('知道了','dismiss()'))}
@@ -331,32 +364,68 @@ finally{el.disabled=false;el.textContent='检查更新'}
 }
 function modes(){let active=s.phase&&s.phase!=='end';modal('谁是卧底','<p>4–12 人 · 选择游玩方式</p>'+btn('多人联网','dismiss();online()')+btn(active?'继续单机游戏':'单机传递','dismiss();'+(active?'render()':'setup()'),'wide')+row(btn('玩法说明','dismiss();rules()','alt'),active?btn('结束并新开','dismiss();restart()','alt'):s.phase?btn('上局结果','dismiss();render()','alt'):''))}
 const guideRatings=[[4,5],[2,4],[2,4],[1,3],[2,5],[4,4],[5,3],[1,4],[1,5],[2,5],[2,5]]
+// Durations are elapsed minutes. Background games only reserve setup and settlement time.
 const guidePlans=[
- ['完整推荐',0,'适合 6–10 人，按现场气氛调整轮数。',[[[3,5],[7,8],[2,10]],[[1,15],[4,15]],[[6,15],[5,12],[0,20]],[[9,12],[10,12]],[[8,8]]]],
- ['2 小时',30,'精简到 8 款，卧底玩一局，留足时间给最后的对决。',[[[3,5],[7,8],[2,10]],[[4,12]],[[0,20]],[[9,12],[10,15]],[[8,8]]]],
- ['4 小时',60,'先发秘密任务，边吃边聊。任务结算后再切换游戏。',[[[3,8],[2,15]],[[1,20],[4,20]],[[6,20],[0,25],[5,15]],[[7,12],[9,18],[10,17]],[[8,10]]]]
+ ['完整推荐','6–10',[
+  [[3,5],[7,5]],
+  [[1,5,'start'],[4,5,'start'],[2,15],[-1,30,'meal','用餐交流']],
+  [[5,10],[6,15],[0,20],[1,5,'end']],
+  [[9,10],[10,10]],
+  [[4,5,'end'],[8,10]]
+ ]],
+ ['2 小时','4–8',[
+  [[3,5]],
+  [[1,5,'start'],[4,5,'start'],[2,15],[-1,30,'meal','用餐交流']],
+  [[0,20],[1,5,'end']],
+  [[7,5],[9,10],[10,10]],
+  [[4,5,'end'],[8,5]]
+ ]],
+ ['4 小时','6–12',[
+  [[3,10],[7,10]],
+  [[1,5,'start'],[4,5,'start'],[2,15,'','破冰局'],[-1,45,'meal','用餐交流']],
+  [[5,15],[6,20],[0,30],[1,10,'end'],[-1,15,'meal','休息加菜']],
+  [[2,15,'','熟人局'],[9,15],[10,15]],
+  [[4,5,'end'],[8,10]]
+ ]]
 ]
 function openGuide(games){
  const d=$('#playGuide'),body=d.querySelector('.guideBody'),tabs=d.querySelectorAll('.guideTabs button')
  const art=new Map(games.map(([name,,,svg])=>[name,svg]))
  const stages=['轻松破冰','社交升温','智力博弈','全场高潮','轻松收尾']
- const colors=['#ddfa82','#6ee7da','#c1a7ff','#ff9c82','#82cdff']
+ const colors=['#ddfa82','#6ee7da','#c1a7ff','#ff9c82','#ffdc83']
  const rating=n=>'<span class="meter" aria-label="'+n+' 星">'+ '★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i></span>'
  let current=0
  function render(p){
   if(!guidePlans[p])return
   current=p
-  const [name,rest,note,groups]=guidePlans[p],rows=groups.flat(),sum=a=>a.reduce((v,r)=>v+r[1],0),total=sum(rows)
-  let order=0
+  const [name,people,groups]=guidePlans[p],rows=groups.flat()
+  const sum=a=>a.reduce((v,r)=>v+r[1],0),total=sum(rows),rest=sum(rows.filter(r=>r[2]==='meal'))
+  const count=new Set(rows.map(r=>r[0]).filter(m=>m>=0)).size
+  const clock=n=>[Math.floor(n/60),n%60].map(x=>String(x).padStart(2,'0')).join(':')
+  const icon=m=>'<span aria-hidden="true">'+(m<0?'🍽️':art.get(titles[m]))+'</span>'
+  const track=m=>{
+   const offset=kind=>sum(rows.slice(0,rows.findIndex(r=>r[0]===m&&r[2]===kind)))
+   const a=offset('start'),b=offset('end')
+   return '<div class="guideTrack"><div>'+icon(m)+titles[m]+'</div><strong>'+clock(a)+' → '+clock(b)+'</strong><small>'+(b-a)+' 分</small><div class="guideRail" aria-hidden="true"><div style="margin-left:'+100*a/total+'%;width:'+100*(b-a)/total+'%"></div></div></div>'
+  }
+  let minute=0
+  function line([m,min,kind='',note='']){
+   const at=clock(minute);minute+=min
+   const tag={start:'启动后台',end:m===1?'任务揭晓':'后台结算',meal:'后台继续'}[kind]
+   const label=m<0?note:titles[m],detail=m>=0&&note?'<small>'+note+'</small>':''
+   const rate=tag?'<td colspan="2"><b class="guideTag">'+tag+'</b></td>':'<td>'+rating(guideRatings[m][0])+'</td><td>'+rating(guideRatings[m][1])+'</td>'
+   return '<tr class="'+kind+'"><td>'+at+'</td><th scope="row"><div>'+icon(m)+'<div class="guideLabel">'+label+detail+'</div></div></th><td>'+min+'分</td>'+rate+'</tr>'
+  }
   tabs.forEach((t,j)=>t.setAttribute('aria-pressed',String(j===p)))
-  d.querySelector('.guideCount').textContent=(p+1)+' / 3'
+  d.querySelector('.guideCount').textContent=(p+1)+' / '+guidePlans.length
   d.querySelector('.prevGuide').disabled=p===0
-  d.querySelector('.nextGuide').disabled=p===2
-  body.innerHTML='<div class="guideMeta"><b>'+rows.length+' 款游戏 · '+total+' 分钟</b>'+(rest?' ＋ '+rest+' 分钟用餐休息':' · 仅计游戏时间')+'</div><p>'+note+'</p>'+
-   '<table aria-label="'+name+'游玩顺序"><thead><tr><th>顺序</th><th>游戏</th><th>时长</th><th>烧脑程度</th><th>气氛热度</th></tr></thead>'+
-   groups.map((group,k)=>'<tbody style="--tone:'+colors[k]+'"><tr><th scope="rowgroup" colspan="5"><span>'+sum(group)+' 分钟</span>'+stages[k]+'</th></tr>'+
-    group.map(([m,min])=>'<tr><td>'+String(++order).padStart(2,'0')+'</td><th scope="row"><div><span aria-hidden="true">'+art.get(titles[m])+'</span>'+titles[m]+'</div></th><td>'+min+'分</td><td>'+rating(guideRatings[m][0])+'</td><td>'+rating(guideRatings[m][1])+'</td></tr>').join('')+'</tbody>').join('')+
-   '<tfoot><tr><th colspan="5">合计 '+(total+rest)+' 分钟'+(rest?'（含用餐休息）':'（仅游戏）')+'</th></tr></tfoot></table>'
+  d.querySelector('.nextGuide').disabled=p===guidePlans.length-1
+  body.innerHTML='<div class="guideMeta"><b>'+count+' 款游戏 · '+total+' 分钟</b><span>建议 '+people+' 人</span></div>'+
+   '<div class="guideTracks">'+track(1)+track(4)+'</div>'+
+   '<p>00:00 为聚会开始。每开一款后台游戏，房主就点「保留本局，另开游戏」。'+(p===2?'禁忌词只剩一人时自动结算。':'')+'</p>'+
+   '<table aria-label="'+name+'游玩顺序"><thead><tr><th>开始</th><th>游戏</th><th>时长</th><th>烧脑</th><th>热度</th></tr></thead>'+
+   groups.map((group,k)=>'<tbody style="--tone:'+colors[k]+'"><tr><th scope="rowgroup" colspan="5"><span>'+sum(group)+' 分钟</span>'+stages[k]+'</th></tr>'+group.map(line).join('')+'</tbody>').join('')+
+   '<tfoot><tr><th colspan="5">'+clock(total)+' 结束 · 含用餐休息 '+rest+' 分钟</th></tr></tfoot></table>'
   body.scrollTop=0
  }
  tabs.forEach((t,j)=>t.onclick=()=>render(j))
