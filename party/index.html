@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.3.0"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.4.0"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}dialog{background:#282140;border:1px solid #514567;color:white;border-radius:24px;width:min(90%,420px)}dialog::backdrop{background:#090617cf}progress{width:100%;accent-color:#c8ff67}em{font-style:normal;font-size:22px}footer{text-align:center;color:#ada2ca;font-size:13px;margin-top:24px}
 .picked{background:#d9fa74;color:#112233}main{overflow-wrap:anywhere}
@@ -162,6 +162,19 @@ body:has(#playGuide[open]){overflow:hidden}
 .backLong{position:sticky;top:0;padding:12px 0;background:#292141;z-index:2}
 .backLong button{font-size:14px;padding:11px;margin:0;width:auto}
 .workAnswers{display:grid;gap:10px}.workOption{display:flex;gap:12px;align-items:center;text-align:left;width:100%;font-size:17px;padding:13px;background:#433465;border:1px solid #8269b4;color:white}.workOption b{display:grid;place-items:center;background:#d9fa74;color:#251e39;border-radius:10px;width:32px;height:32px;flex:none}
+.hall header #accountBadge{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0;background:none;box-shadow:none;border:none;margin-right:auto;line-height:1.25}
+#accountBadge em{font:500 10px system-ui;color:#c9bddf;letter-spacing:.4px}
+.signin{max-width:420px;margin:10vh auto 0}
+.signin>small,#management>small{color:#daf979}
+.signin form{border-top:1px solid #ffffff22;margin-top:24px;padding-top:20px}
+.signin label{display:block;margin:12px 0;color:#cfc4e4;font-size:14px}
+.signin input{display:block;margin-top:6px;width:100%}
+#signNote,#management [role=status]{color:#ffd1ae}
+.adminOps{display:flex;gap:6px}.adminOps button{flex:1;white-space:nowrap;padding-inline:4px;font-size:14px}
+#management .release{background:#522a48;color:#ffbec7;border:1px solid #ff899755}
+#management section .release{width:auto;padding:7px 16px;font-size:14px}
+#management section{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#management h2{margin:0 0 6px}
 </style><dialog id="longGame" aria-label="长期游戏"></dialog><dialog id="peopleDlg"></dialog><dialog id=missionRules><h2>秘密任务 · 玩法</h2><p>随机混合从经典、职场同事和损友互坑中抽取。四个新主题各有 15 条轻松任务（1 分）和 15 条挑战任务（2 分）。暧昧心跳和深夜微醺需单独选择。</p><p>① 3～12 人，房主分发任务。每个人都有一位不同的目标人物，只有你能看到自己的任务。</p><p>② 在聊天中自然引导目标完成指定行为，不要直接出示任务或强迫对方。完成后悄悄点「我完成了」。</p><p>③ 房主揭晓后，大家给其他人的申报匿名投票。严格超过其他玩家的一半认可才得分。4 人局需 2 票，5 人局需 3 票。</p><p>④ 轻松任务 1 分，挑战任务 2 分。最高分获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">明白了</button></dialog><dialog id=qRules><h2>默契大考验</h2><p><b>同事模式</b>　不用点名。每题三个选项，猜大家会选哪一个。选中最高票答案得 1 分，并列也算。所有答案各得一票时无人得分。</p><b>其他题库</b><p>每题猜一猜，全场最多人会选谁？可以投自己，提交后不能更改。</p><p>全员提交后公开票数，不展示谁投给谁。投中最高票者得 1 分，并列最高也算。若每人最多只得一票，无人加分。</p><p>至少 3 人投票后房主可提前揭晓。未投票者该题不得分。累计得分最高者获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">我知道了</button></dialog><main></main><dialog id="playGuide" aria-labelledby="guideTitle">
 <section><h2 id="guideTitle">推荐顺序</h2><button aria-label="关闭推荐顺序" onclick="this.closest('dialog').close()">×</button></section>
 <nav class="guideTabs" aria-label="选择聚会时长"><button>完整推荐</button><button>2 小时</button><button>4 小时</button></nav>
@@ -267,7 +280,7 @@ if(!r.ok||r.headers.get('X-Party-Offline'))throw Error()
 let doc=new DOMParser().parseFromString(await r.clone().text(),'text/html'),version=doc.querySelector('meta[name=party-version]')?.content
 if(!version||!/^\d+\.\d+(\.\d+)?$/.test(version))throw Error()
 if('serviceWorker'in navigator)navigator.serviceWorker.getRegistration().then(reg=>reg?.update()).catch(()=>{})
-if('caches'in window)try{let c=await caches.open('party-lobby-22');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
+if('caches'in window)try{let c=await caches.open('party-lobby-23');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
 if(version!==document.querySelector('meta[name=party-version]').content){location.replace(url.href);return}
 modal('已是最新版本','<p>微醺派对 V'+version+' · 已检查服务器版本</p>'+btn('重新加载','location.reload()'))
 }catch{modal('暂时无法检查更新','<p>请确认网络连接后重试。当前游戏记录已保留。</p>'+btn('知道了','dismiss()'))}
@@ -327,7 +340,7 @@ games.push(['桌球三国杀','3 人 · 联网','online(11)','<svg viewBox="0 0 
 const pageSize=8, pages=Math.ceil(games.length/pageSize)
 hallPage=Math.max(0,Math.min(hallPage,pages-1))
 const version=document.querySelector('meta[name=party-version]').content
-$('main').innerHTML='<div class="hall"><header><span>✦ 微醺派对<small>V'+version+'</small></span><button class="topAction" id="openGuide">推荐顺序</button><button class="topAction" onclick="updateApp(this)">检查更新</button><button onclick="qr()" id="scan"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 11v4h3v3m3-7v2m0 3v3m-7-1h2"/></svg>二维码</button></header>'+roomBar(pages)+'<div class="tiles">'+games.slice(hallPage*pageSize,(hallPage+1)*pageSize).map(([title,hint,fn,svg,color])=>'<button style="background:linear-gradient(140deg,'+color+')" onclick="'+fn+'">'+svg+'<span>'+title+'</span><small>'+hint+'</small></button>').join('')+'</div></div>'
+$('main').innerHTML='<div class="hall"><header>'+accountBadge()+'<button class="topAction" id="openGuide">推荐顺序</button><button class="topAction" onclick="updateApp(this)">检查更新</button><button onclick="qr()" id="scan"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 11v4h3v3m3-7v2m0 3v3m-7-1h2"/></svg>二维码</button></header>'+roomBar(pages)+'<div class="tiles">'+games.slice(hallPage*pageSize,(hallPage+1)*pageSize).map(([title,hint,fn,svg,color])=>'<button style="background:linear-gradient(140deg,'+color+')" onclick="'+fn+'">'+svg+'<span>'+title+'</span><small>'+hint+'</small></button>').join('')+'</div></div>'
 $('#openGuide').onclick=()=>openGuide(games)
 if(pages>1){
  const turn=step=>{
@@ -1225,7 +1238,95 @@ function launchParty(){
  lobby()
  if(outdated||q.has('party'))modal('邀请链接已失效','<p>请让房主在「房间管理」中复制新的邀请链接，或使用统一房间的四位房号加入。</p>'+btn('知道了','dismiss()'))
 }
-launchParty()
+const version=document.querySelector('meta[name=party-version]').content
+let adminTicket='',accountTimer,inventory=null,accountBusy=false
+function accountBadge(){
+ return '<button id="accountBadge" onclick="accountHome()"><span>✦ 微醺派对<small>V'+version+'</small></span><em>'+(adminTicket?'admin · 房间管理':'guest · 切换账户')+' ›</em></button>'
+}
+function forgetAdmin(){
+ clearTimeout(accountTimer);adminTicket='';inventory=null
+ if($('#accountBadge'))$('#accountBadge').outerHTML=accountBadge()
+}
+function accountHome(){
+ if(adminTicket)return loadInventory()
+ $('main').innerHTML=`<div class="signin"><small>✦　微醺派对　V${version}</small><h1>今晚，谁来开局？</h1>
+ <article><button onclick="guestIn()">guest · 直接进入大厅</button><p>访客免密，加入房间时再填写昵称。</p>
+ <form id="signForm"><h2>管理员登录</h2>
+ <label>用户名<input autocomplete="username" name="username" readonly value="admin"></label>
+ <label>密码<input type="password" id="adminPass" autocomplete="current-password" required placeholder="输入管理员密码"></label>
+ <p role="alert" id="signNote"></p><button class="alt" type="submit">登录并管理房间</button></form></article></div>`
+ $('#signForm').onsubmit=async e=>{
+  e.preventDefault()
+  if(accountBusy)return
+  accountBusy=true
+  const field=$('#adminPass'),form=e.currentTarget
+  const password=field.value;field.value=''
+  $('#signNote').textContent='正在验证…'
+  form.closest('article').querySelectorAll('button').forEach(v=>v.disabled=true)
+  try{
+   const z=await controlCall('login',{username:'admin',password})
+   if(!z.ticket)throw Error('未能登录')
+   adminTicket=z.ticket
+   accountTimer=setTimeout(()=>{forgetAdmin();if($('#management'))accountHome()},1800000)
+   await loadInventory()
+  }catch(error){if($('#signNote'))$('#signNote').textContent=error.message}
+  finally{accountBusy=false;form.querySelector('button').disabled=false;if(form.isConnected)form.closest('article').querySelector('button').disabled=false}
+ }
+}
+function guestIn(){localStorage.partyGuest='1';launchParty()}
+async function controlCall(cmd,more={}){
+ let result
+ try{
+  const res=await fetch('https://wfvuhgcgqdxncbvxcyyd.supabase.co/functions/v1/party-unified',{method:'POST',headers:{apikey:'sb_publishable_8BHylyKfeQQrSngfULzZzQ_KF4uTUBo','Content-Type':'application/json'},body:JSON.stringify({a:'control',cmd,ticket:adminTicket,...more}),signal:AbortSignal.timeout(12000)})
+  result=await res.json()
+ }catch{throw Error('连接失败，请刷新核对房间状态')}
+ if(result.expired)forgetAdmin()
+ if(result.error)throw Error(result.error)
+ return result
+}
+async function adminOut(){
+ try{await controlCall('logout')}catch{alert('未能确认服务端退出，本机将清除登录状态。')}
+ forgetAdmin();accountHome()
+}
+function sizeText(n){return n<1024?n+' B':(n/1024).toFixed(1)+' KB'}
+async function loadInventory(note=''){
+ const ticket=adminTicket
+ if(!ticket)return accountHome()
+ inventory=null
+ $('main').innerHTML='<div id="management"><small>admin · 微醺派对</small><h1>房间管理</h1><div class="adminOps"><button onclick="launchParty()">进入大厅</button><button class="alt" onclick="loadInventory()">刷新</button><button class="alt" onclick="adminOut()">退出登录</button></div><p role="status"></p><div id="roomList"></div></div>'
+ const box=$('#roomList'),msg=$('#management p')
+ msg.textContent=note+' 正在读取房间…'
+ try{
+  const data=await controlCall('list')
+  if(!box.isConnected||ticket!==adminTicket)return
+  inventory=data
+  const rows=data.rooms,online=rows.reduce((n,r)=>n+r.online,0),bytes=rows.reduce((n,r)=>n+r.bytes,0)
+  msg.textContent=note
+  box.innerHTML=`<article><h2>${rows.length} 个房间 · ${online} 人在线</h2>
+  <small>房间数据 ${sizeText(bytes)} · 含 ${rows.filter(r=>r.expires<=data.now).length} 个已过期房间</small>
+  <p>按最近 90 秒有连接的席位统计。到期时间为北京时间。</p>
+  ${rows.length?'<button class="release" onclick="releaseRooms(-1)">全部释放（'+rows.length+'）</button>':'暂无房间'}</article>`+
+  rows.map((r,j)=>`<article><section><h2>#${esc(r.code)}</h2><button class="release" onclick="releaseRooms(${j})">释放</button></section>
+  <b>${esc(titles[r.mode]||'未知游戏')}${r.side==null?'':' ＋ '+esc(titles[r.side])}</b>
+  <p>${r.expires<=data.now?'已过期':r.phase==='wait'?'等待开局':['final','done','poolFinal'].includes(r.phase)?'已结束':'对局中'} · 在线 ${r.online}/${r.players} · ${sizeText(r.bytes)}</p>
+  <small>到期 ${new Date(r.expires+28800000).toISOString().slice(5,16).replace('T',' ')}</small></article>`).join('')
+ }catch(e){if(!box.isConnected)return;if(!adminTicket){accountHome();$('#signNote').textContent=e.message}else msg.textContent=note+' '+e.message}
+}
+async function releaseRooms(index){
+ if(!inventory||!adminTicket)return
+ const {rooms,stamp}=inventory,all=index===-1,r=rooms[index]
+ const target=all?'all':r.code,online=all?rooms.reduce((n,v)=>n+v.online,0):r.online
+ const warning=(all?'释放列表中全部 '+rooms.length+' 个房间':'释放房间 #'+target)+'？涉及 '+online+' 个在线席位，主游戏和并行游戏将立即结束，积分及进度无法恢复。'
+ if(all?prompt(warning+'\n请输入「全部释放」确认')!=='全部释放':!confirm(warning))return
+ inventory=null
+ $('#management').querySelectorAll('button').forEach(el=>el.disabled=true)
+ let note
+ try{const result=await controlCall('release',{stamp,target,confirm:true});note='已释放 '+result.removed+' 个房间。'}
+ catch(e){note=e.message}
+ if(!adminTicket){accountHome();$('#signNote').textContent=note;return}
+ await loadInventory(note)
+}
+if(localStorage.partyGuest==='1')launchParty();else accountHome()
 
 
 </script></html>
