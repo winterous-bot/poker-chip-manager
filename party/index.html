@@ -1,6 +1,6 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.6.2"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.7.0"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}.playHelp{max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;line-height:1.55;overflow-wrap:anywhere}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}.agentCase{border:1px solid #ac89dc}.agentCase b{color:#ddfa82}.agentCase h2,.agentEnd h2{font-size:21px;overflow-wrap:anywhere}.agentEnd{background:linear-gradient(130deg,#16504f,#432768)}.agentEnd p{color:#fff;overflow-wrap:anywhere}.playHelp{max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;line-height:1.55;overflow-wrap:anywhere}
 .playHelp h2{font-size:21px;margin:2px 0 12px}
 .playHelp h3,.playHelp b{color:#dcfb88}
 .playHelp p,.playHelp .toastGuide{font-size:15px;margin:11px 0}
@@ -191,7 +191,13 @@ body:has(#playGuide[open]){overflow:hidden}
 #management section .release{width:auto;padding:7px 16px;font-size:14px}
 #management section{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 #management h2{margin:0 0 6px}
-</style><dialog id="longGame" aria-label="长期游戏"></dialog><dialog id="peopleDlg"></dialog><dialog id=missionRules><h2>秘密任务 · 玩法</h2><p>随机混合从经典、职场同事和损友互坑中抽取。四个新主题各有 15 条轻松任务（1 分）和 15 条挑战任务（2 分）。暧昧心跳和深夜微醺需单独选择。</p><p>① 3～12 人，房主分发任务。每个人都有一位不同的目标人物，只有你能看到自己的任务。</p><p>② 在聊天中自然引导目标完成指定行为，不要直接出示任务或强迫对方。完成后悄悄点「我完成了」。</p><p>③ 房主揭晓后，大家给其他人的申报匿名投票。严格超过其他玩家的一半认可才得分。4 人局需 2 票，5 人局需 3 票。</p><p>④ 轻松任务 1 分，挑战任务 2 分。最高分获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">明白了</button></dialog><dialog id=qRules class="playHelp"><h2>默契大考验 · 玩法</h2><p><b>随机混合</b>　轻松破冰 50 题＋精选损友互坑 50 题。</p>
+</style><dialog id="longGame" aria-label="长期游戏"></dialog><dialog id="peopleDlg"></dialog><dialog id=missionRules class="playHelp"><h2>秘密任务 · 玩法</h2>
+<p><b>潜伏 · 3–12 人</b>　随机潜伏从新手、王牌、职场和损友中精选 74 条。新手固定轻松，王牌固定挑战，其余主题每局全员同一随机难度。完成即胜，可多人获胜，不计分。</p>
+<p><b>行动</b>　只看自己的任务和目标，在聊天中自然引导，不能亮牌、直接下指令或强迫别人。碰巧发生不算。可以同时玩短局。建议 15–30 分钟后揭晓。</p>
+<p><b>申报</b>　点「我完成了」，揭晓前可撤销。未申报算失败。揭晓后目标本人确认，认可即胜。记不清则自动复核，不加罚。否认后申报人可接受或主动申诉。</p>
+<p><b>复核</b>　当事双方以外的玩家匿名投票。认可多于否决才通过，弃权和未投不算有效票。平票或无有效票均不通过。房主提前结算时，未确认或未决定申诉的任务算失败。</p>
+<p><b>碰杯</b>　失败者各 1 杯，全胜或全败时一起碰杯。唯一赢家可再邀请一人碰杯。</p>
+<p><b>争议加罚</b>　仅主动申诉且其余复核人全部明确否决时，申报人共 2 杯（含加罚 1 杯）。缺票或弃权不加罚，集体碰杯不叠加。自愿参与，可用水或饮料代替。</p><p data-admin-help hidden></p><button class=go onclick="this.parentNode.close()">明白了</button></dialog><dialog id=qRules class="playHelp"><h2>默契大考验 · 玩法</h2><p><b>随机混合</b>　轻松破冰 50 题＋精选损友互坑 50 题。</p>
 <p><b>怎么投</b>　猜大家最可能选谁，可以投自己。「职场同事」改为三选一。每人一票，提交后不能改。</p>
 <p><b>怎么得分</b>　投中最高票选项得 1 分，并列第一都算。若每个得票选项都只有 1 票，无人得分。累计最高分获胜，可并列。</p>
 <p><b>何时揭晓</b>　全员投完自动揭晓。满 3 票后房主可提前揭晓，没投票的人本题不得分，也不参与碰杯。</p>
@@ -292,7 +298,7 @@ function page(html,home=false){$('main').innerHTML='<header>'+(home?'<span><b>�
 function rules(){if(extraMode===11)return poolRules();if(extraMode)return extraRules();if(heartbeat)return beatRules();if(parking)return parkRules();if(auction)return auctionRules();if(minority)return minorRules();if(taboo)return tabooRules();if(bomb)return modal("数字炸弹 · 玩法","<p>房主选择范围，系统随机埋下一个数字并抽取首位玩家。之后按入座顺序轮流猜，每次只能猜当前范围内的整数，包含两端。</p><p>猜小了就提高下限，猜大了就降低上限。例如范围为 1～100，猜 40 小了，下次只能猜 41～100。</p><p>猜中即引爆，所有人同时看到结果。只剩一个数也要由下一位确认。房主可以直接再来一局。</p>");const help=$(quiz?'#qRules':mission?'#missionRules':'dialog:not([id])')
 const note=help.querySelector('[data-admin-help]')
 if(note){
- const themes=quiz?quizLabel:[adminThemes.drive,adminThemes.all].filter(Boolean).join('、')
+ const themes=mission?(agentAccess()?missionLabel:''):quiz?quizLabel:[adminThemes.drive,adminThemes.all].filter(Boolean).join('、')
  note.hidden=!(adminTicket&&themes)
  note.textContent=note.hidden?'':'管理员专属 · '+themes+'。仅以管理员身份登录的联网房主可见并启动，开局前请确认全员已满 18 岁且愿意参与。'
 }
@@ -313,7 +319,7 @@ if(!r.ok||r.headers.get('X-Party-Offline'))throw Error()
 let doc=new DOMParser().parseFromString(await r.clone().text(),'text/html'),version=doc.querySelector('meta[name=party-version]')?.content
 if(!version||!/^\d+\.\d+(\.\d+)?$/.test(version))throw Error()
 if('serviceWorker'in navigator)navigator.serviceWorker.getRegistration().then(reg=>reg?.update()).catch(()=>{})
-if('caches'in window)try{let c=await caches.open('party-lobby-28');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
+if('caches'in window)try{let c=await caches.open('party-lobby-29');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
 if(version!==document.querySelector('meta[name=party-version]').content){location.replace(url.href);return}
 modal('已是最新版本','<p>微醺派对 V'+version+' · 已检查服务器版本</p>'+btn('重新加载','location.reload()'))
 }catch{modal('暂时无法检查更新','<p>请确认网络连接后重试。当前游戏记录已保留。</p>'+btn('知道了','dismiss()'))}
@@ -438,6 +444,7 @@ function roundSummary(r,m,local=false){
   if((p==='out'||p==='talk')&&j!=null)return result('本轮出局',names[j],'身份为'+(local?(r.spies.includes(j)?'卧底':'平民'):r.roles[j])+'，其余玩家继续发言。','','',r.out.length)
  }
  if(m===1&&p==='done'){
+  if(r.agent){const v=agentSummary(r);return again(v.title,v.head,v.why)}
   const lost=ids.filter(j=>r.results[j].score===0)
   return again(lost.length?'本轮输家':'全员完成',lost.length?list(lost):'全部通过',lost.length?'未申报任务或认可票未过半。':'所有人的任务均获认可。')
  }
@@ -566,7 +573,7 @@ function dualBar(){
  if(canKeep(room)&&isOwner())return btn('保留本局，另开游戏　›','picker(true)','parallel')
  const g=room?.side
  if(!g)return ''
- const ask=g.i>=0&&(g.pending?.to===g.i||g.phase==='review'&&!g.voted.includes(g.i)&&g.claims.some(j=>j!==g.i))
+ const ask=g.i>=0&&(g.pending?.to===g.i||g.phase==='review'&&(g.agent?g.reviews.some(v=>v.mine):!g.voted.includes(g.i)&&g.claims.some(j=>j!==g.i)))
  const status=finishedSide(g)?'查看结果':ask?'等你确认':g.i<0?'观战':g.pending?'待确认':g.mode===4?'剩 '+(g.names.length-g.log.length)+' 人':g.phase==='review'?'投票中':g.claimed?'已申报':'进行中'
  return btn('<span>● '+titles[g.mode]+'</span><b>'+status+'　›</b>','openSide()','parallel dual'+(ask?' urgent':''))
 }
@@ -584,7 +591,7 @@ function syncSide(g){
 function sideAction(op,x){
  const g=room?.side
  if(!g||busy&&busy!=='read')return
- let question={reveal:'公开任务？未申报的任务将记为 0 分。',finish:g.mode===4?'结束并揭晓全部禁忌词？':'立即结算？未投出的票不计认可。',archive:'所有人将不再看到长期游戏成绩，当前快局继续。确定收起？',claim:g.claimed?'撤销申报？':'确认已完成任务？',ballot:'提交后不能修改，确认提交？'}[op]
+ let question={reveal:g.agent?agentReveal:'公开任务？未申报的任务将记为 0 分。',finish:g.agent?agentFinish:g.mode===4?'结束并揭晓全部禁忌词？':'立即结算？未投出的票不计认可。',archive:'所有人将不再看到长期游戏成绩，当前快局继续。确定收起？',claim:g.claimed?'撤销申报？':'确认已完成任务？',ballot:'提交后不能修改，确认提交？'}[op]
  if(op==='tag')question='确认听到 '+g.names[x]+' 说了「'+g.words[x]+'」？'
  if(op==='ballot'){
   const ids=g.claims.filter(j=>j!==g.i)
@@ -614,11 +621,12 @@ function drawSide(g=room.side,front=room){
   if(log.length)h+='<article>中招记录'+log.map(e=>'<p>'+N(e.from)+' 抓到 '+N(e.to)+' · '+esc(g.words[e.to])+'</p>').join('')+'</article>'
   if(host&&!done&&!p)h+=action('结束并揭晓','finish',null,'alt')
  }else{
-  const card=c=>'<small>目标 · '+N(c.target)+' · '+c.points+' 分</small><h2>'+esc(c.text)+'</h2>'
+  const card=c=>'<small>目标 · '+N(c.target)+' · '+(g.agent?(g.light?'轻松':'挑战'):c.points+' 分')+'</small><h2>'+esc(c.text)+'</h2>'
   if(phase==='run'){
    h+='<article>'+(sideShown?card(g.card):'<p>仅自己可见 · ✦ ✦ ✦</p>')+btn(sideShown?'隐藏任务':'查看我的任务','sideShown=!sideShown;drawSide()','alt')+'</article>'+action(g.claimed?'撤销完成申报':'我完成了','claim',!g.claimed)
    if(host)h+=action('全员揭晓','reveal',null,'alt')
-  }else{
+  }else if(g.agent)h+=agentBoard(g,true,host)
+  else{
    const waiting=ids.filter(j=>!voted.includes(j)&&claims.some(k=>k!==j))
    if(done){
     const top=Math.max(...g.results.map(v=>v.score))
@@ -674,7 +682,11 @@ async function net(a,x,code=localStorage.partyRoomV2,op){
 if(a==='start'&&((modeId()===0&&['night','drive','all'].includes($('#spyTheme')?.value))||(modeId()===1&&x===6))&&!nightOK(modeId()===0&&['drive','all'].includes($('#spyTheme')?.value)))return
 if(busy){if(a!='read'&&busy==='read'){gen++;busy=false}else return}
 busy=a;let id=gen
-try{let payload={spyTheme:a==='start'&&modeId()===0?$('#spyTheme')?.value:undefined,quizChoices:true,token,a,x,code,op,sideEpoch:room?.side?.epoch,sideSeq:room?.side?.seq,nick:localStorage.spyPartyName,game:room?.game,seq:room?.seq,mode:modeId(),epoch:room?.epoch}
+try{let payload={spyTheme:a==='start'&&modeId()===0?$('#spyTheme')?.value:undefined,agentV:370,quizChoices:true,token,a,x,code,op,sideEpoch:room?.side?.epoch,sideSeq:room?.side?.seq,nick:localStorage.spyPartyName,game:room?.game,seq:room?.seq,mode:modeId(),epoch:room?.epoch}
+if(modeId()===1&&a==='start'&&x===6){
+ if(!agentAccess())return alert('需要管理员以房主身份开局')
+ payload.adminTicket=adminTicket
+}
 if(modeId()===2&&a==='start'&&x?.[0]===6){
  if(!quizPrivileged())return alert('需要管理员以房主身份开局')
  if(!confirm('本局含成人话题。请先确认全员年满 18 岁并愿意参与。题目仅供想象投票，不必披露真实经历。'))return
@@ -808,7 +820,73 @@ if(me)h+=confirmBtn('解散房间','close',0,'alt')
 let y=scrollY;page(h);scrollTo(0,y)
 }
 document.addEventListener('visibilitychange',()=>{if(room){if(document.hidden){shown=false;paint()}else net('read')}})
-const taskLabels=['随机混合','经典 · 轻松','经典 · 挑战','职场同事','损友互坑','暧昧心跳','深夜微醺 18+']
+let missionLabel=''
+const taskLabels=['🎲 随机潜伏','🟢 新手特工','🔴 王牌特工','💼 职场潜伏','😈 损友互坑','💗 暧昧心跳']
+function agentAccess(){return !!(room?.isHost&&adminTicket&&missionLabel&&modeId()===1)}
+function agentMenu(){
+ if(!agentAccess()&&level===6)level=0
+ const labels=agentAccess()?[...taskLabels,'🔥 '+missionLabel]:taskLabels
+ return labels.map((t,j)=>'<option value="'+j+'" '+(j===level?'selected':'')+'>'+esc(t)+'</option>').join('')
+}
+const agentFinish='立即结算？尚未确认或未决定是否申诉的任务按失败处理。复核按已投有效票多数判定，平票或无有效票不通过。缺票不加罚。'
+const agentReveal='公开全部任务？未申报视为失败。请先提醒大家检查申报状态。'
+function agentSummary(g){
+ const lost=[],extra=[],won=[]
+ g.results.forEach((v,i)=>(v.win?won:v.extra?extra:lost).push(g.names[i]))
+ const title={all:'🕵️ 全员特工',none:'🤣 集体翻车',one:'🐣 唯一暴露的菜鸟',solo:'👑 王牌特工',some:'🍺 行动失败'}[g.ending]
+ const group=['all','none'].includes(g.ending)
+ const lines=[]
+ if(group)lines.push('全员碰杯')
+ else if(lost.length)lines.push(lost.join('、')+' · '+(lost.length===1?'1 杯':'各 1 杯'))
+ if(extra.length)lines.push(extra.join('、')+' · 复核全票否决，共 2 杯（含加罚 1 杯，不叠加）')
+ if(g.ending==='solo')lines.push(won[0]+' 可邀请一位朋友碰杯')
+ return {title,head:won.length?won.join('、')+' 获胜':'无人完成',why:lines.join('；')+'。自愿参与，可用饮料代替。'}
+}
+function agentVote(side,j,stage,v){
+ const g=side?room.side:room
+ if(!g?.reviews?.[j]?.mine||g.reviews[j].stage!==stage)return alert('任务已更新')
+ const word={yes:'确认完成',no:'确认未完成',unsure:'交给其他人复核',accept:'接受失败，不再申诉',appeal:'申请复核',pass:'没看到，弃权'}[v]
+ const msg=v==='appeal'?'若其余复核人全部判你未完成，共 2 杯（含加罚 1 杯）。仍要申请复核吗？':word+'？提交后不能更改。'
+ if(!confirm(msg))return
+ const x=[j,stage,v]
+ if(side)net('side',x,room.code,'verdict')
+ else net('verdict',x)
+}
+function agentBoard(g,side,host){
+ const name=j=>esc(g.names[j]),review=g.phase==='review',ids=g.names.map((_,i)=>i)
+ let h=''
+ if(review){
+  const mine=ids.filter(j=>g.reviews[j].mine)
+  const left=g.reviews.filter(v=>v.stage!=='closed').length
+  h+='<small>任务揭晓 · 剩 '+left+' 项待定</small><h2>'+(mine.length?'轮到你判断 · '+mine.length+' 项':'等待其他玩家确认')+'</h2>'
+  for(const j of mine){
+   const v=g.reviews[j],a=v.stage,c=g.cards[j]
+   const choose=(t,x,style='alt')=>btn(t,'agentVote('+side+','+j+',&quot;'+a+'&quot;,&quot;'+x+'&quot;)',style)
+   h+='<article class="agentCase"><b>'+(a==='target'?'🕵️ '+name(j)+' 的目标是你':a==='appeal'?'你的申报被 '+name(c.target)+' 否认':'复核 · '+name(j)+' → '+name(c.target))+'</b><h2>'+esc(c.text)+'</h2>'
+   if(a==='target')h+='<p>你确实在对方的引导下做到了吗？</p>'+choose('中招了 · 确认完成','yes','go')+choose('没有完成','no')+choose('记不清 · 交给大家复核','unsure')
+   else if(a==='appeal')h+='<p>申诉后若其余玩家全票判失败，共 2 杯，含加罚 1 杯。</p>'+choose('接受结果','accept')+choose('申请争议复核','appeal','go')
+   else h+='<p>'+(v.appeal?'申报人申诉 · 全票否决会加罚 1 杯':'目标记不清 · 本次不加罚')+'。请根据亲眼所见判断。</p>'+choose('确认完成','yes','go')+choose('明确未完成','no')+choose('没看到 · 弃权','pass')
+   h+='</article>'
+  }
+  if(host)h+=btn('提前结算',side?'sideAction(&quot;finish&quot;)':'earlyFinish()','alt')
+ }else{
+  const r=agentSummary(g)
+  h+='<aside class="agentEnd"><small>'+r.title+'</small><h2>'+esc(r.head)+'</h2><p>'+esc(r.why)+'</p></aside>'
+  if(host&&!side)h+=act('再来一轮','reset')
+ }
+ h+='<h3>全桌任务</h3>'
+ for(const j of ids){
+  const c=g.cards[j],r=g.results?.[j],v=g.reviews?.[j]
+  let msg=''
+  if(review)msg=!g.claims.includes(j)?'未申报':({target:'等目标确认',appeal:'等申报人决定',jury:'复核中 · 剩 '+v.remaining+' 票',closed:'已判定'})[v.stage]
+  else{
+   msg=(r.win?'✅ 完成':r.extra?'❌ 失败 · 共 2 杯':'❌ 失败')+' · '+({absent:'未申报',accepted:'接受否认',early:'提前结算',win:r.tally?'复核通过':'目标认可',failed:'复核未通过'})[r.reason]
+   if(r.tally){const t=r.tally;msg+='<br>认可 '+t.yes+' · 否决 '+t.no+' · 弃权 '+(t.cast-t.yes-t.no)+' · 未投 '+(t.total-t.cast)}
+  }
+  h+='<article><b>'+name(j)+' → '+name(c.target)+'</b><p>'+esc(c.text)+'</p><small>'+msg+'</small></article>'
+ }
+ return h
+}
 let mission=false,choices={},level=0
 
 function missionUI(){
@@ -816,14 +894,15 @@ let {i,names,phase:p,code,claims=[],voted=[],cards,results,card,claimed}=room
 let ids=names.map((_,j)=>j),N=j=>esc(names[j]),host=isOwner()
 let h=row('<small>秘密任务 · '+code+' · '+N(i)+'</small>','<small id=sync>● 已连接</small>')
 let big=t=>'<h1>'+t+'</h1>',cmd=(t,a,x=0,c='alt')=>btn(t,'sure(&quot;'+a+'&quot;,'+x+')',c)
-let show=c=>'<b>目标 · '+N(c.target)+'</b><h2 style="font-size:21px">'+c.text+'</h2><small>'+(c.points===1?'轻松 · 1 分':'挑战 · 2 分')+'</small>'
+let show=c=>'<b>目标 · '+N(c.target)+'</b><h2 style="font-size:21px">'+c.text+'</h2><small>'+(room.agent?(room.light?'轻松':'挑战'):(c.points===1?'轻松 · 1 分':'挑战 · 2 分'))+'</small>'
 if(p==='wait'){
 h+=big('等待好友 · '+names.length+'/12')+row('<strong>'+code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<article>'+ids.map(j=>row(N(j)+(j===i?' · 我':''),isSeatHost(j)?'<b>房主</b>':host?cmd('移除','kick',j):'')).join('')+'</article>'
-h+=host?row('任务主题','<select id=taskTheme onchange="level=+this.value">'+taskLabels.map((t,j)=>'<option value="'+j+'" '+(j===level?'selected':'')+'>'+t+'</option>').join('')+'</select>')+(names.length>=3?btn('分发秘密任务','net(&quot;start&quot;,level)'):'<p>至少 3 人才能开始</p>'):'<p>等待房主发放任务</p>'+act('退出房间','leave',null,'alt')
+h+=host?row('任务主题','<select id=taskTheme onchange="level=+this.value">'+agentMenu()+'</select>')+(names.length>=3?btn('分发秘密任务','net(&quot;start&quot;,level)'):'<p>至少 3 人才能开始</p>'):'<p>等待房主发放任务</p>'+act('退出房间','leave',null,'alt')
 }else if(p==='run'){
-h+='<small>'+taskLabels[room.missionTheme??0]+'</small>'+big(claimed?'已申报完成':'行动中')+'<aside style="background:linear-gradient(125deg,#12414a,#116655)"><small>仅自己可见</small><center style="padding:30px 0">'+(shown?show(card):'<strong>✦　✦　✦</strong>')+'</center>'+btn(shown?'隐藏任务':'查看我的任务','shown=!shown;paint()')+'</aside><p>自然引导对方完成动作，不要直接念出任务。揭晓前可以撤销申报。</p>'+btn(claimed?'撤销完成申报':'我完成了','claimTask()')
+h+='<small>'+(room.adult||room.missionTheme===6?'本局 18+':taskLabels[room.missionTheme??0])+'</small>'+big(claimed?'已申报完成':'行动中')+'<aside style="background:linear-gradient(125deg,#12414a,#116655)"><small>仅自己可见</small><center style="padding:30px 0">'+(shown?show(card):'<strong>✦　✦　✦</strong>')+'</center>'+btn(shown?'隐藏任务':'查看我的任务','shown=!shown;paint()')+'</aside><p>自然引导对方完成动作，不要直接念出任务。揭晓前可以撤销申报。</p>'+btn(claimed?'撤销完成申报':'我完成了','claimTask()')
 if(host)h+='<article>房主操作<p>建议 15～30 分钟后揭晓。先提醒大家确认是否已申报。</p>'+btn('全员揭晓','revealTasks()','')+'</article>'
-}else{
+}else if(room.agent)h+=agentBoard(room,false,host)
+else{
 let eligible=claims.filter(j=>j!==i),pending=ids.filter(j=>!voted.includes(j)&&claims.some(k=>k!==j))
 if(p==='review'){
 h+=big('任务揭晓')+'<p>请逐项判断其他人的申报。超过其他玩家半数认可才得分。未见证可选不确认。</p>'
@@ -844,8 +923,8 @@ if(host){if(['run','review'].includes(p))h+=cmd('放弃本局','reset');h+=cmd('
 let y=scrollY;page(h);scrollTo(0,y)
 }
 function claimTask(){if(confirm(room.claimed?'撤销本次申报？':'确认已完成任务？')){shown=false;net('claim',!room.claimed)}}
-function revealTasks(){if(confirm('立即公开全部任务？未申报的任务将记为 0 分。'))net('reveal')}
-function earlyFinish(){if(confirm('还有玩家未投票。未投出的票不计认可，确定结算？'))net('finish')}
+function revealTasks(){if(confirm(room.agent?agentReveal:'立即公开全部任务？未申报的任务将记为 0 分。'))net('reveal')}
+function earlyFinish(){if(confirm(room.agent?agentFinish:'还有玩家未投票。未投出的票不计认可，确定结算？'))net('finish')}
 function ballot(){let targets=room.claims.filter(j=>j!==room.i);if(targets.some(j=>choices[j]===undefined))return alert('请完成每一项判断');if(confirm('提交后不能修改，确认提交？'))net('ballot',targets.filter(j=>choices[j]))}
 
 let quiz=false,pack=0,lengthQ=5,quizLabel=''
@@ -1314,6 +1393,10 @@ function accountBadge(){
  return '<button id="accountBadge" onclick="accountHome()"><span>✦ 微醺派对<small>V'+version+'</small></span><em>'+(adminTicket?'admin · 房间管理':'guest · 切换账户')+' ›</em></button>'
 }
 function forgetAdmin(){
+ missionLabel=''
+ if(level===6)level=0
+ if($('#taskTheme'))$('#taskTheme').innerHTML=agentMenu()
+
  document.querySelectorAll('[data-admin-help]').forEach(note=>{note.hidden=true;note.textContent=''})
  clearTimeout(accountTimer);adminTicket='';inventory=null;adminThemes={};quizLabel=''
  if(pack===6)pack=0
@@ -1344,7 +1427,7 @@ function accountHome(){
   try{
    const z=await controlCall('login',{username:'admin',password})
    if(!z.ticket)throw Error('未能登录')
-   adminTicket=z.ticket;adminThemes=z.adminThemes||{};quizLabel=z.quizLabel||''
+   adminTicket=z.ticket;missionLabel=z.missionLabel||'';adminThemes=z.adminThemes||{};quizLabel=z.quizLabel||''
    accountTimer=setTimeout(()=>{forgetAdmin();if($('#management'))accountHome()},1800000)
    await loadInventory()
   }catch(error){if($('#signNote'))$('#signNote').textContent=error.message}
