@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.6.0"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.6.1"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}dialog{background:#282140;border:1px solid #514567;color:white;border-radius:24px;width:min(90%,420px)}dialog::backdrop{background:#090617cf}progress{width:100%;accent-color:#c8ff67}em{font-style:normal;font-size:22px}footer{text-align:center;color:#ada2ca;font-size:13px;margin-top:24px}
 .picked{background:#d9fa74;color:#112233}main{overflow-wrap:anywhere}
@@ -28,6 +28,15 @@ button.clue{width:100%;color:#ffe3b2;border:1px dashed #ffce7480}
 .outTop button{width:38px;height:38px;border-radius:50%;padding:0;font-size:24px;background:#ffffff12}
 #outcome h2{font-size:25px;margin:0 0 15px}
 .outCard{background:#100d224f;padding:20px 14px;border-radius:19px;border:1px solid #ffffff16}
+.qToast{padding:13px 14px;border-radius:18px;background:#17132e;text-align:left;margin:10px 0;overflow-wrap:anywhere}
+.qToast strong{display:block;font-size:21px;color:#dafa74;margin:0 0 6px}
+.qToast .qLine{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:15px}
+.qLine b{white-space:nowrap;color:#f6e2ff}
+.qAction{background:#48315d;padding:10px;border-radius:12px;margin:8px 0;color:white;font-weight:700}
+.qBonus{color:#ffdc92;font-size:15px;margin:8px 0}
+.qNote,.qToast small{font-size:13px;color:#cfc6e6;line-height:1.55}
+.outCard:has(+.qToast){padding:10px}
+.outCard:has(+.qToast) h3{font-size:21px;margin:4px}
 .outCard span{color:#ffdbab;font-size:15px;font-weight:700}
 .outCard h3{font-size:clamp(24px,7vw,34px);line-height:1.3;margin:10px 0;color:#f5eeff}
 .outCard p{font-size:15px;margin:6px 0 0;color:#d9cfea}
@@ -175,7 +184,7 @@ body:has(#playGuide[open]){overflow:hidden}
 #management section .release{width:auto;padding:7px 16px;font-size:14px}
 #management section{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 #management h2{margin:0 0 6px}
-</style><dialog id="longGame" aria-label="长期游戏"></dialog><dialog id="peopleDlg"></dialog><dialog id=missionRules><h2>秘密任务 · 玩法</h2><p>随机混合从经典、职场同事和损友互坑中抽取。四个新主题各有 15 条轻松任务（1 分）和 15 条挑战任务（2 分）。暧昧心跳和深夜微醺需单独选择。</p><p>① 3～12 人，房主分发任务。每个人都有一位不同的目标人物，只有你能看到自己的任务。</p><p>② 在聊天中自然引导目标完成指定行为，不要直接出示任务或强迫对方。完成后悄悄点「我完成了」。</p><p>③ 房主揭晓后，大家给其他人的申报匿名投票。严格超过其他玩家的一半认可才得分。4 人局需 2 票，5 人局需 3 票。</p><p>④ 轻松任务 1 分，挑战任务 2 分。最高分获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">明白了</button></dialog><dialog id=qRules><h2>默契大考验</h2><p>随机混合从轻松破冰、损友互坑、老友真心话中抽取，共 180 题。</p><p><b>职场同事</b>　不用点名。每题三个选项，猜大家会选哪一个。选中最高票答案得 1 分，并列也算。所有答案各得一票时无人得分。</p><b>其他题库</b><p>每题猜一猜，全场最多人会选谁？可以投自己，提交后不能更改。</p><p>全员提交后公开票数，不展示谁投给谁。投中最高票者得 1 分，并列最高也算。若每人最多只得一票，无人加分。</p><p>至少 3 人投票后房主可提前揭晓。未投票者该题不得分。累计得分最高者获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">我知道了</button></dialog><main></main><dialog id="playGuide" aria-labelledby="guideTitle">
+</style><dialog id="longGame" aria-label="长期游戏"></dialog><dialog id="peopleDlg"></dialog><dialog id=missionRules><h2>秘密任务 · 玩法</h2><p>随机混合从经典、职场同事和损友互坑中抽取。四个新主题各有 15 条轻松任务（1 分）和 15 条挑战任务（2 分）。暧昧心跳和深夜微醺需单独选择。</p><p>① 3～12 人，房主分发任务。每个人都有一位不同的目标人物，只有你能看到自己的任务。</p><p>② 在聊天中自然引导目标完成指定行为，不要直接出示任务或强迫对方。完成后悄悄点「我完成了」。</p><p>③ 房主揭晓后，大家给其他人的申报匿名投票。严格超过其他玩家的一半认可才得分。4 人局需 2 票，5 人局需 3 票。</p><p>④ 轻松任务 1 分，挑战任务 2 分。最高分获胜，允许并列。</p><button class=go onclick="this.parentNode.close()">明白了</button></dialog><dialog id=qRules><h2>默契大考验</h2><p>随机混合共 100 题，含轻松破冰 50 题、精选损友互坑 50 题。</p><p><b>职场同事</b>　不用点名。每题三个选项，猜大家会选哪一个。选中最高票答案得 1 分，并列也算。所有答案各得一票时无人得分。</p><b>其他题库</b><p>每题猜一猜，全场最多人会选谁？可以投自己，提交后不能更改。</p><p>全员提交后公开票数，不展示谁投给谁。投中最高票者得 1 分，并列最高也算。若每人最多只得一票，无人加分。</p><p>至少 3 人投票后房主可提前揭晓。未投票者该题不得分，也不参与碰杯。累计得分最高者获胜，允许并列。</p><p><b>本轮碰杯</b>　未投中最高票者公开列名，各喝一口。全票一致、所有得票项并列或每票都不同时，投票者一起碰杯。投人题得票率达到 75% 且本人已投票，可再邀请一位投票者碰杯。自愿参与，可用水代替。</p><p>不公开个人选票，但票数和名单可能让人推断选择。</p><button class=go onclick="this.parentNode.close()">我知道了</button></dialog><main></main><dialog id="playGuide" aria-labelledby="guideTitle">
 <section><h2 id="guideTitle">推荐顺序</h2><button aria-label="关闭推荐顺序" onclick="this.closest('dialog').close()">×</button></section>
 <nav class="guideTabs" aria-label="选择聚会时长"><button>完整推荐</button><button>2 小时</button><button>4 小时</button></nav>
 <div class="guideBody" tabindex="0"></div>
@@ -276,7 +285,7 @@ if(!r.ok||r.headers.get('X-Party-Offline'))throw Error()
 let doc=new DOMParser().parseFromString(await r.clone().text(),'text/html'),version=doc.querySelector('meta[name=party-version]')?.content
 if(!version||!/^\d+\.\d+(\.\d+)?$/.test(version))throw Error()
 if('serviceWorker'in navigator)navigator.serviceWorker.getRegistration().then(reg=>reg?.update()).catch(()=>{})
-if('caches'in window)try{let c=await caches.open('party-lobby-26');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
+if('caches'in window)try{let c=await caches.open('party-lobby-27');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
 if(version!==document.querySelector('meta[name=party-version]').content){location.replace(url.href);return}
 modal('已是最新版本','<p>微醺派对 V'+version+' · 已检查服务器版本</p>'+btn('重新加载','location.reload()'))
 }catch{modal('暂时无法检查更新','<p>请确认网络连接后重试。当前游戏记录已保留。</p>'+btn('知道了','dismiss()'))}
@@ -405,6 +414,10 @@ function roundSummary(r,m,local=false){
   return again(lost.length?'本轮输家':'全员完成',lost.length?list(lost):'全部通过',lost.length?'未申报任务或认可票未过半。':'所有人的任务均获认可。')
  }
  if((m===2||m===5)&&p==='result'){
+  if(m===2&&r.toastRound){
+   const answer=r.mine==null?'未投票 · 不参与本轮':!r.leaders.length?'每票都不同 · 无人得分':r.leaders.includes(r.mine)?'猜中最高票 · +1 分':'未猜中 · +0 分'
+   return result('第 '+seq+' / '+total+' 题 · '+r.submitted+' 人投票',r.question,answer,seq===total?'finish':'next',seq===total?'查看总排名':'下一题')
+  }
   const quiz=m===2,win=quiz?r.counts.map((_,j)=>r.leaders.includes(j)):r.win
   const won=r.counts.reduce((n,c,j)=>n+(win[j]?c:0),0),lost=won?r.submitted-won:0
   const mine=r.mine==null?'你未投票':!won?'本题平局':win[r.mine]?'你赢了':'你输了'
@@ -434,11 +447,23 @@ function hideOutcome(){
  const d=$('#outcome')
  if(d?.open)d.close()
 }
+function toastCard(r,detail=false){
+ const a=r.toastRound
+ if(!a||r.phase!=='result')return ''
+ const title={all:'🤝 心有灵犀',one:'🛸 唯一异类',few:'🍺 少数派',tie:'⚔️ 势均力敌',split:'🤣 毫无默契'}[a.kind]
+ const names=a.missed.map(j=>esc(r.names[j])).join('、')
+ const who=r.submitted===r.names.length?'全员':'已投票的 '+r.submitted+' 人'
+ const task=names?names+' · '+(a.missed.length===1?'喝一口':'各喝一口'):who+'一起碰杯'
+ const bonus=a.crown==null?'':'<div class="qBonus">👑 全场公认 · '+esc(r.names[a.crown])+'<br>可邀请另一位已投票的朋友碰杯</div>'
+ const rows=r.counts.map((n,j)=>({n,j})).filter(v=>v.n).sort((a,b)=>b.n-a.n).map(({n,j})=>'<div class="qLine"><span>'+esc((r.options||r.names)[j])+'</span><b>'+n+' 票 · '+ +(100*n/r.submitted).toFixed(1)+'%</b></div>').join('')
+ return '<div class="qToast"><strong>'+title+'</strong>'+(detail?'':rows)+'<div class="qAction">'+task+'</div>'+bonus+'<small>'+(r.names.length>r.submitted?(r.names.length-r.submitted)+' 人未投，不参与本轮。':'')+'自愿参与，可用水或饮料代替。</small></div>'
+}
 function showOutcome(){
  const d=$('#outcome'),o=outcome
  if(!o||!d?.showModal)return
  const {summary:t,local,m}=o,host=local||isOwner()
  d.innerHTML='<div class="outTop"><small>'+titles[m]+'</small><button aria-label="关闭本轮结果" onclick="hideOutcome()">×</button></div><h2 id="outTitle">本轮结果</h2><div class="outCard"><span>'+esc(t.title)+'</span><h3>'+esc(t.headline)+'</h3><p>'+esc(t.why)+'</p></div>'+
+ (m===2?toastCard(room):'')+
  (host&&t.action?btn(local?'原班人马再来一局':t.label,'continueOutcome()'):'')+
  '<div class="outLinks">'+btn(t.action?'查看详情':'继续游戏','hideOutcome()','alt')+(host&&!local?btn('切换游戏','hideOutcome();picker()','alt'):'')+'</div>'
  if(!d.open)d.showModal()
@@ -797,7 +822,7 @@ function ballot(){let targets=room.claims.filter(j=>j!==room.i);if(targets.some(
 
 let quiz=false,pack=0,lengthQ=5,quizLabel=''
 function quizPrivileged(){return !!(quizLabel&&adminTicket&&room?.isHost&&modeId()===2)}
-const quizHints=['180 题 · 混合破冰、损友和老友，不含暧昧及成人题。','50 题 · 从吃喝玩乐猜大家会选谁。','80 题 · 朋友间的趣事，适合熟人互相调侃。','50 题 · 旧时回忆、友情和未来设想。','60 道情境题 · 猜大家会选哪一项，匿名三选一，不用点名。','60 题 · 心动、约会和恋爱趣事。','60 题 · 仅限自愿参与的成年人。按想象投票，不必分享真实经历。']
+const quizHints=['100 题 · 轻松破冰 50 题＋精选损友互坑 50 题。','50 题 · 从吃喝玩乐猜大家会选谁。','80 题 · 朋友间的趣事，适合熟人互相调侃。','50 题 · 旧时回忆、友情和未来设想。','60 道情境题 · 猜大家会选哪一项，匿名三选一，不用点名。','60 题 · 心动、约会和恋爱趣事。','60 题 · 仅限自愿参与的成年人。按想象投票，不必分享真实经历。']
 function quizMenu(){return [[0,'随机混合'],[1,'轻松破冰'],[4,'职场同事'],[2,'损友互坑'],[3,'老友真心话'],[5,'暧昧心跳'],...(quizPrivileged()?[[6,quizLabel]]:[])]}
 function changeQuiz(value){pack=+value;$('#workHint').textContent=quizHints[pack]}
 
@@ -919,16 +944,20 @@ h+='<aside style="background:linear-gradient(135deg,#a72362,#dd514b)"><small>第
 if(p==='choose'){
 h+='<p>已提交 '+submitted+' / '+names.length+' 人</p><progress value="'+submitted+'" max="'+names.length+'"></progress>'
 h+=mine===null?(choicesQ?'<p>猜猜哪项票数最高？匿名投票，选中得 1 分。</p><div class="workAnswers">'+choicesQ.map((t,j)=>btn('<b>'+('ABC'[j])+'</b>'+esc(t),'voteQ('+j+')','workOption')).join('')+'</div>':'<p>选出你猜的最高票人选，可以投自己。</p><div class=grid>'+ids.map(j=>btn(N(j)+(j===i?' · 我':''),'voteQ('+j+')')).join('')+'</div>'):'<article>你选了 <b>'+labelQ(mine)+'</b><p>等待其他人提交后自动揭晓</p></article>'
+h+='<p class="qNote">揭晓后会显示未猜中者名单，不公开逐人选票。碰杯自愿，可用水代替。</p>'
 if(host&&submitted>=3)h+=btn('提前揭晓','revealQ()','alt')
 }else{
-h+='<article><b>'+(leaders.length?'最高票 · '+leaders.map(labelQ).join('、'):'选票分散，本题无人得分')+'</b><p>'+(mine===null?'未投票':'你选了 '+labelQ(mine)+(leaders.includes(mine)?'　+1 分':'　+0 分'))+'</p>'+optionsQ.map((_,j)=>j).sort((a,b)=>counts[b]-counts[a]).map(j=>row(labelQ(j),'<b>'+counts[j]+' 票</b>')+'<progress max="'+submitted+'" value="'+counts[j]+'"></progress>').join('')+'</article>'
+h+=toastCard(room,true)+'<article><b>'+(leaders.length?'最高票 · '+leaders.map(labelQ).join('、'):'选票分散，本题无人得分')+'</b><p>'+(mine===null?'未投票':'你选了 '+labelQ(mine)+(leaders.includes(mine)?'　+1 分':'　+0 分'))+'</p>'+optionsQ.map((_,j)=>j).sort((a,b)=>counts[b]-counts[a]).map(j=>row(labelQ(j),'<b>'+counts[j]+' 票</b>')+'<progress max="'+submitted+'" value="'+counts[j]+'"></progress>').join('')+'</article>'
 h+=host?(seq===total?act('查看最终排名','finish'):act('下一题','next')+btn('提前结算','finishQ()','alt')):'<p>等待房主继续</p>'
 }}
 if(host){if(p==='choose'||p==='result')h+=cmd('放弃本局','reset');h+=cmd('解散房间','close')}
 let y=scrollY;page(h);scrollTo(0,y)
 }
 function voteQ(j){if(confirm('选「'+(room.options||room.names)[j]+'」？提交后不能更改。'))net('cast',j)}
-function revealQ(){if(confirm('还有人未投票，立即揭晓？未投票者本题不得分。'))net('reveal')}
+function revealQ(){
+ const msg=quiz?'已有 '+room.submitted+' 人投票，仍有 '+(room.names.length-room.submitted)+' 人未投。立即揭晓？\n未投票者本题不得分，也不参与碰杯。':'还有人未投票，立即揭晓？未投票者本题不得分。'
+ if(confirm(msg))net('reveal')
+}
 function finishQ(){if(confirm('按已答题目结算本局？'))net('finish')}
 
 
