@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.7.0"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="3.8.0"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}.agentCase{border:1px solid #ac89dc}.agentCase b{color:#ddfa82}.agentCase h2,.agentEnd h2{font-size:21px;overflow-wrap:anywhere}.agentEnd{background:linear-gradient(130deg,#16504f,#432768)}.agentEnd p{color:#fff;overflow-wrap:anywhere}.playHelp{max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;line-height:1.55;overflow-wrap:anywhere}
 .playHelp h2{font-size:21px;margin:2px 0 12px}
@@ -191,6 +191,8 @@ body:has(#playGuide[open]){overflow:hidden}
 #management section .release{width:auto;padding:7px 16px;font-size:14px}
 #management section{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 #management h2{margin:0 0 6px}
+.tagGrid .huntStar{float:right;background:#ffffff12;color:#ffe185;font-size:22px;width:38px;height:38px;padding:0;margin:0 0 4px 3px}.tagGrid h2{clear:both}.tagGrid .favHunt{border-color:#ffe185;background:#46385c}.tagNotice.late{border-color:#ff827d;background:#612c45}.tagNotice.late small{color:#fff}.huntLog{max-height:126px;overflow:auto;overflow-wrap:anywhere}.huntLog p{margin:0 0 6px}#huntSelect{max-width:75%}
+#huntToast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:5%;width:90%;padding:12px;background:#d9fa74;color:#18132c;border-radius:18px;z-index:1000;text-align:center;pointer-events:none;overflow-wrap:anywhere}
 </style><dialog id="longGame" aria-label="长期游戏"></dialog><dialog id="peopleDlg"></dialog><dialog id=missionRules class="playHelp"><h2>秘密任务 · 玩法</h2>
 <p><b>潜伏 · 3–12 人</b>　随机潜伏从新手、王牌、职场和损友中精选 74 条。新手固定轻松，王牌固定挑战，其余主题每局全员同一随机难度。完成即胜，可多人获胜，不计分。</p>
 <p><b>行动</b>　只看自己的任务和目标，在聊天中自然引导，不能亮牌、直接下指令或强迫别人。碰巧发生不算。可以同时玩短局。建议 15–30 分钟后揭晓。</p>
@@ -319,7 +321,7 @@ if(!r.ok||r.headers.get('X-Party-Offline'))throw Error()
 let doc=new DOMParser().parseFromString(await r.clone().text(),'text/html'),version=doc.querySelector('meta[name=party-version]')?.content
 if(!version||!/^\d+\.\d+(\.\d+)?$/.test(version))throw Error()
 if('serviceWorker'in navigator)navigator.serviceWorker.getRegistration().then(reg=>reg?.update()).catch(()=>{})
-if('caches'in window)try{let c=await caches.open('party-lobby-29');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
+if('caches'in window)try{let c=await caches.open('party-lobby-30');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
 if(version!==document.querySelector('meta[name=party-version]').content){location.replace(url.href);return}
 modal('已是最新版本','<p>微醺派对 V'+version+' · 已检查服务器版本</p>'+btn('重新加载','location.reload()'))
 }catch{modal('暂时无法检查更新','<p>请确认网络连接后重试。当前游戏记录已保留。</p>'+btn('知道了','dismiss()'))}
@@ -460,14 +462,7 @@ function roundSummary(r,m,local=false){
   return result('第 '+seq+' / '+total+' 题 · 匿名投票',mine,why,seq===total?'finish':'next',seq===total?'查看总排名':'下一题')
  }
  if(m===3&&p==='boom')return result('本轮输家',names[r.turn],'第 '+r.history.length+' 次猜数命中炸弹 '+r.history[0].x+'。','bomb',r.members.filter(m=>!m.away).length<2?'回准备区等好友':'再来一轮')
- if(m===4&&(p==='hunt'||p==='final')&&!r.pending){
-  if(p==='final'){
-   const lost=r.log.map(e=>e.to)
-   return result(lost.length?'本局中招':'本局结束',lost.length?list(lost):'无人中招','幸存者 · '+list(ids.filter(j=>!lost.includes(j))),'taboo','换词再来一轮',lost.length)
-  }
-  const hit=r.log.at(-1)
-  if(hit)return result('本轮中招',names[hit.to],names[hit.from]+' 的指认已确认，禁忌词为「'+r.words[hit.to]+'」。','','',r.log.length)
- }
+ if(m===4&&p==='final')return result('本局结果','禁忌词挑战','','taboo','换词再来一轮',r.log.length)
  if((m===9&&p==='blamed')||(m===10&&p==='landed'))return result(titles[m]+' · '+(r.lost.length?'本轮输家':'平局'),r.lost.length?list(r.lost):'无人落败',extraWhy(r)+assistNote(r),'start','再来一轮')
  if(m===8&&p==='timed')return result('盲数心跳 · 本轮输家',list(r.lost),beatWhy(r),'start','再来一轮')
  if(m===7&&p==='parked')return result(parkTypes[r.rule]+' · 本轮输家',list(r.lost),parkWhy(r),'parkAgain','再来一轮')
@@ -497,7 +492,7 @@ function showOutcome(){
  const d=$('#outcome'),o=outcome
  if(!o||!d?.showModal)return
  const {summary:t,local,m}=o,host=local||isOwner()
- d.innerHTML='<div class="outTop"><small>'+titles[m]+'</small><button aria-label="关闭本轮结果" onclick="hideOutcome()">×</button></div><h2 id="outTitle">本轮结果</h2><div class="outCard"><span>'+esc(t.title)+'</span><h3>'+esc(t.headline)+'</h3><p>'+esc(t.why)+'</p></div>'+
+ d.innerHTML='<div class="outTop"><small>'+titles[m]+'</small><button aria-label="关闭本轮结果" onclick="hideOutcome()">×</button></div><h2 id="outTitle">本轮结果</h2>'+(m===4?huntAwards(room):'<div class="outCard"><span>'+esc(t.title)+'</span><h3>'+esc(t.headline)+'</h3><p>'+esc(t.why)+'</p></div>')+
  (m===2?toastCard(room):'')+
  (host&&t.action?btn(local?'原班人马再来一局':t.label,'continueOutcome()'):'')+
  '<div class="outLinks">'+btn(t.action?'查看详情':'继续游戏','hideOutcome()','alt')+(host&&!local?btn('切换游戏','hideOutcome();picker()','alt'):'')+'</div>'
@@ -535,7 +530,7 @@ localStorage.spyPartyToken=token
 function stopNet(){stopRecovery();syncSide(null);hideOutcome();outcome=null;clearInterval(timer);gen++;busy=false;room=null;shown=false}
 let bomb=false,bombMax=100
 const titles=['谁是卧底','秘密任务','默契大考验','数字炸弹','禁忌词挑战','少数派博弈','暗箱拍卖会','车位争夺战','盲数心跳','精准甩锅','贪婪逃生舱','桌球三国杀'],minimum=[4,3,3,2,3,4,4,4,2,3,2,3]
-let taboo=false,tabooLevel=1
+let taboo=false,tabooLevel=0
 function setMode(m){extraMode=m>=9?m:0;heartbeat=m===8;parking=m===7;auction=m===6;minority=m===5;taboo=m===4;bomb=m===3;quiz=m===2;mission=m===1}
 function modeId(){return extraMode|| (heartbeat?8:parking?7:auction?6:minority?5:taboo?4:bomb?3:quiz?2:mission?1:0)}
 function clearInvite(){if(/[?&](party|room|quiz|mission|bomb)=/.test(location.search))history.replaceState(null,'',location.pathname)}
@@ -573,9 +568,9 @@ function dualBar(){
  if(canKeep(room)&&isOwner())return btn('保留本局，另开游戏　›','picker(true)','parallel')
  const g=room?.side
  if(!g)return ''
- const ask=g.i>=0&&(g.pending?.to===g.i||g.phase==='review'&&(g.agent?g.reviews.some(v=>v.mine):!g.voted.includes(g.i)&&g.claims.some(j=>j!==g.i)))
- const status=finishedSide(g)?'查看结果':ask?'等你确认':g.i<0?'观战':g.pending?'待确认':g.mode===4?'剩 '+(g.names.length-g.log.length)+' 人':g.phase==='review'?'投票中':g.claimed?'已申报':'进行中'
- return btn('<span>● '+titles[g.mode]+'</span><b>'+status+'　›</b>','openSide()','parallel dual'+(ask?' urgent':''))
+ const ask=g.i>=0&&(g.tags?.some(t=>t.to===g.i)||g.phase==='review'&&(g.agent?g.reviews.some(v=>v.mine):!g.voted.includes(g.i)&&g.claims.some(j=>j!==g.i)))
+ const status=finishedSide(g)?'查看结果':ask?'等你确认':g.i<0?'观战':g.tags?.length?'待确认':g.mode===4?'剩 '+(g.names.length-g.log.length)+' 人':g.phase==='review'?'投票中':g.claimed?'已申报':'进行中'
+ return btn('<span>● '+titles[g.mode]+'</span><b id=huntStatus>'+status+'　›</b>','openSide()','parallel dual'+(ask?' urgent':''))
 }
 function openSide(){
  if(!room?.side)return
@@ -609,17 +604,9 @@ function drawSide(g=room.side,front=room){
  let h='<div class="backLong">'+btn('‹ 返回'+titles[front.mode],"document.getElementById(&quot;longGame&quot;).close()",'alt')+'<small>房间 '+room.code+'</small></div><h2>'+titles[g.mode]+' · '+(done?'本局结果':phase==='review'?'任务揭晓':'进行中')+'</h2>'
  if(i<0){
   h+='<p>你在长期游戏开始后加入，仅原有玩家可查看本局内容。</p>'
-  if(host&&!done)h+=phase==='run'?action('全员揭晓','reveal'):g.hasPending?action('撤回指认','cancelTag'):action('结束并结算','finish')
+  if(host&&!done)h+=phase==='run'?action('全员揭晓','reveal'):g.mode===4?huntBoard(g,true,host):action('结束并结算','finish')
  }else if(g.mode===4){
-  const hit=j=>log.some(e=>e.to===j),alive=ids.filter(j=>!hit(j)),score=j=>log.filter(e=>e.from===j).length
-  if(done)h+='<aside class="tabHero"><small>本局幸存者</small><h2>'+alive.map(N).join('、')+'</h2></aside>'
-  else{
-   h+='<p>我的词 · '+(hit(i)?esc(g.words[i]):'？？？')+'　已抓到 '+score(i)+' 人</p>'
-   if(p)h+='<article class="tagNotice" role="status">'+(p.to===i?'<h2>'+N(p.from)+' 抓到你了</h2><p>请对方复述你刚才说的话。</p>'+row(action('我说了','judge',true,'yesTag'),action('没说过','judge',false,'')):'等待 '+N(p.to)+' 确认'+(host||p.from===i?action('撤回指认','cancelTag',null,'alt'):''))+'</article>'
-  }
-  h+='<div class="tagGrid">'+ids.filter(j=>done||j!==i).map(j=>'<article><small>'+N(j)+' · '+score(j)+' 分</small><h2>'+esc(g.words[j])+'</h2>'+(hit(j)?'<small>已中招</small>':done||p?'':action('抓到','tag',j,'tagBtn'))+'</article>').join('')+'</div>'
-  if(log.length)h+='<article>中招记录'+log.map(e=>'<p>'+N(e.from)+' 抓到 '+N(e.to)+' · '+esc(g.words[e.to])+'</p>').join('')+'</article>'
-  if(host&&!done&&!p)h+=action('结束并揭晓','finish',null,'alt')
+  h+=huntBoard(g,true,host)
  }else{
   const card=c=>'<small>目标 · '+N(c.target)+' · '+(g.agent?(g.light?'轻松':'挑战'):c.points+' 分')+'</small><h2>'+esc(c.text)+'</h2>'
   if(phase==='run'){
@@ -645,7 +632,7 @@ function drawSide(g=room.side,front=room){
   }
  }
  if(done&&host)h+=action('收起长期游戏成绩','archive',null,'alt')
- const y=d.scrollTop;d.innerHTML=h;d.scrollTop=y
+ const y=d.scrollTop;d.innerHTML=h;d.scrollTop=g.tags?.some(t=>t.to===i)?0:y;tickHunt()
 }
 function closePanels(){document.querySelectorAll('dialog[open]').forEach(d=>d.close())}
 function online(m=0,joinOnly=false){
@@ -666,7 +653,7 @@ async function saveRoomSetting(select){
  controls.forEach(c=>c.disabled=true)
  try{await net('configure',+select.value)}
  finally{
-  if(select.isConnected)select.value=room?.settingValue??original
+  if(select.isConnected)select.value=room.mode===4?tabooLevel:room?.settingValue??original
   controls.forEach(c=>c.disabled=false)
  }
 }
@@ -678,11 +665,16 @@ function seatDecision(id,accept){
  if(accept&&!confirm('已当面核对 '+m.name+' 的核对码 '+m.request.pin+'？原页面将退出。'))return
  net('decideSeat',{id,accept})
 }
-async function net(a,x,code=localStorage.partyRoomV2,op){
+async function net(a,x,code=localStorage.partyRoomV2,op,tagId){
 if(a==='start'&&((modeId()===0&&['night','drive','all'].includes($('#spyTheme')?.value))||(modeId()===1&&x===6))&&!nightOK(modeId()===0&&['drive','all'].includes($('#spyTheme')?.value)))return
 if(busy){if(a!='read'&&busy==='read'){gen++;busy=false}else return}
 busy=a;let id=gen
-try{let payload={spyTheme:a==='start'&&modeId()===0?$('#spyTheme')?.value:undefined,agentV:370,quizChoices:true,token,a,x,code,op,sideEpoch:room?.side?.epoch,sideSeq:room?.side?.seq,nick:localStorage.spyPartyName,game:room?.game,seq:room?.seq,mode:modeId(),epoch:room?.epoch}
+try{let payload={spyTheme:a==='start'&&modeId()===0?$('#spyTheme')?.value:undefined,huntV:380,tagId,agentV:370,quizChoices:true,token,a,x,code,op,sideEpoch:room?.side?.epoch,sideSeq:room?.side?.seq,nick:localStorage.spyPartyName,game:room?.game,seq:room?.seq,mode:modeId(),epoch:room?.epoch}
+if(modeId()===4&&['start','configure'].includes(a)&&x===5){
+ if(!huntAccess())return alert('需要管理员以房主身份开局')
+ if(a==='start'&&!confirm('确认所有参与者年满 18 岁并自愿参与？无需分享真实经历。'))return
+ payload.adminTicket=adminTicket;payload.adultOK=a==='start'
+}
 if(modeId()===1&&a==='start'&&x===6){
  if(!agentAccess())return alert('需要管理员以房主身份开局')
  payload.adminTicket=adminTicket
@@ -723,6 +715,12 @@ if(z.left||['请重新加入','房间不存在或已结束'].includes(z.error)&&
 if(z.error){if(a==='read'&&room){if($('#sync'))$('#sync').textContent='重连中…'}else alert(z.error);return}
 if($('#sync'))$('#sync').textContent='● 已连接'
  if(!titles[z.mode]||!z.epoch)throw Error()
+ const hg=z.mode===4?z:z.side?.mode===4?z.side:null,prev=room?.mode===4?room:room?.side
+ if(hg?.log&&prev?.epoch===hg.epoch&&prev.log&&hg.log.length>prev.log.length){
+  const msg=hg.log.slice(prev.log.length).map((e,k)=>(k+prev.log.length?'':'⚡ 开门红 · ')+hg.names[e.to]+' 中招，喝一口').join(' · ')
+  const tip=document.createElement('div');tip.id='huntToast';tip.role='status';tip.textContent=msg+'（自愿，可用饮料）'
+  setTimeout(()=>{document.getElementById('huntToast')?.remove();(document.querySelector('dialog[open]#outcome,dialog[open]#longGame')||document.body).append(tip);setTimeout(()=>tip.remove(),3500)},0)
+ }
  syncSide(z.side)
  if(room&&room.epoch!==z.epoch){document.querySelectorAll('dialog[open]:not(#longGame)').forEach(d=>d.close());shown=false;choices={};scrollTo(0,0)}
  if(z.mode===6){
@@ -732,7 +730,7 @@ if($('#sync'))$('#sync').textContent='● 已连接'
  if($('#longGame').open&&(room.mode!==z.mode||room.isHost!==z.isHost))drawSide(z.side,z)
  setMode(z.mode)
  if(z.mode===3)bombMax=z.settingValue??bombMax
- if(z.mode===4)tabooLevel=z.settingValue??z.level??tabooLevel
+ if(z.mode===4)tabooLevel=z.settingValue===5&&!(adminTicket&&z.isHost&&huntLabel)?0:z.settingValue??z.level??0
 clearInvite()
 localStorage.partyRoomV2=z.code
 if(!room){clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)net('read')},1500)}
@@ -761,8 +759,74 @@ const act=(title,a,x=null,c='go')=>btn(title,'net(&quot;'+a+'&quot;,'+x+')',c)
 function sure(a,x){if(confirm(a==='cast'?'确认投给 '+room.names[x]+'？本轮不可修改。':a==='kick'?'移除此玩家？':a==='reset'?'结束此局，全员返回准备区？':room?.side?'将同时结束两款游戏并解散房间，确定吗？':'关闭房间并让所有人退出？'))net(a,x)}
 function shareRoom(){let link=new URL('./',location.href).href+'?party='+room.code; navigator.clipboard.writeText(link).then(()=>alert('邀请链接已复制')).catch(()=>prompt('复制邀请链接',link))}
 
+let huntLabel=''
+const huntAccess=()=>!!(adminTicket&&room?.isHost&&huntLabel)
 function tabooRules(){
- modal('禁忌词挑战 · 玩法','<p>「暧昧心跳」含 60 个恋爱话题词，可聊影视情节来引导对方，不必分享个人经历。</p><p>每个人都能看到别人的词，自己的词只有中招或结算后才揭晓。聊天时引导对方说出禁忌词，别直接读出对方的词。</p><p>按现场语境判断，完整说出就算，仅同音不算。游戏不开麦，由现场玩家判断。</p><p>听到后点「抓到」，对方确认后你得 1 分。对方可否认，发起人或房主可撤回。每人只中招一次，中招后仍可抓别人。</p><p>最后一位没中招的人获胜。提前结束则列出所有幸存者，抓人得分单独统计。</p>')
+ modal('禁忌词挑战 · 玩法','<p>3–12 人。你能看见别人的词，自己的词在中招或结算后揭晓。聊天时巧妙引导，别直接念出对方的词。</p><p>默认「日常挖坑」。也可选口头禅陷阱、单字地雷、暧昧心跳或职场潜伏。'+(huntAccess()?esc(huntLabel)+' 需全员成年并愿意参与。':'')+'</p><b>怎样算中招？</b><p>完整说出就算。「不喜欢」含「喜欢」，「好吃」含「吃」。方言读出同一个词也算，近义替换、纯谐音和打字不算。转述、歌词照算，指认时复述原话举证除外。现场判断，不开麦。</p><b>如何抓人？</b><p>点 ☆ 可私下置顶 3 人，其他人照样能抓。点「抓到」，对方确认后你得 1 分。每人只中招一次，中招后还能抓人。</p><p>不同人可同时被指认，同一人只保留一条。被指认者可否认，发起人或房主可撤回。20 秒提醒，60 秒提示房主处理，超时不判输。只剩一人时立即结算，未确认指认作废。</p><b>碰杯建议</b><p>每位中招者喝一口，首位记作「开门红」。最后一名幸存者和全场抓人最多者各可指定一人喝一口。并列捕手均有资格，同人兼得只指定一次。提前结束有多人幸存时不授幸存者称号。无人中招就一起碰杯。自愿参与，可用水或饮料代替。</p>')
+}
+function huntAwards(g){
+ const ids=g.names.map((_,j)=>j),alive=ids.filter(j=>!g.log.some(e=>e.to===j)),scores=ids.map(j=>g.log.filter(e=>e.from===j).length)
+ const top=Math.max(...scores),kings=top?ids.filter(j=>scores[j]===top):[],list=js=>js.map(j=>esc(g.names[j])).join('、')
+ const rights=[...new Set([...(alive.length===1?alive:[]),...kings])]
+ return '<aside class="tabHero"><small>'+(alive.length===1?'👑 最强幸存者':'本局幸存者')+'</small><h2>'+list(alive)+'</h2>'+(top?'<small>🏹 全场捕手王 · '+top+' 分</small><h2>'+list(kings)+'</h2><p>⚡ 开门红 · '+esc(g.names[g.log[0].to])+'</p><b>'+list(rights)+(rights.length>1?' 各':' ')+'可指定一人喝一口</b>':'<b>无人中招 · 全员一起碰杯</b>')+'<br><small>自愿参与，可用饮料代替</small></aside>'
+}
+function focusIds(g){
+ const saved=JSON.parse(localStorage.getItem('huntFocus')||'null')
+ return saved?.key===g.epoch+':'+g.i?saved.ids.filter(j=>!g.log.some(e=>e.to===j)):[]
+}
+function starHunt(side,j){
+ const g=side?room.side:room,ids=focusIds(g)
+ if(!ids.includes(j)&&ids.length>=3)return alert('最多关注 3 人，先点亮星取消一位吧')
+ localStorage.huntFocus=JSON.stringify({key:g.epoch+':'+g.i,ids:ids.includes(j)?ids.filter(v=>v!==j):[...ids,j]})
+ if(side)drawSide();else paint()
+}
+function huntReply(side,id,x){
+ const g=side?room.side:room
+ if(!g?.tags?.some(t=>t.id===id))return
+ const op=x===null?'cancelTag':'judge'
+ net(side?'side':op,x,room.code,side?op:undefined,id)
+}
+function tickHunt(){
+ const bar=$('#huntStatus'),g=room?.side
+ if(bar&&g?.mode===4&&g.tags?.length){
+  const overdue=g.tags.some(t=>Date.now()-t.at>=60000)&&room.isHost
+  const waiting=g.tags.some(t=>t.to===g.i&&Date.now()-t.at>=20000)
+  if(overdue||waiting){
+   bar.textContent=(overdue?'房主请处理':'请尽快确认')+'　›'
+   bar.parentElement.classList.add('urgent')
+  }
+ }
+ for(const el of document.querySelectorAll('[data-hunt-at]')){
+  const age=Math.max(0,Math.floor((Date.now()-Number(el.dataset.huntAt))/1000))
+  const urgent=age>=60&&el.dataset.host==='true'
+  el.classList.toggle('late',urgent)
+  const label=urgent?'已等 60 秒 · 房主可撤回':age>=20?'已等 20 秒 · 请现场确认':'待确认'
+  if(el.querySelector('small').textContent!==label)el.querySelector('small').textContent=label
+ }
+}
+setInterval(tickHunt,1000)
+function huntBoard(g,side,host){
+ const {i,names,words,log=[],tags=[]}=g,done=g.phase==='final',N=j=>esc(names[j]),hit=j=>log.some(e=>e.to===j),score=j=>log.filter(e=>e.from===j).length
+ const ids=names.map((_,j)=>j),stars=done?[]:focusIds(g)
+ let h=''
+ if(done)h+=huntAwards(g)
+ else{
+  for(const t of [...tags].sort((a,b)=>(b.to===i)-(a.to===i))){
+   const reply=(label,x,c)=>btn(label,'huntReply('+side+','+t.id+','+x+')',c)
+   h+='<article class="tagNotice" data-host="'+host+'" data-hunt-at="'+t.at+'"><small>待确认</small>'+(t.to===i?'<h2>'+N(t.from)+' 指认了你</h2><p>请对方复述原话。确认后揭晓你的词。</p>'+row(reply('我说了',true,'yesTag'),reply('没说过',false,'alt')):'<p>'+N(t.from)+' → '+N(t.to)+'</p>'+(host||t.from===i?reply('撤回指认',null,'alt'):''))+'</article>'
+  }
+  if(i>=0)h+='<aside class="tabHero">'+row('<small>我的禁忌词</small>','<i>抓到 '+score(i)+' 人</i>')+'<h2>'+(hit(i)?'已中招 · '+esc(words[i]):'？ ？ ？')+'</h2><small>'+(hit(i)?'仍可抓人':'留心朋友的提问')+' · 剩 '+(names.length-log.length)+' 人</small></aside>'
+ }
+ if(log.length)h+='<article class="huntLog">'+log.map((e,k)=>'<p>'+(k?'':'⚡ 开门红 · ')+N(e.from)+' 抓到 '+N(e.to)+'「'+esc(words[e.to])+'」 · '+N(e.to)+' 喝一口</p>').reverse().join('')+'<small>自愿碰杯，可用饮料代替</small></article>'
+ if(i>=0){
+  h+=done?'<h2>抓人得分 · 全部揭晓</h2>':row('<b>别人的禁忌词</b>','<small>★ 私人关注 '+stars.length+'/3</small>')
+  h+='<div class="tagGrid">'+ids.filter(j=>done||j!==i).sort((a,b)=>done?score(b)-score(a):stars.includes(b)-stars.includes(a)||hit(a)-hit(b)).map(j=>{
+   const fav=stars.includes(j),star=hit(j)||done?'':btn(fav?'★':'☆','starHunt('+side+','+j+')','huntStar')
+   return '<article class="'+(fav?'favHunt':'')+'">'+star+'<small>'+N(j)+' · '+score(j)+' 分</small><h2>'+esc(words[j])+'</h2>'+(hit(j)?'<small>已中招</small>':done?'<small>幸存</small>':tags.some(t=>t.to===j)?'<small>等待确认</small>':btn('抓到',side?'sideAction(&quot;tag&quot;,'+j+')':'tagPlayer('+j+')','tagBtn'))+'</article>'
+  }).join('')+'</div>'
+ }
+ if(host&&!done&&!tags.length)h+=btn('结束并揭晓',side?'sideAction(&quot;finish&quot;)':'finishTaboo()','alt')
+ return h
 }
 function tagPlayer(j){
  if(confirm('确认听到 '+room.names[j]+' 说了「'+room.words[j]+'」？'))net('tag',j)
@@ -772,26 +836,20 @@ function tabooUI(){
  const {names,i,code,phase,words,log=[],pending:p}=room,host=isOwner(),done=phase==='final'
  const ids=names.map((_,j)=>j),N=j=>esc(names[j]),hit=j=>log.some(e=>e.to===j),score=j=>log.filter(e=>e.from===j).length
  const alive=ids.filter(j=>!hit(j)),cmd=(t,a,x=0)=>btn(t,'sure(&quot;'+a+'&quot;,'+x+')','alt')
- const levels=['轻松 · 日常话题','标准 · 口头禅','困难 · 高频字','暧昧心跳']
- const startPanel=()=>row('词库', '<select onchange="saveRoomSetting(this)">'+levels.map((t,j)=>'<option value="'+j+'" '+(j===tabooLevel?'selected':'')+'>'+t+'</option>').join('')+'</select>')+(names.length<3?'<p>至少 3 人才能开始</p>':act(done?'换词再来一局':'分发禁忌词','start','tabooLevel'))
+ const levels=['日常挖坑','口头禅陷阱','单字地雷','暧昧心跳','职场潜伏']
+ if(huntAccess())levels.push('🔥 '+huntLabel)
+ else if(tabooLevel===5)tabooLevel=0
+ const startPanel=()=>row('词库', '<select id=huntSelect onchange="saveRoomSetting(this)">'+levels.map((t,j)=>'<option value="'+j+'" '+(j===tabooLevel?'selected':'')+'>'+t+'</option>').join('')+'</select>')+(names.length<3?'<p>至少 3 人才能开始</p>':act(done?'换词再来一局':'分发禁忌词','start','tabooLevel'))
  let h=row('<small>禁忌词挑战 · '+code+' · '+N(i)+'</small>','<small id=sync>● 已连接</small>')
  if(phase==='wait'){
   h+='<h1>等待好友 · '+names.length+'/12</h1>'+row('<strong>'+code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<article>'+ids.map(j=>row(N(j)+(j===i?' · 我':''),isSeatHost(j)?'<b>房主</b>':host?cmd('移除','kick',j):'')).join('')+'</article><p>你能看见所有人的禁忌词，唯独看不见自己的。谁能坚持到最后？</p>'
   h+=host?startPanel():'<p>等待房主发词</p>'+act('退出房间','leave',null,'alt')
  }else{
-  if(done){
-   h+='<aside class="tabHero"><small>'+(alive.length===1?'最后的赢家':'本局幸存者')+'</small><h2>'+alive.map(N).join('、')+'</h2></aside><h2>抓人得分 · 全部揭晓</h2><article>'+ids.slice().sort((a,b)=>score(b)-score(a)).map(j=>row('<span>'+N(j)+(i===j?'（我）':'')+'<br><small>'+esc(words[j])+' · '+(hit(j)?'已中招':'幸存')+'</small></span>','<b>'+score(j)+' 分</b>')).join('')+'</article>'
-   h+=host?startPanel()+act('返回准备区','reset',null,'alt'):'<p>等待房主开启下一局</p>'
-  }else{
-   h+='<aside class="tabHero">'+row('<small>我的禁忌词</small>','<i>抓到 '+score(i)+' 人</i>')+'<h2>'+(hit(i)?'已中招 · '+esc(words[i]):'？ ？ ？')+'</h2><small>'+(hit(i)?'你仍然可以抓别人':'留心朋友的提问，别被套话')+'</small></aside>'
-   if(p)h+='<article class="tagNotice" role="status">'+(p.to===i?'<h2>'+N(p.from)+' 抓到你了</h2><p>请对方在现场复述你刚才说的话。确认后揭晓你的词。</p>'+row(act('我说了','judge',true,'yesTag'),act('没说过','judge',false,'')):'等待 '+N(p.to)+' 确认 '+N(p.from)+' 的指认'+(host||p.from===i?act('撤回指认','cancelTag',null,'alt'):''))+'</article>'
-   h+=row('<h2>别人的禁忌词</h2>','<small>剩 '+alive.length+' 人</small>')+'<div class="tagGrid">'+ids.filter(j=>j!==i).map(j=>'<article><small>'+N(j)+' · '+score(j)+' 分</small><h2>'+esc(words[j])+'</h2>'+(hit(j)?'<small>已中招</small>':p?'<small>等待确认</small>':btn('抓到','tagPlayer('+j+')','tagBtn'))+'</article>').join('')+'</div>'
-   if(host&&!p)h+=btn('结束并揭晓','finishTaboo()','alt')
-  }
-  if(log.length)h+='<article><b>中招记录</b>'+log.map(e=>'<p>'+N(e.from)+' 抓到 '+N(e.to)+' · '+esc(words[e.to])+'</p>').join('')+'</article>'
+  h+=huntBoard(room,false,host)
+  if(done)h+=host?startPanel()+act('返回准备区','reset',null,'alt'):'<p>等待房主开启下一局</p>'
  }
  if(host)h+=cmd('解散房间','close')
- let y=scrollY;page(h);if(!p&&!done)scrollTo(0,y)
+ let y=scrollY;page(h);tickHunt();if(!done&&!room.tags?.some(t=>t.to===i))scrollTo(0,y)
 }
 
 function paint(){paintRoom();updateOutcome()}
@@ -1393,6 +1451,7 @@ function accountBadge(){
  return '<button id="accountBadge" onclick="accountHome()"><span>✦ 微醺派对<small>V'+version+'</small></span><em>'+(adminTicket?'admin · 房间管理':'guest · 切换账户')+' ›</em></button>'
 }
 function forgetAdmin(){
+ huntLabel='';if(tabooLevel===5)tabooLevel=0;$('#huntSelect option[value="5"]')?.remove()
  missionLabel=''
  if(level===6)level=0
  if($('#taskTheme'))$('#taskTheme').innerHTML=agentMenu()
@@ -1427,7 +1486,7 @@ function accountHome(){
   try{
    const z=await controlCall('login',{username:'admin',password})
    if(!z.ticket)throw Error('未能登录')
-   adminTicket=z.ticket;missionLabel=z.missionLabel||'';adminThemes=z.adminThemes||{};quizLabel=z.quizLabel||''
+   adminTicket=z.ticket;huntLabel=z.huntLabel||'';missionLabel=z.missionLabel||'';adminThemes=z.adminThemes||{};quizLabel=z.quizLabel||''
    accountTimer=setTimeout(()=>{forgetAdmin();if($('#management'))accountHome()},1800000)
    await loadInventory()
   }catch(error){if($('#signNote'))$('#signNote').textContent=error.message}
