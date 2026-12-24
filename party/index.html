@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="4.0.1"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="4.1.0"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}.agentCase{border:1px solid #ac89dc}.agentCase b{color:#ddfa82}.agentCase h2,.agentEnd h2{font-size:21px;overflow-wrap:anywhere}.agentEnd{background:linear-gradient(130deg,#16504f,#432768)}.agentEnd p{color:#fff;overflow-wrap:anywhere}.playHelp{max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;line-height:1.55;overflow-wrap:anywhere}
 .playHelp h2{font-size:21px;margin:2px 0 12px}
@@ -257,6 +257,18 @@ body:has(#playGuide[open]){overflow:hidden}
  .qrPanel .qrBlock+.qrBlock{border:0;padding:0}
  .qrPanel .qrTips{grid-column:1/-1}
 }
+.bZone{text-align:center;background:linear-gradient(135deg,#392d57,#211934);border:1px solid var(--risk);color:#faf7ff;padding:16px 8px}
+.bZone div,.bZone strong{color:var(--risk)}.bZone strong{display:block;font-size:clamp(34px,10vw,52px);line-height:1.45;font-variant-numeric:tabular-nums}
+.z0{--risk:#8df8be}.z1{--risk:#ffe477}.z2{--risk:#ffad69}.z3{--risk:#ff8799}
+#bPad{border:0;padding:0;margin:0;min-width:0}#bPad:disabled{opacity:.55}
+.bOptions,.bDigits{display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0}.bDigits{grid-template-columns:repeat(5,minmax(0,1fr))}
+#bPad div button{padding:12px 2px;min-width:0;margin:0;overflow-wrap:anywhere;font-size:16px}
+#bPad .bDigits .go{background:#dafa74;color:#1d1732}
+.bScores{padding:14px;border-radius:16px;background:#ffffff0d;margin:14px 0}.bScores summary{cursor:pointer;font-weight:bold}.bScores small{display:block}.bScores b{white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+.z3{animation:bpulse .85s infinite alternate}@keyframes bpulse{to{box-shadow:0 0 22px #ff466866}}
+.bBoom .outCard{animation:bbang .55s ease-out}@keyframes bbang{0%{transform:scale(.82);background:#dc3959}40%{transform:scale(1.04)}65%{transform:scale(.98)}}
+}
 </style><dialog id="longGame" aria-label="长期游戏"></dialog><dialog id="peopleDlg"></dialog><dialog id=missionRules class="playHelp"><h2>秘密任务 · 玩法</h2>
 <p><b>潜伏 · 3–12 人</b>　随机潜伏从新手、王牌、职场和损友中精选 74 条。新手固定轻松，王牌固定挑战，其余主题每局全员同一随机难度。完成即胜，可多人获胜，不计分。</p>
 <p><b>行动</b>　只看自己的任务和目标，在聊天中自然引导，不能亮牌、直接下指令或强迫别人。碰巧发生不算。可以同时玩短局。建议 15–30 分钟后揭晓。</p>
@@ -352,7 +364,7 @@ function watchUI(){
  if(mode===8&&w&&phase!=='wait')h+=phase==='timed'?beatBoard(w):'<p>已完成 '+(names.length-w.pending.length)+' / '+names.length+' 人</p>'
  if(mode===7&&w)h+='<p>'+(phase==='parked'?'本轮输家 · '+w.lost.map(j=>esc(names[j])).join('、'):'已锁定 '+(names.length-w.pending.length)+' / '+names.length+' 人')+'</p>'
  if(mode!==7&&w?.lots)h+='<p>第 '+w.seq+'/'+w.lots+' 轮 · 已提交 '+w.count+' 人</p>'
- if(w?.lo)h+='<p>范围 '+w.lo+'～'+w.hi+' · '+esc(names[w.turn])+(phase==='boom'?' 猜中了 '+w.last.x:' 正在猜数')+'</p>'
+ if(w?.lo)h+='<p>范围 '+w.lo+'～'+w.hi+' · '+esc(names[w.turn])+(phase==='boom'?(w.event==='timeout'?' 超时':' 中招 · '+(w.number??w.last.x)):w.choose?' 正在点名':' 正在猜数')+'</p>'
  if(w?.round)h+='<p>第 '+w.round+' 轮 · 剩余 '+w.remaining+' 人</p>'
  if(w?.total)h+='<p>第 '+w.seq+'/'+w.total+' 题 · 已投 '+w.submitted+' 票</p>'
  if(w?.left)h+='<p>还有 '+w.left+' 人没中招</p>'
@@ -361,7 +373,7 @@ function watchUI(){
 }
 
 function page(html,home=false){$('main').innerHTML='<header>'+(home?'<span><b>✦</b> 微醺派对</span><i>游戏大厅</i>':btn('‹ 大厅','lobby()','alt')+(room&&isOwner()?btn('切换游戏','picker()','switchGame'):'')+btn('玩法说明','rules()','alt'))+'</header>'+(room?'<div id=dualSlot>'+dualBar()+'</div>':'')+roomStrip()+html;scrollTo(0,0)}
-function rules(){if(extraMode===11)return poolRules();if(extraMode)return extraRules();if(heartbeat)return beatRules();if(parking)return parkRules();if(auction)return auctionRules();if(minority)return minorRules();if(taboo)return tabooRules();if(bomb)return modal("数字炸弹 · 玩法","<p>房主选择范围，系统随机埋下一个数字并抽取首位玩家。之后按入座顺序轮流猜，每次只能猜当前范围内的整数，包含两端。</p><p>猜小了就提高下限，猜大了就降低上限。例如范围为 1～100，猜 40 小了，下次只能猜 41～100。</p><p>猜中即引爆，所有人同时看到结果。只剩一个数也要由下一位确认。房主可以直接再来一局。</p>");const help=$(quiz?'#qRules':mission?'#missionRules':'dialog:not([id])')
+function rules(){if(extraMode===11)return poolRules();if(extraMode)return extraRules();if(heartbeat)return beatRules();if(parking)return parkRules();if(auction)return auctionRules();if(minority)return minorRules();if(taboo)return tabooRules();if(bomb)return bombRules();const help=$(quiz?'#qRules':mission?'#missionRules':'dialog:not([id])')
 const note=help.querySelector('[data-admin-help]')
 if(note){
  const themes=mission?(agentAccess()?missionLabel:''):quiz?quizLabel:[adminThemes.drive,adminThemes.all].filter(Boolean).join('、')
@@ -393,7 +405,7 @@ if(!r.ok||r.headers.get('X-Party-Offline'))throw Error()
 let doc=new DOMParser().parseFromString(await r.clone().text(),'text/html'),version=doc.querySelector('meta[name=party-version]')?.content
 if(!version||!/^\d+\.\d+(\.\d+)?$/.test(version))throw Error()
 if('serviceWorker'in navigator)navigator.serviceWorker.getRegistration().then(reg=>reg?.update()).catch(()=>{})
-if('caches'in window)try{let c=await caches.open('party-lobby-34');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
+if('caches'in window)try{let c=await caches.open('party-lobby-35');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
 if(version!==document.querySelector('meta[name=party-version]').content){location.replace(url.href);return}
 modal('已是最新版本','<p>微醺派对 V'+version+' · 已检查服务器版本</p>'+btn('重新加载','location.reload()'))
 }catch{modal('暂时无法检查更新','<p>请确认网络连接后重试。当前游戏记录已保留。</p>'+btn('知道了','dismiss()'))}
@@ -569,7 +581,7 @@ function roundSummary(r,m,local=false){
   const why=!won?'无人满足获胜条件，本题不判负。':(quiz?(r.options?'最高票 · '+r.leaders.map(j=>r.options[j]).join('、')+'。':'投中最高票者获胜。'):stylesM[r.real]+' · '+hintsM[r.real])+' 已投 '+r.submitted+' 人，'+lost+' 人落败。'
   return result('第 '+seq+' / '+total+' 题 · 匿名投票',mine,why,seq===total?'finish':'next',seq===total?'查看总排名':'下一题')
  }
- if(m===3&&p==='boom')return result('本轮输家',names[r.turn],'第 '+r.history.length+' 次猜数命中炸弹 '+r.history[0].x+'。','bomb',r.members.filter(m=>!m.away).length<2?'回准备区等好友':'再来一轮')
+ if(m===3&&p==='boom')return bombResult(r)
  if(m===4&&p==='final')return result('本局结果','禁忌词挑战','','taboo','换词再来一轮',r.log.length)
  if((m===9&&p==='blamed')||(m===10&&p==='landed'))return result(titles[m]+' · '+(r.lost.length?'本轮输家':'平局'),r.lost.length?list(r.lost):'无人落败',extraWhy(r)+assistNote(r),'start','再来一轮')
  if(m===8&&p==='timed')return result('盲数心跳 · 本轮输家',list(r.lost),beatWhy(r),'start','再来一轮')
@@ -600,6 +612,7 @@ function showOutcome(){
  const d=$('#outcome'),o=outcome
  if(!o||!d?.showModal)return
  const {summary:t,local,m}=o,host=local||isOwner()
+ d.classList.toggle('bBoom',m===3&&room.event!=='timeout')
  d.innerHTML='<div class="outTop"><small>'+titles[m]+'</small><button aria-label="关闭本轮结果" onclick="hideOutcome()">×</button></div><h2 id="outTitle">本轮结果</h2>'+(m===4?huntAwards(room):'<div class="outCard"><span>'+esc(t.title)+'</span><h3>'+esc(t.headline)+'</h3><p>'+esc(t.why)+'</p></div>')+
  (m===2?toastCard(room):'')+
  (host&&t.action?btn(local?'原班人马再来一局':t.label,'continueOutcome()'):'')+
@@ -615,7 +628,7 @@ function continueOutcome(){
  if(!room||!isOwner())return
  const a=o.summary.action
  if(a==='parkAgain')return net('start',room.rule)
- if(a==='bomb'&&room.members.filter(m=>!m.away).length<2)return net('reset')
+ if(a==='bomb'&&room.members.filter(m=>!m.away).length<bombMin())return net('reset')
  if(a==='bomb'||a==='taboo')return net('start',a==='bomb'?bombMax:tabooLevel)
  return net(a)
 }
@@ -628,6 +641,7 @@ function updateOutcome(local=false){
  if(main?.insertAdjacentHTML&&!$('#reviewOutcome'))main.querySelector('header')?.insertAdjacentHTML('afterend','<button id="reviewOutcome" onclick="showOutcome()">本轮结果　›</button>')
  if(id===lastOutcome)return
  lastOutcome=id
+ if(m===3&&$('#longGame').open)$('#longGame').close()
  if($('#longGame').open)return
  try{if(sessionStorage.partyOutcome===id)return;sessionStorage.partyOutcome=id}catch{}
  showOutcome()
@@ -787,7 +801,7 @@ async function net(a,x,code=localStorage.partyRoomV2,op,tagId){
 if(a==='start'&&((modeId()===0&&['night','drive','all'].includes($('#spyTheme')?.value))||(modeId()===1&&x===6))&&!nightOK(modeId()===0&&['drive','all'].includes($('#spyTheme')?.value)))return
 if(busy){if(a!='read'&&busy==='read'){gen++;busy=false}else return}
 busy=a;let id=gen
-try{let payload={spyTheme:a==='start'&&modeId()===0?$('#spyTheme')?.value:undefined,huntV:380,tagId,agentV:370,quizChoices:true,token,a,x,code,op,multiV:390,sideEpoch:selectedSide()?.epoch,sideSeq:selectedSide()?.seq,nick:localStorage.spyPartyName,game:room?.game,seq:room?.seq,mode:modeId(),epoch:room?.epoch}
+try{const sent=Date.now();let payload={bombV:410,spyTheme:a==='start'&&modeId()===0?$('#spyTheme')?.value:undefined,huntV:380,tagId,agentV:370,quizChoices:true,token,a,x,code,op,multiV:390,sideEpoch:selectedSide()?.epoch,sideSeq:selectedSide()?.seq,nick:localStorage.spyPartyName,game:room?.game,seq:room?.seq,mode:modeId(),epoch:room?.epoch}
 if(modeId()===4&&['start','configure'].includes(a)&&x===5){
  if(!huntAccess())return alert('需要管理员以房主身份开局')
  if(a==='start'&&!confirm('确认所有参与者年满 18 岁并自愿参与？无需分享真实经历。'))return
@@ -840,6 +854,7 @@ if($('#sync'))$('#sync').textContent='● 已连接'
   const tip=document.createElement('div');tip.id='huntToast';tip.role='status';tip.textContent=msg+'（自愿，可用饮料）'
   setTimeout(()=>{document.getElementById('huntToast')?.remove();(document.querySelector('dialog[open]#outcome,dialog[open]#longGame')||document.body).append(tip);setTimeout(()=>tip.remove(),3500)},0)
  }
+ if(z.clock){bombDelta=z.clock-(sent+Date.now())/2;delete z.clock}
  syncSide(z)
  if(room&&room.epoch!==z.epoch){document.querySelectorAll('dialog[open]:not(#longGame)').forEach(d=>d.close());shown=false;choices={};scrollTo(0,0)}
  if(z.mode===6){
@@ -848,7 +863,7 @@ if($('#sync'))$('#sync').textContent='● 已连接'
  }
 
  setMode(z.mode)
- if(z.mode===3)bombMax=z.settingValue??bombMax
+ if(z.mode===3)bombMax=z.settingValue?.type?z.settingValue:{type:'classic',max:z.settingValue===100?0:z.settingValue,time:10,reverse:false}
  if(z.mode===4)tabooLevel=z.settingValue===5&&!(adminTicket&&z.isHost&&huntLabel)?0:z.settingValue??z.level??0
 clearInvite()
 localStorage.partyRoomV2=z.code
@@ -869,6 +884,9 @@ if(JSON.stringify(room)!==JSON.stringify(z)){
   if($('#outcome')?.open)showOutcome()
  }
  let bar=$('#peopleBar');if(bar)bar.outerHTML=roomStrip();if($('#peopleDlg')?.open)people();return
+ }
+ if(z.mode===3&&z.phase==='play'&&room?.epoch===z.epoch&&room.seq===z.seq&&room.i===z.i&&room.phase==='play'&&room.isHost===z.isHost){
+ room=z;const bar=$('#peopleBar');if(bar)bar.outerHTML=roomStrip();if($('#peopleDlg')?.open)people();bombClock();return
  }
  if(room?.phase!==z.phase||room?.game!==z.game){shown=false;choices={};scrollTo(0,0)}room=z;paint();if($('#peopleDlg')?.open)people()}
 }catch{if(id===gen){if($('#sync'))$('#sync').textContent='重连中…';if(a==='recoverStatus'){if($('#panel p'))$('#panel p').textContent='网络不稳定，正在重试。请房主核对数字。'}else if(a!='read'||!room)alert('网络异常，请检查连接后重试')}}
@@ -1535,27 +1553,96 @@ function parkUI(){
  let y=scrollY;page(h);scrollTo(0,y)
 }
 
+const bombTypes={classic:'经典炸弹',target:'定向传炸弹',speed:'极速炸弹'}
+let bombDelta=0
+function bombRules(){
+ modal('数字炸弹 · 玩法','<p>炸弹藏在一个整数里。猜小就抬高下限，猜大就降低上限，两端都能选。只剩一个数，下家直接中招。首局随机先手，之后优先让累计猜数少、最久没猜的人开始。</p><p><b>经典</b>　按座位轮流猜。4 人起可开「乾坤大挪移」，从第 3 次猜数起，每次安全且还剩至少 2 个数，有 15% 概率反转顺序，整局最多一次。</p><p><b>定向传 · 3 人起</b>　先点名再猜，点名锁定，全桌可见。优先传给没猜过的人，不能传给自己，4 人起不能立即回传。15 秒未点名自动随机。猜中自己输，安全才传给下家。</p><p><b>极速</b>　每回合准备 2 秒，再计时 15、10 或 6 秒。以服务器收到为准，超时判负。剩 10 个数以内点选直接提交，其他模式需确认。</p><p>🎲 听天由命会立即随机猜数。非极速模式等候 25 秒后，房主可随机代猜。代猜命中不劝酒。其余结果只给一条自愿碰杯建议，可用饮料。</p><p>本场按已结算局统计。被动中招计踩雷，超时和代猜不计踩雷，代猜不计个人猜数。切换前台游戏后清空。炸弹磁铁为踩雷最多且至少 2 次，天选之人连续踩雷 2 局，拆弹专家连续 5 局亲自出手且安全。</p>')
+}
+function bombResult(r){
+ const e=r.history[0],who=r.names[r.turn],n=r.number??e?.x
+ const [title,msg]=({
+ assist:['🤖 房主代猜','代猜命中，本轮免碰杯。'],
+ timeout:['⏰ 时间耗尽','超时判负，没有踩雷。自愿抿一口。'],
+ first:['🎯 一发入魂','第一猜就中！自愿抿一口，全桌为你举杯。'],
+ forced:['☠️ 命中注定','只剩一个数，和递雷的'+r.names[e?.i]+'自愿碰杯。'],
+ two:['🪙 生死二选一','二选一踩雷，自愿抿一口。'],
+ lucky:['🎲 听天由命','随机猜中，自愿抿一口。'],
+ hit:['💥 普通踩雷','自愿抿一口。']
+ })[r.event||'hit']
+ let line=''
+ if(r.style==='target')line=r.event==='forced'?'🎯 精准投递！':!e.auto?'😂 害人害己，'+r.names[e.pass]+' 逃过一劫！':''
+ return {title,headline:who+' · '+(r.event==='timeout'?'超时':'中招'),why:'炸弹 '+n+' · '+line+msg+(r.event==='assist'?'':'可用饮料。'),action:'bomb',label:r.members.filter(m=>!m.away).length<bombMin()?'返回准备区':'再来一轮',id:r.seq}
+}
+function bombMin(){return bombMax.type==='target'?3:2}
+function bombConfig(count,host,boom){
+ const o=bombMax,auto=count<=4?50:count<=8?100:200
+ const field=(name,k,labels)=>row(name,host?'<select aria-label="'+name+'" onchange="net(&quot;configure&quot;,{...bombMax,'+k+':'+(k==='type'?'this.value':k==='reverse'?'this.value===&quot;true&quot;':'+this.value')+'})">'+Object.entries(labels).map(([v,t])=>'<option value="'+v+'" '+(String(o[k])===v?'selected':'')+'>'+t+'</option>').join('')+'</select>':'<b>'+labels[o[k]]+'</b>')
+ return '<article>'+field('玩法','type',bombTypes)+field('数字范围','max',{0:'智能 · 1～'+auto,50:'1～50',100:'1～100',200:'1～200',500:'1～500'})+
+ (o.type==='classic'?(count>=4?field('乾坤大挪移','reverse',{false:'关闭',true:'开启'}):'<small>满 4 人可开启随机反转</small>'):o.type==='speed'?field('回合限时','time',{15:'15 秒',10:'10 秒',6:'6 秒'})+'<small>每轮先准备 2 秒，倒计时结束前提交</small>':'<small>先点名再猜数，猜中自己炸，没猜中就传给对方</small>')+'</article>'+
+ (count<bombMin()?'<p>还需要 '+(bombMin()-count)+' 人加入</p>':host?act(boom?'再来一局':'开始游戏','start','bombMax'):'<p>等待房主开始</p>')
+}
+function bombScores(r){
+ if(!r.scores?.some(Boolean))return ''
+ const top=Math.max(2,...r.scores.map(s=>s?.hits||0))
+ return '<details class=bScores><summary>本场战绩 · 已结算</summary>'+row('玩家','参局 / 猜数 / 踩雷')+r.scores.map((s,j)=>s?row('<span>'+esc(r.names[j])+'<small>'+[s.hits===top?'💣 炸弹磁铁':'',s.streak>=2?'🔥 天选之人':'',s.safe>=5?'🛡 拆弹专家':''].filter(Boolean).join(' ')+'</small></span>','<b>'+s.rounds+' / '+s.guesses+' / '+s.hits+'</b>'):'').join('')+'</details>'
+}
+function bombClock(){
+ const r=room
+ if(r?.mode!==3||!r.style||r.phase!=='play'||r.i<0)return
+ const now=Date.now()+bombDelta,prep=now<r.ready,t=Math.max(0,Math.ceil((r.until-now)/1000)),speed=r.style==='speed'
+ const msg=r.choose?(t?t+' 秒后随机点名':'正在点名…'):speed?(prep?'准备 '+Math.ceil((r.ready-now)/1000):t?'剩余 '+t+' 秒':'正在结算…'):t?t+' 秒后可代猜':'房主可代猜'
+ const el=$('#bClock')
+ if(el&&el.textContent!==msg)el.textContent=msg
+ const bar=$('#longGame[open] .backLong button')
+ if(bar)bar.textContent=r.turn===r.i?'⚡ 轮到你 · '+msg+' ›':'‹ 返回数字炸弹'
+ const assist=$('#bAssist')
+ if(assist)assist.hidden=!!t
+ const pad=$('#bPad')
+ if(pad)pad.disabled=prep||(!t&&(speed||r.choose))
+}
+setInterval(bombClock,150)
+function bombSelect(el,v){
+ $('#guess').value=v
+ document.querySelectorAll('.bDigits button').forEach(b=>b.classList.toggle('go',b===el))
+ $('#bConfirm').disabled=false
+}
+function bombPlay(r,N){
+ const {turn,lo,hi,i,style,choose,pass,history}=r,n=hi-lo+1,e=history[0],own=i===turn,speed=style==='speed'
+ const risk=n>20?0:n>10?1:n>2?2:3
+ let h='<article class="bZone z'+risk+'"><div>'+(bombTypes[style]||'经典炸弹')+' · '+['安全区','警戒区','高危区',n===1?'命中注定':'生死二选一'][risk]+'　·　1/'+n+' ('+ +(100/n).toFixed(1)+'%)</div><strong>'+lo+' – '+hi+'</strong>'+
+ (e?N(e.i)+' 猜 '+e.x+'，'+e.hint+' '+(e.tag||''):'剩余 '+n+' 个数字')+'</article>'
+ if(e?.flip)h+='<h2>🔄 乾坤大挪移 · 顺序已反转</h2>'
+ h+=row('<b>'+(own?'轮到你':N(turn))+(choose?' 点名':' 猜数')+'</b>','<small id=bClock></small>')
+ if(!choose)h+='<p>'+(style==='target'?'🎯 已锁定 · ':r.dir===-1?'逆序 · 下一位 ':'下一位 · ')+N(style==='target'?pass:(turn+(r.dir||1)+r.names.length)%r.names.length)+'</p>'
+ if(own){
+ h+='<fieldset id=bPad>'
+ if(choose)h+='<div class=bOptions>'+r.targets.map(j=>act(N(j),'pass',j,'alt')).join('')+'</div>'+act('🎲 随机点名','pass')
+ else{
+ if(n<=10)h+='<div class=bDigits>'+Array.from({length:n},(_,k)=>btn(lo+k,speed?'net(&quot;guess&quot;,'+(lo+k)+')':'bombSelect(this,'+(lo+k)+')','alt')).join('')+'</div>'+(speed?'<small>点数字立即提交</small>':'<input type=hidden id=guess><button id=bConfirm class=go disabled onclick="submitBomb()">确认猜数</button>')
+ else h+='<form onsubmit="submitBomb();return false"><input id=guess aria-label="猜一个整数" autocomplete=off inputmode=numeric maxlength=3 placeholder="输入 '+lo+'～'+hi+'"><button class=go>确认猜数</button></form>'
+ if(style)h+=act('🎲 听天由命 · 立即随机猜','lucky',null,'alt')
+ }
+ h+='</fieldset>'
+ }
+ if(style&&!choose&&!speed&&isOwner())h+='<div id=bAssist hidden>'+act('代 '+N(turn)+' 随机猜数','assist')+'</div>'
+ return h
+}
 function bombUI(){
  let {i,names,phase,turn,lo,hi,history:log,code}=room
  let host=isOwner(),N=j=>esc(names[j]),cmd=(t,a,x=0)=>btn(t,'sure(&quot;'+a+'&quot;,'+x+')','alt')
  let h=row('<small>数字炸弹 · '+code+' · '+N(i)+'</small>','<small id=sync>● 已连接</small>')
  let last=log[0],boom=phase==='boom'
  if(phase==='wait'){
- h+='<h1>等待好友 · '+names.length+'/12</h1>'+row('<strong>'+code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<article>'+names.map((n,j)=>row((j+1)+' · '+N(j)+(j===i?'（我）':''),isSeatHost(j)?'<b>房主</b>':host?cmd('移除','kick',j):'')).join('')+'</article><p>随机选择首位玩家，按入座顺序轮流猜数。猜中即引爆！</p>'
+ h+='<h1>等待好友 · '+names.length+'/12</h1>'+row('<strong>'+code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<article>'+names.map((n,j)=>row((j+1)+' · '+N(j)+(j===i?'（我）':''),isSeatHost(j)?'<b>房主</b>':host?cmd('移除','kick',j):'')).join('')+'</article><small>优先由猜数少的玩家先手，首局随机</small>'
  }else if(boom){
- h+='<article class="blast" role="status">💥 第 '+log.length+' 次猜中<h1>'+last.x+'</h1><h2>'+N(turn)+' 引爆了炸弹！</h2></article>'
- }else{
- h+='<article class="blast safe" aria-live="polite">可选范围 · 剩 '+(hi-lo+1)+' 个数<h1>'+lo+' – '+hi+'</h1>'+(last?N(last.i)+' 猜了 '+last.x+'，'+last.hint:'第一个数字由谁来猜？')+'</article>'
- h+=turn===i?'<h2><b>轮到你了</b></h2><form onsubmit="submitBomb();return false"><input id=guess aria-label="猜一个整数" autocomplete=off inputmode=numeric maxlength=3 placeholder="输入 '+lo+'～'+hi+'" value="'+(lo===hi?lo:'')+'"><button class=go>确认猜数</button></form>':'<h2>等待 '+N(turn)+' 猜数</h2>'
- h+='<p>下一位 · '+N((turn+1)%names.length)+'</p>'
- }
- if(phase!=='play'){
- const active=room.members.filter(m=>!m.away).length
- h+=host?row('数字范围','<select onchange="saveRoomSetting(this)">'+[50,100,500].map(v=>'<option value="'+v+'" '+(bombMax===v?'selected':'')+'>1～'+v+'</option>').join('')+'</select>')+(active>=2?act(boom?'再来一局':'开始游戏','start','bombMax'):'<p>至少 2 人即可开始</p>'):'<p>等待房主开局</p>'+act('退出房间','leave',null,'alt')
- }
+ const t=bombResult(room)
+ h+='<article class="blast" role="status">'+esc(t.title)+'<h2>'+esc(t.headline)+'</h2>'+esc(t.why)+'</article>'
+ }else h+=bombPlay(room,N)
+ if(phase!=='play')h+=bombConfig(room.members.filter(m=>!m.away).length,host,boom)
+ h+=bombScores(room)
  if(host)h+=(phase!=='wait'?cmd(boom?'返回准备区':'放弃本局','reset'):'')+cmd('解散房间','close')
- if(log.length)h+='<article><h2>猜数记录</h2>'+log.map((e,j)=>row('<small>'+ (log.length-j)+' · '+N(e.i)+'</small>','<b>'+e.x+' · '+e.hint+'</b>')).join('')+'</article>'
- page(h)
+ if(log.length)h+='<article><h2>猜数记录</h2>'+log.map((e,j)=>row('<small>'+(log.length-j)+' · '+N(e.i)+(e.pass!=null?' → '+N(e.pass):'')+'</small>','<b>'+(e.auto?'代猜 ':e.lucky?'🎲 ':'')+e.x+' · '+e.hint+(e.flip?' 🔄':'')+(e.tag||'')+'</b>')).join('')+'</article>'
+ page(h);bombClock()
 }
 function launchParty(){
  const q=new URLSearchParams(location.search)
