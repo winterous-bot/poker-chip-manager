@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="4.1.0"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="4.2.0"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}.agentCase{border:1px solid #ac89dc}.agentCase b{color:#ddfa82}.agentCase h2,.agentEnd h2{font-size:21px;overflow-wrap:anywhere}.agentEnd{background:linear-gradient(130deg,#16504f,#432768)}.agentEnd p{color:#fff;overflow-wrap:anywhere}.playHelp{max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;line-height:1.55;overflow-wrap:anywhere}
 .playHelp h2{font-size:21px;margin:2px 0 12px}
@@ -269,6 +269,29 @@ body:has(#playGuide[open]){overflow:hidden}
 .z3{animation:bpulse .85s infinite alternate}@keyframes bpulse{to{box-shadow:0 0 22px #ff466866}}
 .bBoom .outCard{animation:bbang .55s ease-out}@keyframes bbang{0%{transform:scale(.82);background:#dc3959}40%{transform:scale(1.04)}65%{transform:scale(.98)}}
 }
+.auNew{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.auNew summary{cursor:pointer;padding:11px 3px;font-weight:650;color:#e1d8ff}
+.auNew details{border-bottom:1px solid #ffffff18}
+.auNew p{margin:10px 0;line-height:1.55;color:#ded6f6}
+.auSecret,.auChoice,.auBoard>div,.auFour>div,.auTalk div{background:#2c2545;border-radius:16px;padding:12px}
+.auChoice{width:100%;text-align:left;line-height:1.5;margin:5px 0;padding:14px;border:1px solid #b3f98a55}
+.auChoice section{margin-bottom:6px}.auFake{background:#432441;border-color:#ffad9d66}.auFake b,.auLoss{color:#ffacac}
+.auNew small{display:block}.auTalk{padding:14px;margin:10px 0}.auTalk div{margin:5px 0;line-height:1.5}.auTalk .auMe{background:#534091}
+.auBoard,.auFour{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0;font-size:13px}
+.auBoard>div{padding:9px}.auEntry{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:4px 0;border-top:1px solid #ffffff12}.auEntry strong{white-space:nowrap;font-size:12px;color:#ffda94}
+.auFour{grid-template-columns:repeat(4,minmax(0,1fr));text-align:center}
+.auFour>div{padding:9px 2px}.auFour b{display:block;font-size:19px;margin:5px 0}
+.auKnown{box-shadow:inset 0 0 0 1px #ffd783}
+.auNew .lots button{font-size:17px;padding:12px}
+.auNew #offer{min-width:0;flex:1}
+.auNew .auNet section{margin:0;padding:7px 0;border-bottom:1px solid #ffffff10}
+.auNet section b{white-space:nowrap}
+#auReveal:not(.finished) .auNet,#auReveal:not(.finished):not(.opened) .auBoxes,#auReveal.finished #auSkip,#auReveal.finished .auIntro,#auReveal.opened .auIntro{display:none}
+@media(prefers-reduced-motion:no-preference){.auBoxes,.auNet,.auIntro{animation:auIn .25s ease-out}@keyframes auIn{from{opacity:0;transform:translateY(7px)}}}
+.auEntry span{min-width:0}
+@media(max-width:390px){.auEntry:has(span.auLong){display:block}.auEntry .auLong{display:block}}
+.auNew .auctionCard{padding:12px 14px}.auNew .auctionCard h2{font-size:21px}.auNew .auctionCard strong{white-space:nowrap}
+.auNew .auBoard b{color:#ffda8a}
 </style><dialog id="longGame" aria-label="长期游戏"></dialog><dialog id="peopleDlg"></dialog><dialog id=missionRules class="playHelp"><h2>秘密任务 · 玩法</h2>
 <p><b>潜伏 · 3–12 人</b>　随机潜伏从新手、王牌、职场和损友中精选 74 条。新手固定轻松，王牌固定挑战，其余主题每局全员同一随机难度。完成即胜，可多人获胜，不计分。</p>
 <p><b>行动</b>　只看自己的任务和目标，在聊天中自然引导，不能亮牌、直接下指令或强迫别人。碰巧发生不算。可以同时玩短局。建议 15–30 分钟后揭晓。</p>
@@ -359,7 +382,7 @@ function manageMember(a,ref){
 function watchUI(){
  const {members,mode,code,phase,names,watch:w}=room,me=members.find(m=>m.me)
  let h=row('<small>'+titles[mode]+' · '+code+'</small>','<small id=sync>● 已连接</small>')
- h+='<h1>'+(me.away?'暂时离席':'观战中')+'</h1><article><h2>'+({aim:'秘密选择',blamed:'甩锅揭晓',flight:'航行中',landed:'航行结束',counting:'盲数中',timed:'成绩揭晓',parking:'秘密选位',parked:'车位揭晓',wait:'准备中',trade:'交换情报',sealed:'密封竞价',sold:'开标结果',discuss:'讨论拉票',talk:'自由发言',word:'查看词语',poll:'投票中',play:'猜数中',run:'任务进行中',review:'任务评审',choose:'答题中',result:'本题揭晓',hunt:'挑战中'}[phase]||'本局已结束')+'</h2>'
+ h+='<h1>'+(me.away?'暂时离席':'观战中')+'</h1><article><h2>'+({aim:'秘密选择',blamed:'甩锅揭晓',flight:'航行中',landed:'航行结束',counting:'盲数中',timed:'成绩揭晓',parking:'秘密选位',parked:'车位揭晓',wait:'准备中',pledge:'选择公开说法',debate:'情报讨论',trade:'交换情报',sealed:'密封竞价',sold:'开标结果',discuss:'讨论拉票',talk:'自由发言',word:'查看词语',poll:'投票中',play:'猜数中',run:'任务进行中',review:'任务评审',choose:'答题中',result:'本题揭晓',hunt:'挑战中'}[phase]||'本局已结束')+'</h2>'
  if(mode>=9&&w)h+=w.lost?extraBoard(w,mode):'<p>等待 '+w.pending.length+' 人决定</p>'+(mode===10?flightLog(w):'')
  if(mode===8&&w&&phase!=='wait')h+=phase==='timed'?beatBoard(w):'<p>已完成 '+(names.length-w.pending.length)+' / '+names.length+' 人</p>'
  if(mode===7&&w)h+='<p>'+(phase==='parked'?'本轮输家 · '+w.lost.map(j=>esc(names[j])).join('、'):'已锁定 '+(names.length-w.pending.length)+' / '+names.length+' 人')+'</p>'
@@ -405,7 +428,7 @@ if(!r.ok||r.headers.get('X-Party-Offline'))throw Error()
 let doc=new DOMParser().parseFromString(await r.clone().text(),'text/html'),version=doc.querySelector('meta[name=party-version]')?.content
 if(!version||!/^\d+\.\d+(\.\d+)?$/.test(version))throw Error()
 if('serviceWorker'in navigator)navigator.serviceWorker.getRegistration().then(reg=>reg?.update()).catch(()=>{})
-if('caches'in window)try{let c=await caches.open('party-lobby-35');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
+if('caches'in window)try{let c=await caches.open('party-lobby-36');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
 if(version!==document.querySelector('meta[name=party-version]').content){location.replace(url.href);return}
 modal('已是最新版本','<p>微醺派对 V'+version+' · 已检查服务器版本</p>'+btn('重新加载','location.reload()'))
 }catch{modal('暂时无法检查更新','<p>请确认网络连接后重试。当前游戏记录已保留。</p>'+btn('知道了','dismiss()'))}
@@ -586,7 +609,7 @@ function roundSummary(r,m,local=false){
  if((m===9&&p==='blamed')||(m===10&&p==='landed'))return result(titles[m]+' · '+(r.lost.length?'本轮输家':'平局'),r.lost.length?list(r.lost):'无人落败',extraWhy(r)+assistNote(r),'start','再来一轮')
  if(m===8&&p==='timed')return result('盲数心跳 · 本轮输家',list(r.lost),beatWhy(r),'start','再来一轮')
  if(m===7&&p==='parked')return result(parkTypes[r.rule]+' · 本轮输家',list(r.lost),parkWhy(r),'parkAgain','再来一轮')
- if(m===6&&p==='sold'){
+ if(m===6&&p==='sold'&&!r.au420){
   const min=Math.min(...r.delta),low=ids.filter(j=>r.delta[j]===min),tie=low.length===ids.length
   return result('第 '+seq+' / '+total+' 轮 · '+(tie?'平局':'本轮输家'),tie?'无人落败':list(low),tie?'全员净分相同。':(low.length>1?'并列':'')+'最低净分 '+min+' 分。未拍得和弃拍均计 0 分。',seq===total?'finish':'next',seq===total?'查看总排名':'下一轮')
  }
@@ -801,7 +824,7 @@ async function net(a,x,code=localStorage.partyRoomV2,op,tagId){
 if(a==='start'&&((modeId()===0&&['night','drive','all'].includes($('#spyTheme')?.value))||(modeId()===1&&x===6))&&!nightOK(modeId()===0&&['drive','all'].includes($('#spyTheme')?.value)))return
 if(busy){if(a!='read'&&busy==='read'){gen++;busy=false}else return}
 busy=a;let id=gen
-try{const sent=Date.now();let payload={bombV:410,spyTheme:a==='start'&&modeId()===0?$('#spyTheme')?.value:undefined,huntV:380,tagId,agentV:370,quizChoices:true,token,a,x,code,op,multiV:390,sideEpoch:selectedSide()?.epoch,sideSeq:selectedSide()?.seq,nick:localStorage.spyPartyName,game:room?.game,seq:room?.seq,mode:modeId(),epoch:room?.epoch}
+try{const sent=Date.now();let payload={auV:420,bombV:410,spyTheme:a==='start'&&modeId()===0?$('#spyTheme')?.value:undefined,huntV:380,tagId,agentV:370,quizChoices:true,token,a,x,code,op,multiV:390,sideEpoch:selectedSide()?.epoch,sideSeq:selectedSide()?.seq,nick:localStorage.spyPartyName,game:room?.game,seq:room?.seq,mode:modeId(),epoch:room?.epoch}
 if(modeId()===4&&['start','configure'].includes(a)&&x===5){
  if(!huntAccess())return alert('需要管理员以房主身份开局')
  if(a==='start'&&!confirm('确认所有参与者年满 18 岁并自愿参与？无需分享真实经历。'))return
@@ -858,7 +881,7 @@ if($('#sync'))$('#sync').textContent='● 已连接'
  syncSide(z)
  if(room&&room.epoch!==z.epoch){document.querySelectorAll('dialog[open]:not(#longGame)').forEach(d=>d.close());shown=false;choices={};scrollTo(0,0)}
  if(z.mode===6){
- if(z.serverTime){auctionOffset=z.serverTime-Date.now();delete z.serverTime}
+ if(z.serverTime){auctionOffset=z.serverTime-(sent+Date.now())/2;delete z.serverTime}
  if(!room||room.seq!==z.seq||room.game!==z.game||room.mode!==6){lot=-1;offer=15}
  }
 
@@ -873,7 +896,7 @@ if(room&&JSON.stringify(sides(room))!==JSON.stringify(sides(z))){
  const slot=$('#dualSlot');if(slot)slot.innerHTML=dualBar()
 }
 if(heartbeat&&z.phase==='counting'&&room?.beatId===z.beatId&&room.epoch===z.epoch&&!z.done&&$('#pulsePad.running')){room=z;return}
-if(auction&&room?.phase==='sealed'&&z.phase==='sealed'&&z.i>=0&&room.count!==z.count&&JSON.stringify({...room,count:z.count})===JSON.stringify(z)&&$('#sealedCount')){
+if(auction&&room?.phase===z.phase&&['pledge','sealed'].includes(z.phase)&&z.i>=0&&room.count!==z.count&&JSON.stringify({...room,count:z.count})===JSON.stringify(z)&&$('#sealedCount')){
  room=z;$('#sealedCount').textContent=z.count;return
 }
 if(JSON.stringify(room)!==JSON.stringify(z)){
@@ -1129,10 +1152,121 @@ function quizMenu(){return [[0,'随机混合'],[1,'轻松破冰'],[4,'职场同�
 function changeQuiz(value){pack=+value;$('#workHint').textContent=quizHints[pack]}
 
 let auction=false,auctionLength=3,auctionOffset=0,lot=-1,offer=15
+const auctionValues=[80,50,20,-30],auNum=v=>v>0?'+'+v:String(v),auPair=p=>p?p.map(auNum).join(' / '):'未发布'
+function auRules(){
+ modal('暗箱拍卖会 · 4～12 人','<p><b>① 先选一句话</b>　每轮四箱各藏 +80、+50、+20、−30 之一。你拿到的两个候选值一定有一个是真的。20 秒内选照实说或反着说，确认就锁定。全员选完立即一起亮牌，没选不公开，仍可拍。</p><p><b>② 跟着提词开口</b>　点名的两人先聊，其他人随时插话。4～5 人聊 35 秒，6～8 人 45 秒，9～12 人 60 秒。可以虚张声势，别亮底牌。公开说法不能改，口头承诺不强制兑现。</p><p>同箱两人说法不重合，至少有一个反说。都提到 80，也可能一起在演。问一句“你觉得它好，愿意出到多少？”</p><p><b>③ 密封竞价</b>　每轮重新给 80 筹码，只选一箱出 1～80 的整数，也能弃拍。最高价得标，同价随机抽一人。全员交齐自动开箱，满 60 秒房主可把未交者按弃拍处理。</p><p><b>④ 看谁赚得多</b>　只有得标者算分。出 32 拍到 +50 赚 18，拍到 −30 亏 62。没拍到或弃拍得 0。揭晓时公开说法、底牌和出价，真假不另加分。累计最高赢，允许并列。碰杯自愿，可用饮料。</p>')
+}
+function auSpeech(box,p){
+ const lines={'80,50':'至少值 50，我看好它。','80,20':'要么是头奖，要么只有 20。','80,-30':'不是头奖就是坑，你敢赌吗？','50,20':'值 20 或 50，别按头奖出价。','50,-30':'要么值 50，要么倒扣 30。','20,-30':'最多才 20，还有可能是坑！'}
+ return (box+1)+' 号箱'+lines[p.join(',')]
+}
+function auLock(f){
+ if(room.phase!=='pledge'||room.locked!==null)return
+ if(confirm('锁定公开说法？提交后不能修改。'))net('pledge',f)
+}
+function auChoice(r){
+ const bad=r.hand[0]===20,good=r.hand[1]===50
+ const tips=good?['吸引别人来抢，自己可以关注别箱。','压低大家的预期，给自己留机会。']:bad?['提醒大家有坑，顺势交换别箱消息。','把竞争引到这里，观察谁会反驳。']:['把不确定性摆出来，问问谁能排除其中一个。','试探谁愿意站出来反驳你。']
+ function choice(f){
+ const p=f?auctionValues.filter(v=>!r.hand.includes(v)):r.hand
+ return '<button class="auChoice '+(f?'auFake':'')+'" onclick="auLock('+f+')">'+row('<b>'+(f?'反着说':'照实说')+'</b>',auPair(p))+'“'+auSpeech(r.box,p)+'”'+(r.seq===1?'<small>'+tips[+f]+'</small>':'')+'</button>'
+ }
+ return '<div class="auSecret">🔒 仅你可见 · '+(r.box+1)+' 号箱　<b>'+auPair(r.hand)+'</b></div>'+
+ (r.locked!==null?'<article><b>已锁定 · '+(r.locked?'反话':'真话')+'</b><p>“'+auSpeech(r.box,r.locked?auctionValues.filter(v=>!r.hand.includes(v)):r.hand)+'”</p>等大家一起亮牌</article>':
+ '<p>选一句给全桌看，锁定后不能改。</p>'+choice(false)+choice(true)+(r.seq>1?'<details><summary>怎么选？</summary><p>照实说 · '+tips[0]+'<br>反着说 · '+tips[1]+'</p></details>':''))+'<small>超时不发布，仍可竞价。请勿展示手机。</small>'
+}
+function auCompare(x,y){
+ if(!x.pair||!y.pair)return '没有两份可比的说法。先聊最不想拍的箱子。'
+ const common=x.pair.filter(v=>y.pair.includes(v))
+ if(x.box!==y.box)return common.length?'两箱都提到 '+auNum(common[0])+'，但每个面值只有一份。问问哪箱更值得抢。':'两人谈的是不同箱子，哪箱更值得出价？'
+ return (x.box+1)+' 号箱 · '+(!common.length?'说法冲突，至少一人反说。':common.length===2?'口径一致，也可能两人都反说。':'若两人都照实说，箱内就是 '+auNum(common[0])+'。')
+}
+function auFocus(r){
+ const [a,b]=r.focus,[x,y]=r.focus.map(j=>r.cards[j]),N=j=>esc(r.names[j])
+ const ask=!x.pair||!y.pair?'你最不想拍哪个箱子？为什么？':x.box!==y.box?'咱俩只能拍一个，你挑哪箱？':!x.pair.some(v=>y.pair.includes(v))?'咱俩说的对不上。你敢报个价吗？':x.pair.every(v=>y.pair.includes(v))?'咱俩说得一样，你也想抢这箱？':'咱俩只对上一个数，你敢押它吗？'
+ return '<article class="auTalk"><b>🎤 '+N(a)+' 先问，'+N(b)+' 接话</b><p>'+auCompare(x,y)+'</p>'+[a,b].map((j,k)=>'<div class="'+(r.i===j?'auMe':'')+'">'+(r.i===j?'你':N(j))+'　“'+(k?'我先不报，你打算出多少？':ask)+'”</div>').join('')+'<small>照念或自由发挥，其他人随时插话</small></article>'
+}
+function auBoard(r){
+ return '<div class="auBoard">'+auctionValues.map((_,box)=>{
+ const ids=r.cards.map((_,j)=>j).filter(j=>r.cards[j].box===box)
+ return '<div><b>'+ (box+1)+' 号箱</b>'+ids.map(j=>'<div class="auEntry"><span class="'+(r.names[j].length>4?'auLong':'')+'">'+esc(r.names[j])+'</span><strong>'+auPair(r.cards[j].pair)+'</strong></div>').join('')+'</div>'
+ }).join('')+'</div>'
+}
+function auTools(r){
+ const comparisons=[]
+ r.cards.forEach((x,j)=>r.cards.slice(j+1).forEach((y,k)=>{
+ if(x.box===y.box&&x.pair&&y.pair)comparisons.push('<p>'+esc(r.names[j])+' 和 '+esc(r.names[j+1+k])+'<br>'+auCompare(x,y)+'</p>')
+ }))
+ const other=r.focus.find(j=>j!==r.i),y=r.cards[other],common=r.hand.filter(v=>y.pair?.includes(v))
+ const replies=[esc(r.names[other])+'，'+(y.pair?'你说的 '+(y.box+1)+' 号箱，自己准备拍吗？':'你最想避开哪一箱？'),r.hand[0]===20?'有谁能帮我排除一个坑？我想听听别箱的消息。':'你们都盯着头奖，有没有人想捡个 20？', '如果只能出 25，你们会拍哪箱？']
+ const insight=y.box!==r.box||!y.pair?'先认准自己的两个候选值，再听谁愿意报出价。':!common.length?'对方的说法跟你的真线索完全不重合，可以确定对方反说了。':common.length===1?'若对方说真话，你这箱就值 '+auNum(common[0])+'。':'对方的说法和你的底牌一致。'
+ return '<details><summary>💡 不知道说什么？</summary>'+replies.map(t=>'<p>“'+t+'”</p>').join('')+'</details><details><summary>🔍 看不懂情报？</summary><p>'+insight+'</p>'+comparisons.join('')+'<small>同一面值只出现一次。公开卡可以反说，别把重合当成证明。</small></details><details><summary>🔒 我的底牌与提词</summary><p>真线索 · '+(r.box+1)+' 号 '+auPair(r.hand)+'</p><p>'+(r.locked===null?'你没有发布说法。':'你说的是'+(r.locked?'反话':'真话')+' · '+auSpeech(r.box,r.cards[r.i].pair))+'</p></details>'
+}
+function auPreview(){
+ const el=$('#auPreview')
+ if(!el||!room?.au420)return
+ const mine=room.box===lot
+ el.innerHTML='<small>若得标，面值减去出价 · 没拍到得 0</small><div class="auFour">'+auctionValues.map(v=>'<div class="'+(mine&&room.hand.includes(v)?'auKnown':'')+'">'+auNum(v)+'<b class="'+(v<offer?'auLoss':'')+'">'+auNum(v-offer)+'</b></div>').join('')+'</div>'+(mine?'<small>据你的底牌，得标净分 '+auNum(room.hand[1]-offer)+' 至 '+auNum(room.hand[0]-offer)+(room.hand[0]<offer?' · 两种都亏，建议降价':'')+'</small>':'')
+}
+function auBid(r){
+ let h='<details><summary>查看公开情报板</summary>'+auBoard(r)+'</details>'+auTools(r)
+ if(r.submitted)h+='<article>'+(r.mine?'已密封 · '+(r.mine[0]+1)+' 号箱，出价 '+r.mine[1]:'已弃拍')+'，等待开箱</article>'
+ else h+='<div class="lots">'+auctionValues.map((_,j)=>'<button class="lotPick" aria-pressed="'+(lot===j)+'" onclick="pickLot('+j+')">'+(j+1)+' 号箱</button>').join('')+'</div>'+row('出价 · 1～80','<em id=price>'+offer+'</em>')+row(btn('−1','showOffer(offer-1)',''),'<input id=offer aria-label="出价" type=range min=1 max=80 value="'+offer+'" oninput="showOffer(this.value)">'+btn('+1','showOffer(offer+1)',''))+'<div id=auPreview></div><button class=go id=seal onclick="sendOffer(false)">请先选箱</button>'+btn('本轮弃拍','sendOffer(true)','alt')
+ return h+(isOwner()?(r.canReveal?btn('立即开标','if(confirm(&quot;未提交者按弃拍处理，立即开标？&quot;))net(&quot;reveal&quot;)','alt'):'<small>暗标满 60 秒后，房主可手动开标。</small>'):'')
+}
+function auSold(r){
+ const ids=r.names.map((_,j)=>j).sort((a,b)=>r.delta[b]-r.delta[a]),N=j=>esc(r.names[j]),win=j=>r.results.some(e=>e.winner===j)
+ const lo=Math.min(...r.delta),hi=Math.max(...r.delta),names=ids.filter(j=>r.delta[j]===(lo<0?lo:hi)).map(N).join('、')
+ const toast=lo<0?names+' 净分最低，自愿举杯，可用饮料。':hi>0?'为 '+names+' 举杯！自愿参与，饮料也行。':'全员 0 分，直接下一轮。'
+ const star=ids.find(j=>r.locks[j]&&win(j)&&r.cards[j].box===r.offers[j][0])
+ const bargain=ids.filter(j=>r.delta[j]>0).sort((a,b)=>r.offers[a][1]-r.offers[b][1])[0]
+ let line=star!=null?N(star)+' 说 '+(r.cards[star].box+1)+' 号是 '+auPair(r.cards[star].pair)+'，自己出 '+r.offers[star][1]+' 拍下，净分 '+auNum(r.delta[star])+'！':bargain!=null?N(bargain)+' 花 '+r.offers[bargain][1]+' 拍下 '+(r.offers[bargain][0]+1)+' 号，净赚 '+r.delta[bargain]+' 分！':lo<0?names+' 本轮净分 '+lo+'。':'本轮无人赚分。'
+ const controls=isOwner()?(r.seq===r.total?act('查看总排名','finish'):act('下一轮','next')+btn('提前结算','if(confirm(&quot;按已完成轮次排名？&quot;))net(&quot;finish&quot;)','alt')):'<p>等待房主继续</p>'
+ return '<div id=auReveal><div class=auIntro><b>① 谁说了反话？</b><p>'+r.names.map((_,j)=>N(j)+' · '+(j in r.locks?r.locks[j]?'反':'真':'未发')).join('　')+'</p></div><div class=auBoxes><b>② 四箱揭晓</b><div class=auFour>'+r.results.map((e,j)=>'<div>'+(j+1)+' 号<b>'+auNum(e.effect)+'</b>'+(e.winner===null?'流拍':N(e.winner)+'<br>出 '+e.price+(e.tied>1?'<br>'+e.tied+' 人同价抽中':''))+'</div>').join('')+'</div><button class=alt id=auSkip onclick="auEnd()">跳过动画 ›</button><div class=auNet><p><b>③ '+(star!=null?'本轮反转':'本轮看点')+'</b>　'+line+'</p>'+row('<small>玩家 · 公开说法</small>','<small>本轮 / 累计</small>')+ids.map(j=>{
+ const o=r.offers[j]
+ return row('<span>'+N(j)+' · '+(j in r.locks?r.locks[j]?'反话':'真话':'未发')+'<small>'+(o?(o[0]+1)+' 号出 '+o[1]+(win(j)?' 得标':' 未得标'):j in r.offers?'弃拍':'未交按弃拍')+'</small></span>','<b class="'+(r.delta[j]<0?'auLoss':'')+'">'+auNum(r.delta[j])+' / '+auNum(r.scores[j])+'</b>')
+ }).join('')+'<p>🥂 '+toast+'</p>'+controls+'<details><summary>复盘底牌与公开说法</summary>'+ids.map(j=>'<p>'+N(j)+' · '+(r.cards[j].box+1)+' 号<br>底牌 '+auPair(r.hands[j])+'　公开 '+auPair(r.cards[j].pair)+'</p>').join('')+'</details></div></div>'
+}
+let auTimer,auLast=''
+function auEnd(){
+ const el=$('#auReveal')
+ if(!el)return
+ clearTimeout(auTimer);el.className='finished'
+}
+function auClock(){
+ const r=room
+ if(!r?.au420)return
+ const t=Math.max(0,Math.ceil((r.deadline-Date.now()-auctionOffset)/1000)),el=$('#auTime')
+ if(el)el.textContent=t+' 秒'
+ const bar=$('#longGame[open] .backLong button')
+ if(bar&&r.i>=0)bar.textContent=r.phase==='pledge'&&r.locked===null?'‹ 选说法 · '+t+' 秒':r.phase==='debate'&&r.focus.includes(r.i)?'‹ 轮到你接话 · '+t+' 秒':r.phase==='sealed'&&!r.submitted?'‹ 返回竞价':r.phase==='sold'?'‹ 查看开箱':'‹ 返回暗箱拍卖会'
+}
+function auUI(r){
+ const {phase:p,seq,total,i,code,count}=r
+ let h=row('<small>暗箱拍卖会 · '+code+' · '+esc(r.names[i])+'</small>','<small id=sync>● 已连接</small>')
+ h+='<aside class="auctionCard">'+row('第 '+seq+' / '+total+' 轮','累计 '+auNum(r.scores[i]))+row('<h2>'+({pledge:'选一句公开',debate:'一起亮牌',sealed:'密封竞价',sold:'开箱时刻'})[p]+'</h2>',p==='pledge'||p==='debate'?'<strong id=auTime></strong>':'')+(['pledge','sealed'].includes(p)?'<small><span id=sealedCount>'+count+'</span> / '+r.names.length+' 人已交　·　+80　+50　+20　−30</small>':'')+'</aside>'
+ if(p==='pledge')h+=auChoice(r)
+ if(p==='debate')h+=auFocus(r)+auBoard(r)+auTools(r)+(isOwner()?btn('提前进入竞价','if(confirm(&quot;结束讨论，开始竞价？&quot;))net(&quot;open&quot;)'):'')
+ if(p==='sealed')h+=auBid(r)
+ if(p==='sold')h+=auSold(r)
+ page('<div class=auNew>'+h+'</div>');auClock()
+ if(p==='sealed'&&!r.submitted)showOffer(offer)
+ if(p==='sold'){
+ const key=r.epoch+'-'+seq
+ clearTimeout(auTimer)
+ if(auLast===key||matchMedia('(prefers-reduced-motion: reduce)').matches)auEnd()
+ else{
+ auLast=key
+ auTimer=setTimeout(()=>{const el=$('#auReveal');if(el){el.className='opened';auTimer=setTimeout(auEnd,1200)}},1300)
+ }
+ }
+}
 function auctionRules(){
+ if(!room||room.phase==='wait'||room.au420)return auRules()
  modal('暗箱拍卖会 · 4–12 人','<p>每轮四箱，各藏一种效果　+50、+20、−30、×2。每人有一条真实线索，90 秒内可以交换情报，也可以虚张声势。房主可提前开始暗标。</p><p>每轮发 100 虚拟筹码。选一箱出价 1～100，或弃拍。每箱最高价得标，同价随机抽一位，只有得标者支付自己的出价。</p><p>普通箱净分＝箱内分数减去出价。翻倍箱先付出价，再将剩余筹码翻倍，减去本金 100 得净分。出价 30 拿下翻倍箱，净赚 40 分。</p><p>收齐自动开标，满 60 秒后房主可将未提交者按弃拍处理。未得标或弃拍计 0 分。每轮本金重置，累计净分最高者获胜。</p>')
 }
 function auctionTick(){
+ if(room?.au420)return auClock()
  if(!auction||!room||room.phase!=='trade')return
  const el=$('#tradeClock')
  if(el)el.textContent=Math.max(0,Math.ceil((room.deadline-Date.now()-auctionOffset)/1000))+' 秒'
@@ -1143,22 +1277,23 @@ function pickLot(j){
  showOffer(offer)
 }
 function showOffer(v){
- offer=Math.max(1,Math.min(100,Math.round(+v)||1))
+ offer=Math.max(1,Math.min(room?.au420?80:100,Math.round(+v)||1))
  $('#offer').value=offer
  $('#price').textContent=offer
  $('#seal').textContent=lot<0?'请先选箱':'密封提交 · '+(lot+1)+' 号箱 / '+offer
- $('#seal').disabled=lot<0
+ $('#seal').disabled=lot<0;auPreview()
 }
 function sendOffer(pass){
  if(!pass&&lot<0)return
  if(confirm((pass?'确认本轮弃拍？':'确认用 '+offer+' 筹码竞拍 '+(lot+1)+' 号箱？')+'提交后无法更改。')){shown=false;net('bid',pass?null:[lot,offer])}
 }
 function auctionUI(){
+ if(room.au420&&room.phase!=='final')return auUI(room)
  const {phase:p,code,names,i,seq,total,scores,clue,submitted,mine,count,canReveal,results,delta}=room
  const host=isOwner(),N=j=>esc(names[j])+(j===i?' · 我':''),ids=names.map((_,j)=>j),fmt=v=>typeof v==='number'&&v>0?'+'+v:v
  let h=row('<small>暗箱拍卖会 · '+code+' · '+esc(names[i])+'</small>','<small id=sync>● 已连接</small>')
  if(p==='wait'){
- h+='<aside class="auctionCard"><small>等待好友 · '+names.length+'/12</small>'+row('<strong>'+code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<p>四个盲盒，一条真线索。你相信谁？</p></aside><article>'+ids.map(j=>row(N(j),isSeatHost(j)?'<b>房主</b>':'已就位')).join('')+'</article>'
+ h+='<aside class="auctionCard"><small>等待好友 · '+names.length+'/12</small>'+row('<strong>'+code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<p>每箱各藏 +80、+50、+20、−30 之一。先选一句真话或反话，亮牌后跟着点名接话。每人暗拍一箱，价高者得，净分等于面值减出价。累计最高赢。</p></aside><article>'+ids.map(j=>row(N(j),isSeatHost(j)?'<b>房主</b>':'已就位')).join('')+'</article>'
  if(host)h+=row('拍卖轮数','<select aria-label="拍卖轮数" onchange="auctionLength=+this.value">'+[3,5,7].map(v=>'<option value="'+v+'" '+(auctionLength===v?'selected':'')+'>'+v+' 轮</option>').join('')+'</select>')+(names.length<4?'<p>还差 '+(4-names.length)+' 人即可开局</p>':btn('发放私密情报','net(&quot;start&quot;,auctionLength)'))
  else h+='<p>等待房主发放情报</p>'
  }else if(p==='final'){
