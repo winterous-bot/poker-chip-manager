@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="4.2.0"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="4.3.0"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}.agentCase{border:1px solid #ac89dc}.agentCase b{color:#ddfa82}.agentCase h2,.agentEnd h2{font-size:21px;overflow-wrap:anywhere}.agentEnd{background:linear-gradient(130deg,#16504f,#432768)}.agentEnd p{color:#fff;overflow-wrap:anywhere}.playHelp{max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;line-height:1.55;overflow-wrap:anywhere}
 .playHelp h2{font-size:21px;margin:2px 0 12px}
@@ -292,6 +292,34 @@ body:has(#playGuide[open]){overflow:hidden}
 @media(max-width:390px){.auEntry:has(span.auLong){display:block}.auEntry .auLong{display:block}}
 .auNew .auctionCard{padding:12px 14px}.auNew .auctionCard h2{font-size:21px}.auNew .auctionCard strong{white-space:nowrap}
 .auNew .auBoard b{color:#ffda8a}
+main:has(.laneWrap){padding-inline:12px}main:has(.laneWrap) header{margin-bottom:12px}
+.laneWrap{overflow-wrap:anywhere;font-variant-numeric:tabular-nums;margin-top:8px}
+.laneWrap .road p{color:#e2edff}
+.laneTabs,.laneActions,.laneGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+.laneTabs button[aria-pressed=true],.laneActions button{color:#19142e;background:#ddfa80}
+.laneTabs button,.laneActions button{padding:14px 3px}
+.laneActions button small{color:inherit;display:block;font-size:12px}
+.laneActions button+button{background:#99e6ff}
+.laneGrid{position:relative;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:6px}
+.laneCar{position:absolute;left:0;top:0;font-size:24px;pointer-events:none;filter:drop-shadow(0 2px 4px #100830)}
+.bay{display:flex;flex-direction:column;text-align:left;min-height:72px;padding:7px;border:1px solid #7966a3;background:#30294a;border-radius:12px}
+.bay strong{display:flex;justify-content:space-between;width:100%;font-size:17px}.bay em{font:700 12px system-ui;color:#fcffdc}
+.bay small{font-size:11px;color:#e3ddfa;white-space:nowrap}
+.bay>span{font-size:12px;display:flex;align-items:center;gap:2px;width:100%;margin-top:2px}
+.bay>span span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bay i{padding:1px 3px;font-size:10px;flex:none}
+.bay.free{border-style:dashed;background:#19172a}.bay.solo{background:#173e4d}.bay.pile{background:#692638;border-color:#ff7789}.bay.crowd{background:#59392e}
+.bay.here{box-shadow:inset 0 0 0 2px #dcfa79}.bay.spare{box-shadow:inset 0 0 0 2px #80dcff}
+.bay .self{color:#e5ff8b}
+.laneChat,.laneLock,.laneRows{padding:12px;margin:9px 0;border-radius:14px;background:#2c2547;line-height:1.5}
+.laneChat{background:linear-gradient(115deg,#473268,#282645);font-size:15px}
+.laneRows small{display:block}.laneRows section{margin:0;padding:8px 0;border-bottom:1px solid #ffffff14}.laneRows section b{white-space:nowrap}
+.laneFoot{position:sticky;bottom:0;padding:4px 0 max(6px,env(safe-area-inset-bottom));background:#151125fa;z-index:2;text-align:center;border-radius:14px}
+.laneFoot button.alt{padding:5px;font-size:13px}
+.laneFoot .laneActions{margin:4px 0}
+.laneResult h2{font-size:19px}
+#laneTime{color:#dafa7a}.near,#laneTime.near{background:#972c4f!important;color:#fff!important;border-radius:10px;padding:5px 10px}
+@media(max-width:370px){.bay{padding:5px}.bay small{font-size:10px}.laneGrid{gap:4px}.laneTabs button{font-size:14px}}
 </style><dialog id="longGame" aria-label="长期游戏"></dialog><dialog id="peopleDlg"></dialog><dialog id=missionRules class="playHelp"><h2>秘密任务 · 玩法</h2>
 <p><b>潜伏 · 3–12 人</b>　随机潜伏从新手、王牌、职场和损友中精选 74 条。新手固定轻松，王牌固定挑战，其余主题每局全员同一随机难度。完成即胜，可多人获胜，不计分。</p>
 <p><b>行动</b>　只看自己的任务和目标，在聊天中自然引导，不能亮牌、直接下指令或强迫别人。碰巧发生不算。可以同时玩短局。建议 15–30 分钟后揭晓。</p>
@@ -382,13 +410,14 @@ function manageMember(a,ref){
 function watchUI(){
  const {members,mode,code,phase,names,watch:w}=room,me=members.find(m=>m.me)
  let h=row('<small>'+titles[mode]+' · '+code+'</small>','<small id=sync>● 已连接</small>')
- h+='<h1>'+(me.away?'暂时离席':'观战中')+'</h1><article><h2>'+({aim:'秘密选择',blamed:'甩锅揭晓',flight:'航行中',landed:'航行结束',counting:'盲数中',timed:'成绩揭晓',parking:'秘密选位',parked:'车位揭晓',wait:'准备中',pledge:'选择公开说法',debate:'情报讨论',trade:'交换情报',sealed:'密封竞价',sold:'开标结果',discuss:'讨论拉票',talk:'自由发言',word:'查看词语',poll:'投票中',play:'猜数中',run:'任务进行中',review:'任务评审',choose:'答题中',result:'本题揭晓',hunt:'挑战中'}[phase]||'本局已结束')+'</h2>'
+ h+='<h1>'+(me.away?'暂时离席':'观战中')+'</h1><article><h2>'+({aim:'秘密选择',blamed:'甩锅揭晓',flight:'航行中',landed:'航行结束',counting:'盲数中',timed:'成绩揭晓',lanePick:'秘密预停',laneTalk:'喊话时间',laneEnd:'秘密变道',parking:'秘密选位',parked:'车位揭晓',wait:'准备中',pledge:'选择公开说法',debate:'情报讨论',trade:'交换情报',sealed:'密封竞价',sold:'开标结果',discuss:'讨论拉票',talk:'自由发言',word:'查看词语',poll:'投票中',play:'猜数中',run:'任务进行中',review:'任务评审',choose:'答题中',result:'本题揭晓',hunt:'挑战中'}[phase]||'本局已结束')+'</h2>'
  if(mode>=9&&w)h+=w.lost?extraBoard(w,mode):'<p>等待 '+w.pending.length+' 人决定</p>'+(mode===10?flightLog(w):'')
  if(mode===8&&w&&phase!=='wait')h+=phase==='timed'?beatBoard(w):'<p>已完成 '+(names.length-w.pending.length)+' / '+names.length+' 人</p>'
- if(mode===7&&w)h+='<p>'+(phase==='parked'?'本轮输家 · '+w.lost.map(j=>esc(names[j])).join('、'):'已锁定 '+(names.length-w.pending.length)+' / '+names.length+' 人')+'</p>'
+ if(mode===7&&w?.rule===3)h+='<p>'+(w.cancelled?'本轮取消':phase==='parked'?w.lost.length?'本轮落败 · '+w.lost.map(j=>esc(names[j])).join('、'):'全员平局':phase==='laneTalk'?'正在讨论':'已锁定 '+w.count+' / '+names.length+' 人')+'</p>'
+ else if(mode===7&&w)h+='<p>'+(phase==='parked'?'本轮输家 · '+w.lost.map(j=>esc(names[j])).join('、'):'已锁定 '+(names.length-w.pending.length)+' / '+names.length+' 人')+'</p>'
  if(mode!==7&&w?.lots)h+='<p>第 '+w.seq+'/'+w.lots+' 轮 · 已提交 '+w.count+' 人</p>'
  if(w?.lo)h+='<p>范围 '+w.lo+'～'+w.hi+' · '+esc(names[w.turn])+(phase==='boom'?(w.event==='timeout'?' 超时':' 中招 · '+(w.number??w.last.x)):w.choose?' 正在点名':' 正在猜数')+'</p>'
- if(w?.round)h+='<p>第 '+w.round+' 轮 · 剩余 '+w.remaining+' 人</p>'
+ if(mode!==7&&w?.round)h+='<p>第 '+w.round+' 轮 · 剩余 '+w.remaining+' 人</p>'
  if(w?.total)h+='<p>第 '+w.seq+'/'+w.total+' 题 · 已投 '+w.submitted+' 票</p>'
  if(w?.left)h+='<p>还有 '+w.left+' 人没中招</p>'
  h+='<p>'+names.map(esc).join('、')+'</p></article>'+(me.away?act('我要归队','away',false):'<p>下一局自动加入，无需重新输入房间号。</p>')+btn('退出房间','manageMember(&quot;leave&quot;)','alt')
@@ -408,7 +437,7 @@ if(note)help.scrollTop=0}
 function art(){return '<svg viewBox="0 0 320 200"><g fill="#d9fa74"><path id="star" d="M35 25l5 16 15 5-15 5-5 16-5-16-15-5 15-5z"/><use href="#star" transform="translate(255 95) scale(.7)"/></g><g transform="rotate(14 220 100)"><rect x="154" y="17" width="114" height="163" rx="17" fill="#ffabc9" stroke="#24163e" stroke-width="5"/><text x="210" y="129" text-anchor="middle" font-size="90" font-weight="1000" fill="#31194a">?</text></g><g transform="rotate(-12 125 100)" stroke="#201636" stroke-width="5"><rect x="62" y="15" width="126" height="170" rx="17" fill="#fff4ce"/><path fill="#302449" d="M76 177q44-100 98 0Z"/><circle cx="125" cy="102" r="39" fill="#fac295"/><path d="M83 93h84q-5 37-42 13-37 24-42-13M90 75l13-41 22 6 22-6 13 41Z" fill="#251b40"/><path d="M96 59h58" stroke="#be92ff" stroke-width="9"/><path d="M75 77h100" stroke-width="12" stroke-linecap="round"/><path d="M101 98h8m31 0h8" stroke="white"/></g></svg>'}
 const homeURL='https://winterous-bot.github.io/poker-chip-manager/party/'
 function dismiss(){$('#panel').close()}
-function modal(t,body){let d=$('#panel');d.innerHTML=row('<h2>'+t+'</h2>','<button aria-label="关闭" onclick="dismiss()">✕</button>')+body;d.showModal()}
+function modal(t,body){let d=$('#panel');delete d.dataset.lane;d.innerHTML=row('<h2>'+t+'</h2>','<button aria-label="关闭" onclick="dismiss()">✕</button>')+body;d.showModal()}
 const apkURL='https://wfvuhgcgqdxncbvxcyyd.supabase.co/functions/v1/party-android/party-4.0.0.apk'
 function qr(){
  modal('大厅与客户端下载','<div class="qrPanel">'+
@@ -428,7 +457,7 @@ if(!r.ok||r.headers.get('X-Party-Offline'))throw Error()
 let doc=new DOMParser().parseFromString(await r.clone().text(),'text/html'),version=doc.querySelector('meta[name=party-version]')?.content
 if(!version||!/^\d+\.\d+(\.\d+)?$/.test(version))throw Error()
 if('serviceWorker'in navigator)navigator.serviceWorker.getRegistration().then(reg=>reg?.update()).catch(()=>{})
-if('caches'in window)try{let c=await caches.open('party-lobby-36');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
+if('caches'in window)try{let c=await caches.open('party-lobby-37');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
 if(version!==document.querySelector('meta[name=party-version]').content){location.replace(url.href);return}
 modal('已是最新版本','<p>微醺派对 V'+version+' · 已检查服务器版本</p>'+btn('重新加载','location.reload()'))
 }catch{modal('暂时无法检查更新','<p>请确认网络连接后重试。当前游戏记录已保留。</p>'+btn('知道了','dismiss()'))}
@@ -608,7 +637,7 @@ function roundSummary(r,m,local=false){
  if(m===4&&p==='final')return result('本局结果','禁忌词挑战','','taboo','换词再来一轮',r.log.length)
  if((m===9&&p==='blamed')||(m===10&&p==='landed'))return result(titles[m]+' · '+(r.lost.length?'本轮输家':'平局'),r.lost.length?list(r.lost):'无人落败',extraWhy(r)+assistNote(r),'start','再来一轮')
  if(m===8&&p==='timed')return result('盲数心跳 · 本轮输家',list(r.lost),beatWhy(r),'start','再来一轮')
- if(m===7&&p==='parked')return result(parkTypes[r.rule]+' · 本轮输家',list(r.lost),parkWhy(r),'parkAgain','再来一轮')
+ if(m===7&&p==='parked'&&r.rule!==3)return result(parkTypes[r.rule]+' · 本轮输家',list(r.lost),parkWhy(r),'parkAgain','再来一轮')
  if(m===6&&p==='sold'&&!r.au420){
   const min=Math.min(...r.delta),low=ids.filter(j=>r.delta[j]===min),tie=low.length===ids.length
   return result('第 '+seq+' / '+total+' 轮 · '+(tie?'平局':'本轮输家'),tie?'无人落败':list(low),tie?'全员净分相同。':(low.length>1?'并列':'')+'最低净分 '+min+' 分。未拍得和弃拍均计 0 分。',seq===total?'finish':'next',seq===total?'查看总排名':'下一轮')
@@ -824,7 +853,7 @@ async function net(a,x,code=localStorage.partyRoomV2,op,tagId){
 if(a==='start'&&((modeId()===0&&['night','drive','all'].includes($('#spyTheme')?.value))||(modeId()===1&&x===6))&&!nightOK(modeId()===0&&['drive','all'].includes($('#spyTheme')?.value)))return
 if(busy){if(a!='read'&&busy==='read'){gen++;busy=false}else return}
 busy=a;let id=gen
-try{const sent=Date.now();let payload={auV:420,bombV:410,spyTheme:a==='start'&&modeId()===0?$('#spyTheme')?.value:undefined,huntV:380,tagId,agentV:370,quizChoices:true,token,a,x,code,op,multiV:390,sideEpoch:selectedSide()?.epoch,sideSeq:selectedSide()?.seq,nick:localStorage.spyPartyName,game:room?.game,seq:room?.seq,mode:modeId(),epoch:room?.epoch}
+try{const sent=Date.now();let payload={parkV:430,auV:420,bombV:410,spyTheme:a==='start'&&modeId()===0?$('#spyTheme')?.value:undefined,huntV:380,tagId,agentV:370,quizChoices:true,token,a,x,code,op,multiV:390,sideEpoch:selectedSide()?.epoch,sideSeq:selectedSide()?.seq,nick:localStorage.spyPartyName,game:room?.game,seq:room?.seq,mode:modeId(),epoch:room?.epoch}
 if(modeId()===4&&['start','configure'].includes(a)&&x===5){
  if(!huntAccess())return alert('需要管理员以房主身份开局')
  if(a==='start'&&!confirm('确认所有参与者年满 18 岁并自愿参与？无需分享真实经历。'))return
@@ -878,6 +907,13 @@ if($('#sync'))$('#sync').textContent='● 已连接'
   setTimeout(()=>{document.getElementById('huntToast')?.remove();(document.querySelector('dialog[open]#outcome,dialog[open]#longGame')||document.body).append(tip);setTimeout(()=>tip.remove(),3500)},0)
  }
  if(z.clock){bombDelta=z.clock-(sent+Date.now())/2;delete z.clock}
+ if(z.mode===7){
+  const v=z.watch||z
+  if(v.clock430){laneOffset=v.clock430-(sent+Date.now())/2;delete v.clock430}
+  if(!room||room.mode!==7){laneMode=true;parkRule=0}
+  if(z.rule!=null){laneMode=z.rule===3;if(!laneMode)parkRule=z.rule}
+ }
+ if(room?.mode===7&&(room.phase!==z.phase||room.game!==z.game||z.mode!==7)&&$('#panel')?.dataset.lane){dismiss();delete $('#panel').dataset.lane}
  syncSide(z)
  if(room&&room.epoch!==z.epoch){document.querySelectorAll('dialog[open]:not(#longGame)').forEach(d=>d.close());shown=false;choices={};scrollTo(0,0)}
  if(z.mode===6){
@@ -1662,7 +1698,120 @@ function beatUI(){
 
 let parking=false,parkRule=0
 const parkTypes=['最大事故','经典撞车','终极追责'],parkHints=['最挤车位的所有人输。并列时随机抽一个最挤车位。','同一车位有两人或更多，里面的人全输。','随机选一个最挤车位，再从里面随机抽一人输。']
-function parkRules(){modal('车位争夺战','<p>4～12 人，车位比人数少一个。可以先喊话、谈判，也可以临时改主意。每个人秘密选一个车位，确认后锁定，全部锁定后一起揭晓。</p>'+parkTypes.map((t,j)=>'<p><b>'+t+'</b>　'+parkHints[j]+'</p>').join('')+'<p>开局 30 秒后，房主可替未选玩家随机分配车位。代选同样参与结算。</p>')}
+let laneMode=true,laneOffset=0,laneBuzz='',lanePlayed=''
+const laneNames={lanePick:'秘密预停',laneTalk:'喊话时间',laneEnd:'秘密变道',parked:'事故揭晓'}
+function laneRules(){
+ modal('车位争夺战 · 4～12 人','<h3>🔄 变道博弈</h3><p>每人两个候选位，先秘密停一个，亮图后聊谁让路，最后一起决定留或换。最终人最多的车位全输，<b>并列最挤一起输</b>。如果这样会让全员落败，就算平局。</p><p>例如 6 人停成 3、2、1，只有三人位输。停成 2、2、1、1，两个双人位输。停成 2、2、2，平局。</p><p><b>先停</b>　首轮 12 秒，后续 10 秒。超时从你的两个位中随机代选。全员未选就取消本轮。</p><p><b>喊话</b>　4～5 人聊 20 秒，6～8 人 25 秒，9～12 人 35 秒。点名只负责开场，随时插话。可以问“你走我就留，你敢保证吗？”喊话按钮可选，每轮最多点一次，允许反悔。别给别人看你的备用位。</p><p><b>最后决定</b>　首轮 12 秒，后续 10 秒。点一下即锁定，超时留在原位。全员交齐提前揭晓。代选和超时照常判定，不算反悔。碰杯自愿，可用饮料。</p><p>本场战绩只统计变道博弈。终点有两辆及以上就记撞车，撞车未必落败。切换前台游戏清空。</p><h3>⚡ 极速抢位</h3><p>所有车位任选一个，只选一次。30 秒后房主可随机代选，代选参与结算。</p>'+parkTypes.map((t,j)=>'<p><b>'+t+'</b>　'+parkHints[j]+'</p>').join(''))
+}
+function laneMenu(n){
+ const tab=(v,t)=>'<button aria-pressed="'+(v===laneMode)+'" onclick="laneMode='+v+';paint()">'+t+'</button>'
+ return '<div class="laneTabs">'+tab(true,'🔄 变道博弈')+tab(false,'⚡ 极速抢位')+'</div>'+
+ (laneMode?'<article class=road><b>先停一个，聊完还能换</b><br>每人两个候选位。最终最挤的车位全输，并列一起输，全员落败算平局。</article>':'<div class=parks>'+parkTypes.map((t,j)=>btn(t,'parkRule='+j+';paint()',parkRule===j?'picked':'')).join('')+'</div><p>'+parkHints[parkRule]+'</p>')+
+ (n>=4?act(laneMode?'开始预停车':'开始抢车位','start',laneMode?3:'parkRule'):'<p>至少 4 人才能开始</p>')
+}
+function laneMap(picks){
+ const lots=Array.from({length:picks.length-1},()=>[])
+ picks.forEach((p,j)=>lots[p-1].push(j))
+ return lots
+}
+function laneDetail(p){
+ const r=room,done=r.phase==='parked'
+ if(r.rule!==3||!r.pre)return
+ const ids=laneMap(done?r.final:r.pre)[p-1]
+ modal('P'+p+' · '+ids.length+' 辆',ids.map(j=>row(esc(r.names[j]),r.calls[j]===null?'未声明':r.calls[j]?'喊话 · 我要走':'喊话 · 我不动')).join('')||'<p>这里暂时没有车。</p>')
+ $('#panel').dataset.lane='1'
+}
+function laneGrid(r,done=false){
+ const lots=laneMap(done?r.final:r.pre),n=lots.length,peak=Math.max(...lots.map(l=>l.length))
+ return '<div class="laneGrid" style="--cols:'+(n===4?2:n>9?4:3)+'">'+lots.map((l,k)=>{
+ const p=k+1,mine=(done?r.final:r.pre)[r.i]===p,alt=!done&&!mine&&r.pair.includes(p)
+ const tag=mine?'我':alt?'备':''
+ return '<button class="bay '+(!l.length?'free':l.length===peak?'pile':l.length===1?'solo':'crowd')+(mine?' here':alt?' spare':'')+'" onclick="laneDetail('+p+')"><strong>P'+p+'<em>'+tag+'</em></strong><small>'+(!l.length?'空位':l.length+' 辆'+(l.length===peak?' · 最挤':l.length===1?' · 独占':' · 撞车'))+'</small>'+l.map(j=>'<span class="'+(j===r.i?'self':'')+'"><span>'+esc(r.names[j])+'</span>'+(r.calls[j]===null?'':'<i>'+ (r.calls[j]?'走':'留')+'</i>')+'</span>').join('')+'</button>'
+ }).join('')+'</div>'
+}
+function laneChat(r,lots){
+ const [a,b]=r.focus,N=j=>esc(r.names[j]),p=r.pre[r.i],alt=r.pair.find(v=>v!==p),empty=lots.findIndex(v=>!v.length)+1
+ const tie=lots.filter(l=>l.length).every(l=>l.length===lots[r.pre[a]-1].length)
+ const lead=tie?'现在全员平局。谁准备先动？':lots[r.pre[a]-1].length===3?'咱仨都挤在这，谁先让路？':'你走我就留，你敢保证吗？'
+ const hint=r.i===a?lead:r.i===b?'我说走你就信？你先说你挪不挪。':lots[p-1].length===1?'我在 P'+p+'，要过来的先打声招呼！':lots[alt-1].length?N(lots[alt-1][0])+'，你会让路吗？我可能要挤过来。':'P'+alt+' 还空着，谁打算去？别又撞了。'
+ return '<div class=laneChat><b>🎤 P'+r.pre[a]+' · '+N(a)+' 先问 '+N(b)+'</b><div>“'+lead+'”</div>'+(r.i!==a?'<small>你可以接　“'+hint+'”</small>':'<small>其他人随时插话。'+(empty?'P'+empty+' 还空着，谁能去？':'')+'</small>')+'</div>'
+}
+function laneControls(r){
+ const pre=r.phase==='lanePick',talk=r.phase==='laneTalk',p=r.pre?.[r.i],alt=r.pair.find(v=>v!==p),lots=r.pre&&laneMap(r.pre)
+ if(!talk&&r.mine!==null)return '<div class=laneLock>✓ 已锁定 P'+r.mine+'　·　'+r.count+' / '+r.names.length+' 人已交</div>'
+ const slot=v=>'<button onclick="net(&quot;'+(pre?'prePark':'drive')+'&quot;,'+v+')">'+(pre?'🚗 ':v===p?'留在 ':'换到 ')+'P'+v+(!pre?'<small>当前 '+lots[v-1].length+' 人 → '+(lots[v-1].length+(v===p?0:1))+' 人</small>':'')+'</button>'
+ if(talk)return (r.calls[r.i]===null?'<div class=laneActions>'+act('🛑 我不动','signal',0,'')+act('🔄 我要走','signal',1,'')+'</div><small>可选喊话 · 只发一次，最后可以反悔</small>':'<div class=laneLock>已喊话 · '+(r.calls[r.i]?'我要走':'我不动')+'，最后可以反悔</div>')+(isOwner()?btn('提前结束讨论 ›','net(&quot;laneGo&quot;)','alt'):'')
+ return '<div class=laneActions>'+slot(pre?r.pair[0]:p)+slot(pre?r.pair[1]:alt)+'</div><small>点选即锁定 · '+(pre?'超时随机代选':'假设其他人不动，超时留在原位')+'</small>'
+}
+function laneHighlight(r){
+ const lots=laneMap(r.pre),peak=Math.max(...lots.map(l=>l.length)),hits=[]
+ r.names.forEach((n,j)=>{
+ if(r.auto.includes(j)||r.idle.includes(j))return
+ const p=r.pre[j],q=r.final[j],move=p!==q,solo=r.lots[q-1].length===1,hot=lots[p-1].length===peak,lose=r.lost.includes(j),c=r.calls[j]
+ const line=hot&&solo&&!move&&c===1?[0,'🦊 老狐狸','说走却留下，原本最挤的 P'+p+' 最后归自己。']:solo&&move&&c===0?[1,'🎭 变脸大师','说不动，转头却独占 P'+q+'。']:move&&lose&&!r.lots[p-1].length?[2,'🤡 白忙一场','离开的 P'+p+' 空了，换去 P'+q+' 却落败。']:lose&&c!==null&&c!==+move?[3,'💀 反悔翻车','临时改主意，还是没躲过事故。']:hot&&move&&solo?[4,'🏃 金蝉脱壳','从最挤的 P'+p+' 撤离，独占 P'+q+'。']:r.stats[j].run>=3?[5,'🧲 撞车磁铁','连续 '+r.stats[j].run+' 轮撞车。']:null
+ if(line)hits.push([...line,n])
+ })
+ const best=hits.sort((a,b)=>a[0]-b[0])[0]
+ return best?'<div class=laneChat><b>'+best[1]+' · '+esc(best[3])+'</b><div>'+best[2]+'</div></div>':''
+}
+function laneResult(r){
+ const again=isOwner()?act('再来一轮','start',3):'<p>等待房主继续</p>'
+ if(r.cancelled)return '<article>全员未预停，本轮取消，不计战绩。</article>'+again
+ const N=j=>esc(r.names[j]),survive=r.names.map((_,j)=>j).filter(j=>!r.lost.includes(j)),draw=!r.lost.length
+ const title=draw?'🤝 交通系统瘫痪 · 平局':survive.length===1?'👑 唯一幸存 · '+N(survive[0]):r.top.length>1?'🚧 全城拥堵':r.lots[r.top[0]-1].length===3?'🚨 三车追尾':'💥 双车事故'
+ const toast=draw?'全员并列落败，按平局处理，直接下一轮。':(survive.length===1?'幸存者可邀请一人自愿碰杯。':'落败者自愿共同举杯。')+'饮料也行。'
+ return '<article class="road laneResult"><b>'+title+'</b><div>'+r.top.map(p=>'P'+p).join('、')+(r.top.length>1?' 并列最挤':' 最挤')+' · 每位 '+r.lots[r.top[0]-1].length+' 辆</div>'+(!draw?'<h2>落败 · '+r.lost.map(N).join('、')+'</h2>':'')+'<small>'+toast+'</small></article>'+again+laneGrid(r,true)+laneHighlight(r)+
+ '<article class=laneRows><b>喊话与轨迹</b>'+r.names.map((_,j)=>{
+ const c=r.calls[j],auto=r.auto.includes(j),idle=r.idle.includes(j),move=r.pre[j]!==r.final[j]
+ return row('<span>'+N(j)+'<small>'+(auto?'代预停 · ':'')+(c===null?'未喊话':c?'说走':'说留')+(idle?' · 超时留位':!auto&&c!==null?c===+move?' · 守约':' · 反悔':'')+'</small></span>','<b>P'+r.pre[j]+(move?' → ':' ＝ ')+'P'+r.final[j]+'</b>')
+ }).join('')+'</article><details class=laneRows><summary>本场战绩 · 参与 / 撞车 / 落败</summary>'+r.stats.map((s,j)=>row(N(j),'<b>'+[s.rounds,s.bumps,s.loss].join(' / ')+'</b>')).join('')+'</details>'
+}
+function laneAnimate(r){
+ const key=r.code+'-'+r.game
+ if(lanePlayed===key||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ lanePlayed=key
+ const bays=[...document.querySelectorAll('.bay')],grid=$('.laneGrid')
+ if(!grid||!grid.animate)return
+ r.final.forEach((p,j)=>{
+ if(p===r.pre[j])return
+ const a=bays[r.pre[j]-1],b=bays[p-1],car=document.createElement('span')
+ car.className='laneCar';car.textContent='🚗';car.setAttribute('aria-hidden','true');grid.append(car)
+ const point=el=>'translate('+(el.offsetLeft+el.offsetWidth/2-13)+'px,'+(el.offsetTop+el.offsetHeight/2-13)+'px)'
+ const anim=car.animate([{transform:point(a)},{transform:point(b)}],{duration:680,delay:40*j,fill:'both',easing:'ease-in-out'})
+ anim.onfinish=()=>car.remove()
+ })
+}
+function laneUI(r,h){
+ const done=r.phase==='parked',pre=r.phase==='lanePick',talk=r.phase==='laneTalk',host=isOwner()
+ const prev=$('.laneWrap')?.dataset.step===r.phase?scrollY:0
+ h+='<div class="laneWrap" data-step="'+r.phase+'">'+row('<b>第 '+r.round+' 轮　'+laneNames[r.phase]+'</b>',done?'':'<strong id=laneTime></strong>')
+ if(done)h+=laneResult(r)
+ else{
+ if(pre)h+='<article class=road><h2>先停哪一位？</h2>🔒 两个车位仅自己可见。'+(r.round===1?'<p>先选一个，亮图后聊谁让路，再秘密决定留或换。最终最挤的车位全输，并列一起输，全员落败算平局。</p>':'')+'<small>已预停 '+r.count+' / '+r.names.length+'</small></article>'
+ else{
+ const lots=laneMap(r.pre)
+ if(talk)h+=laneChat(r,lots)
+ else h+='<small>预停图已冻结 · 已决定 '+r.count+' / '+r.names.length+' 人</small>'
+ h+=laneGrid(r)+'<small>我 · 预停　备 · 备用　留 / 走 · 公开喊话</small>'
+ }
+ h+='<div class=laneFoot>'+laneControls(r)+'</div>'
+ }
+ if(host)h+=btn(done?'返回准备区':'放弃本轮','sure(&quot;reset&quot;)','alt')+btn('解散房间','sure(&quot;close&quot;)','alt')
+ page(h+'</div>');scrollTo(0,prev);laneClock()
+ if(done&&!r.cancelled)laneAnimate(r)
+}
+function laneClock(){
+ const r=room
+ if(r?.mode!==7||r.rule!==3||r.i<0)return
+ const t=Math.max(0,Math.ceil((r.until-Date.now()-laneOffset)/1000)),el=$('#laneTime'),bar=$('#longGame[open] .backLong button')
+ const warn=t<=5&&t>0&&(r.phase==='laneTalk'||r.mine===null),key=r.epoch+r.phase
+ if(el){el.textContent=t?t+' 秒':'同步中…';el.classList.toggle('near',warn)}
+ if(bar){bar.textContent='‹ '+(r.phase==='laneTalk'&&r.focus.includes(r.i)?'轮到你接话':laneNames[r.phase])+(t?' · '+t+' 秒':'');bar.classList.toggle('near',warn)}
+ if(warn&&key!==laneBuzz&&!document.hidden){laneBuzz=key;try{navigator.vibrate?.(70)}catch{}}
+}
+setInterval(laneClock,250)
+
+function parkRules(){return laneRules()}
 function parkWhy(r){
  const tie=r.top.length>1?'并列最挤，随机抽中 ':''
  return r.rule===1?'所有撞车玩家落败，共 '+r.lost.length+' 人。':tie+r.selected+' 号位挤了 '+r.lots[r.selected-1].length+' 人，'+(r.rule===2?'随机抽一人承担责任。':'该车位全员落败。')
@@ -1674,8 +1823,9 @@ function parkUI(){
  let h=row('<small>车位争夺战 · '+code+' · '+N(i)+'</small>','<small id=sync>● 已连接</small>')
  if(phase==='wait'){
  h+='<h1>等待好友 · '+names.length+'/12</h1>'+row('<strong>'+code+'</strong>',btn('复制邀请链接','shareRoom()',''))+'<article>'+names.map((_,j)=>row(N(j)+(i===j?' · 我':''),isSeatHost(j)?'<b>房主</b>':host?cmd('移除','kick',j):'')).join('')+'</article>'
- h+=host?'<div class="parks">'+parkTypes.map((t,j)=>btn(t,'parkRule='+j+';paint()',parkRule===j?'picked':'')).join('')+'</div><p>'+parkHints[parkRule]+'</p>'+(names.length>=4?act('开始抢车位','start','parkRule'):'<p>至少 4 人才能开始</p>'):'<p>等待房主开局</p>'+act('退出房间','leave',null,'alt')
- }else if(phase==='parking'){
+ h+=host?laneMenu(names.length):'<p>等待房主开局</p>'+act('退出房间','leave',null,'alt')
+ }else if(rule===3)return laneUI(r,h)
+ else if(phase==='parking'){
  h+='<article class="road"><small>'+parkTypes[rule]+' · '+names.length+' 人抢 '+(names.length-1)+' 个车位</small><h2>'+(r.mine?'已锁定 '+r.mine+' 号位':'你停几号？')+'</h2>'+parkHints[rule]+'</article>'
  h+=r.mine?'<p>等大家都选好就揭晓，别让邻座看见你的选择。</p>':'<div class="parks slots">'+Array.from({length:names.length-1},(_,j)=>btn('P '+(j+1),'lockLot('+(j+1)+')','')).join('')+'</div>'
  h+='<p>已锁定 '+(names.length-r.pending.length)+' / '+names.length+' 人</p><progress value="'+(names.length-r.pending.length)+'" max="'+names.length+'"></progress><p>还在选 · '+r.pending.map(N).join('、')+'</p>'
