@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="4.6.1"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="party-version" content="4.7.0"><title>微醺派对</title><link rel=manifest href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-16.png"><link rel="icon" type="image/png" sizes="192x192" href="./party-192-16.png"><meta name="apple-mobile-web-app-title" content="微醺派对"><meta name=theme-color content="#16132b">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#342355,transparent 65%),#110f21;color:#fff;font:16px system-ui;min-height:100svh}main{max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 45px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:32px;font-weight:800}small,p{color:#c1bada;line-height:1.7}small{font-size:13px}button,input,select{font:inherit;color:inherit;background:#312b48;border:1px solid #ffffff19;border-radius:15px;padding:13px;min-width:0}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4}button.alt{background:transparent;border:0;color:#cfc4ec;padding:10px}button.go{display:block;background:#d9fa74;color:#171328;width:100%;margin-top:18px;padding:17px;font-size:17px}article{background:#231f39;border:1px solid #ffffff12;border-radius:24px;padding:18px;margin:14px 0}h1{font-size:30px;margin:8px 0 20px}h2{margin:6px 0}b{color:#d9fa74}aside{position:relative;overflow:hidden;padding:24px;background:linear-gradient(140deg,#9664ff,#5b32d4 70%,#411f99);border-radius:28px}aside small{color:white}aside h1{font-size:36px;margin:10px 0}svg{width:100%;display:block;max-height:260px}aside button.go{margin:0}aside button.go+button{background:#ffffff20;color:white;margin-top:9px;padding:11px}i{font-style:normal;background:#ffffff17;border-radius:40px;padding:6px 11px;font-size:13px}section+section{margin-top:12px}input{width:100%}select{max-width:65%}label{display:flex;align-items:center;gap:7px}div.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}center{padding:40px 0}strong{font-size:36px;overflow-wrap:anywhere}.agentCase{border:1px solid #ac89dc}.agentCase b{color:#ddfa82}.agentCase h2,.agentEnd h2{font-size:21px;overflow-wrap:anywhere}.agentEnd{background:linear-gradient(130deg,#16504f,#432768)}.agentEnd p{color:#fff;overflow-wrap:anywhere}.playHelp{max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;line-height:1.55;overflow-wrap:anywhere}
 .playHelp h2{font-size:21px;margin:2px 0 12px}
@@ -363,6 +363,7 @@ button.on440{background:#dcfa75;color:#211932;font-weight:bold}
 .quiz460 summary{color:#deebff}.quiz460 section>b{flex-shrink:0;max-width:76%}
 @keyframes q460{from{opacity:.35;transform:translateX(-6px)}}
 @media(prefers-reduced-motion:reduce){.quiz460 .path460{animation:none}}
+.dw470{overflow-wrap:anywhere}.dw470 .priv470{margin:14px 0;border:1px solid #ca95ff;padding:16px;border-radius:20px;background:linear-gradient(135deg,#4b2868,#2a2049);font-size:18px;line-height:1.55}.dw470 .true470{border-color:#65e7ce;background:linear-gradient(135deg,#164946,#242044)}.dw470 .priv470>b{color:#f5ceff;font-size:14px}.dw470 .true470>b{color:#98fff0}.dw470 .story450 h2{font-size:clamp(18px,5vw,23px);line-height:1.4;margin:.5em 0}.dw470 .grid450>*{min-width:0;white-space:normal;overflow-wrap:anywhere}.dw470 .story450 b{overflow-wrap:anywhere}.dw470 .clock460{flex-shrink:0}.dw470 details{padding:10px 0}
 </style><dialog id="longGame" aria-label="长期游戏"></dialog><dialog id="peopleDlg"></dialog><dialog id=missionRules class="playHelp"><h2>秘密任务 · 玩法</h2>
 <p><b>潜伏 · 3–12 人</b>　随机潜伏从新手、王牌、职场和损友中精选 74 条。新手固定轻松，王牌固定挑战，其余主题每局全员同一随机难度。完成即胜，可多人获胜，不计分。</p>
 <p><b>行动</b>　只看自己的任务和目标，在聊天中自然引导，不能亮牌、直接下指令或强迫别人。碰巧发生不算。可以同时玩短局。建议 15–30 分钟后揭晓。</p>
@@ -564,7 +565,7 @@ function manageMember(a,ref){
 function watchUI(){
  const {members,mode,code,phase,names,watch:w}=room,me=members.find(m=>m.me)
  let h=row('<small>'+titles[mode]+' · '+code+'</small>','<small id=sync>● 已连接</small>')
- h+='<h1>'+(me.away?'暂时离席':'观战中')+'</h1><article><h2>'+({qIntro:'领域揭晓',qPick:'独立初选',qTalk:'自由讨论',qLock:'信心与跟随',qReveal:'本题揭晓',aim:'秘密选择',blamed:'甩锅揭晓',flight:'航行中',landed:'航行结束',counting:'盲数中',timed:'成绩揭晓',lanePick:'秘密预停',laneTalk:'喊话时间',laneEnd:'秘密变道',parking:'秘密选位',parked:'车位揭晓',wait:'准备中',pledge:'选择公开说法',debate:'情报讨论',trade:'交换情报',sealed:'密封竞价',sold:'开标结果',discuss:'讨论拉票',talk:'自由发言',word:'查看词语',poll:'投票中',play:'猜数中',run:'任务进行中',review:'任务评审',choose:'答题中',result:'本题揭晓',hunt:'挑战中'}[phase]||'本局已结束')+'</h2>'
+ h+='<h1>'+(me.away?'暂时离席':'观战中')+'</h1><article><h2>'+({dOpen:'直觉投票',dFirst:'第一位发言',dSecond:'第二位发言',dTalk:'追问拆台',dVote:'最终站队',dResult:'本题揭晓',qIntro:'领域揭晓',qPick:'独立初选',qTalk:'自由讨论',qLock:'信心与跟随',qReveal:'本题揭晓',aim:'秘密选择',blamed:'甩锅揭晓',flight:'航行中',landed:'航行结束',counting:'盲数中',timed:'成绩揭晓',lanePick:'秘密预停',laneTalk:'喊话时间',laneEnd:'秘密变道',parking:'秘密选位',parked:'车位揭晓',wait:'准备中',pledge:'选择公开说法',debate:'情报讨论',trade:'交换情报',sealed:'密封竞价',sold:'开标结果',discuss:'讨论拉票',talk:'自由发言',word:'查看词语',poll:'投票中',play:'猜数中',run:'任务进行中',review:'任务评审',choose:'答题中',result:'本题揭晓',hunt:'挑战中'}[phase]||'本局已结束')+'</h2>'
  if(mode===9&&w?.v450)h+='<p>本轮仅参赛者可查看，下一轮加入。</p>';else if(mode>=9&&w)h+=w.lost?extraBoard(w,mode):'<p>等待 '+w.pending.length+' 人决定</p>'+(mode===10?flightLog(w):'')
  if(mode===8&&w&&phase!=='wait')h+=phase==='timed'?beatBoard(w):'<p>已完成 '+(names.length-w.pending.length)+' / '+names.length+' 人</p>'
  if(mode===7&&w?.rule===3)h+='<p>'+(w.cancelled?'本轮取消':phase==='parked'?w.lost.length?'本轮落败 · '+w.lost.map(j=>esc(names[j])).join('、'):'全员平局':phase==='laneTalk'?'正在讨论':'已锁定 '+w.count+' / '+names.length+' 人')+'</p>'
@@ -587,7 +588,7 @@ function rules(){
  if(d){d.querySelector('.ex440')?.remove();d.insertAdjacentHTML('beforeend','<article class="ex440"><b>本轮互动 · '+(room?modes440[room.partyMode??room.club?.mode??1]:'联网房间')+'</b><p>'+help440[m]+'</p><small>纯游戏关闭互动。无人获权时自动翻卡，可换一次。饮品自选，随时可在聚会设置里跳过。</small></article>')}
  }
 }
-function baseRules440(){if(extraMode===12)return help460();if(extraMode===11)return poolRules();if(extraMode)return extraRules();if(heartbeat)return beatRules();if(parking)return parkRules();if(auction)return auctionRules();if(minority)return minorRules();if(taboo)return tabooRules();if(bomb)return bombRules();const help=$(quiz?'#qRules':mission?'#missionRules':'dialog:not([id])')
+function baseRules440(){if(extraMode===13)return help470();if(extraMode===12)return help460();if(extraMode===11)return poolRules();if(extraMode)return extraRules();if(heartbeat)return beatRules();if(parking)return parkRules();if(auction)return auctionRules();if(minority)return minorRules();if(taboo)return tabooRules();if(bomb)return bombRules();const help=$(quiz?'#qRules':mission?'#missionRules':'dialog:not([id])')
 const note=help.querySelector('[data-admin-help]')
 if(note){
  const themes=mission?(agentAccess()?missionLabel:''):quiz?quizLabel:[adminThemes.drive,adminThemes.all].filter(Boolean).join('、')
@@ -619,7 +620,7 @@ if(!r.ok||r.headers.get('X-Party-Offline'))throw Error()
 let doc=new DOMParser().parseFromString(await r.clone().text(),'text/html'),version=doc.querySelector('meta[name=party-version]')?.content
 if(!version||!/^\d+\.\d+(\.\d+)?$/.test(version))throw Error()
 if('serviceWorker'in navigator)navigator.serviceWorker.getRegistration().then(reg=>reg?.update()).catch(()=>{})
-if('caches'in window)try{let c=await caches.open('party-lobby-41');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
+if('caches'in window)try{let c=await caches.open('party-lobby-42');await Promise.all(['./','./index.html'].map(k=>c.put(k,r.clone())))}catch{}
 if(version!==document.querySelector('meta[name=party-version]').content){location.replace(url.href);return}
 modal('已是最新版本','<p>微醺派对 V'+version+' · 已检查服务器版本</p>'+btn('重新加载','location.reload()'))
 }catch{modal('暂时无法检查更新','<p>请确认网络连接后重试。当前游戏记录已保留。</p>'+btn('知道了','dismiss()'))}
@@ -713,6 +714,7 @@ games.push(['贪婪逃生舱','2–12 人 · 联网','online(10)','<svg viewBox=
 
 games.push(['桌球三国杀','3 人 · 联网','online(11)','<svg viewBox="0 0 144 110" aria-hidden="true"><g stroke="#201637" stroke-width="5"><circle cx="40" cy="68" r="31" fill="#ffbb24"/><circle cx="104" cy="68" r="31" fill="#ff526d"/><circle cx="72" cy="45" r="41" fill="#302943"/></g><g transform="rotate(15 72 45)"><circle cx="72" cy="45" r="23" fill="#fff9e8"/><path d="M72 45a7 7 0 1 1 .1 0a8 8 0 1 1-.1 0" fill="none" stroke="#201637" stroke-width="5"/></g><path d="M43 33Q48 19 63 16" stroke="#ffffff88" stroke-width="6" stroke-linecap="round" fill="none"/><path fill="#e3ff95" d="M122 3l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z"/></svg>','#169d82,#10505e'])
 games.push(['万物皆可考','3–12 人 · 联网','online(12)','<svg viewBox="0 0 144 110" aria-hidden="true"><g stroke="#24174d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path fill="#86f6ff" d="M56 73H88V95Q72 114 56 95Z"/><path fill="#ffdc54" d="M54 80C54 65 36 64 36 41A36 36 0 0 1 108 41C108 64 90 66 90 80Z"/><path d="M58 91L86 87M59 34Q60 19 76 22C97 28 72 42 72 49M72 60V61" fill="none"/></g><path fill="#faffb2" d="M18 8L22 22L34 26L22 30L18 44L14 30L2 26L14 22ZM122 48L127 64L142 69L127 74L122 90L117 74L102 69L117 64Z"/></svg>','#088d98,#3142ba'])
+games.push(['懂王鉴定所','3–12 人 · 联网','online(13)','<svg viewBox="0 0 144 110" aria-hidden="true"><g stroke="#321841" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path fill="#ffbf58" d="M20 8H85Q100 8 100 25V51Q100 68 81 68H48L24 87V67Q7 67 7 50V24Q7 8 20 8Z"/><path fill="none" d="M28 34L41 46L64 21"/><path fill="#83f8ed" d="M75 38H119Q136 38 136 55V73Q136 88 118 88V104L96 88H75Q59 88 59 73V54Q59 38 75 38Z"/><path fill="none" d="M87 55C88 42 112 46 106 58L97 65V68M97 77V78"/></g></svg>','#ee6556,#7132be'])
 const pageSize=8, pages=Math.ceil(games.length/pageSize)
 hallPage=Math.max(0,Math.min(hallPage,pages-1))
 const version=document.querySelector('meta[name=party-version]').content
@@ -767,7 +769,7 @@ function resolveVote(){let t=s.targets.filter(i=>s.v[i]==Math.max(...s.v));if(t.
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('#secret'))render()})
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{})
 // Derive the round outcome only from the current player's public/private view.
-function roundSummary(r,m,local=false){if(m===12)return null;
+function roundSummary(r,m,local=false){if(m===12||m===13)return null;
  if(!r||r.i<0)return null
  const {phase:p,names,seq,total}=r,ids=names.map((_,j)=>j)
  const list=js=>js.map(j=>names[j]).join('、')
@@ -868,7 +870,7 @@ let room=null,timer,gen=0,busy=false,shown=false,token=localStorage.spyPartyToke
 localStorage.spyPartyToken=token
 function stopNet(){stopRecovery();syncSide(null);hideOutcome();outcome=null;clearInterval(timer);gen++;busy=false;room=null;shown=false}
 let bomb=false,bombMax=100
-const titles=['谁是卧底','秘密任务','默契大考验','数字炸弹','禁忌词挑战','少数派博弈','暗箱拍卖会','车位争夺战','盲数心跳','精准甩锅','贪婪逃生舱','桌球三国杀','万物皆可考'],minimum=[4,3,3,2,3,4,4,4,2,3,2,3,3]
+const titles=['谁是卧底','秘密任务','默契大考验','数字炸弹','禁忌词挑战','少数派博弈','暗箱拍卖会','车位争夺战','盲数心跳','精准甩锅','贪婪逃生舱','桌球三国杀','万物皆可考','懂王鉴定所'],minimum=[4,3,3,2,3,4,4,4,2,3,2,3,3,3]
 let taboo=false,tabooLevel=0
 function setMode(m){extraMode=m>=9?m:0;heartbeat=m===8;parking=m===7;auction=m===6;minority=m===5;taboo=m===4;bomb=m===3;quiz=m===2;mission=m===1}
 function modeId(){return extraMode|| (heartbeat?8:parking?7:auction?6:minority?5:taboo?4:bomb?3:quiz?2:mission?1:0)}
@@ -1019,7 +1021,7 @@ async function net(a,x,code=localStorage.partyRoomV2,op,tagId){
 if(a==='start'&&((modeId()===0&&['night','drive','all'].includes($('#spyTheme')?.value))||(modeId()===1&&x===6))&&!nightOK(modeId()===0&&['drive','all'].includes($('#spyTheme')?.value)))return
 if(busy){if(a!='read'&&busy==='read'){gen++;busy=false}else return}
 busy=a;let id=gen
-try{const sent=Date.now();let payload={knowV:460,potV:450,clubV:440,parkV:430,auV:420,bombV:410,spyTheme:a==='start'&&modeId()===0?$('#spyTheme')?.value:undefined,huntV:380,tagId,agentV:370,quizChoices:true,token,a,x,code,op,multiV:390,sideEpoch:selectedSide()?.epoch,sideSeq:selectedSide()?.seq,nick:localStorage.spyPartyName,game:room?.game,seq:room?.seq,mode:modeId(),epoch:room?.epoch}
+try{const sent=Date.now();let payload={dwV:470,stage470:room?.phase,knowV:460,potV:450,clubV:440,parkV:430,auV:420,bombV:410,spyTheme:a==='start'&&modeId()===0?$('#spyTheme')?.value:undefined,huntV:380,tagId,agentV:370,quizChoices:true,token,a,x,code,op,multiV:390,sideEpoch:selectedSide()?.epoch,sideSeq:selectedSide()?.seq,nick:localStorage.spyPartyName,game:room?.game,seq:room?.seq,mode:modeId(),epoch:room?.epoch}
 if(modeId()===9&&['start','potConfig'].includes(a)&&x?.cat===6)payload.adminTicket=adminTicket
 if(modeId()===4&&['start','configure'].includes(a)&&x===5){
  if(!huntAccess())return alert('需要管理员以房主身份开局')
@@ -1063,12 +1065,12 @@ if(z.waiting){
 if(a==='recoverStatus'){stopRecovery();dismiss()}
 
 if(z.left||['请重新加入','房间不存在或已结束'].includes(z.error)&&a=='read'){delete localStorage.partyRoomV2;closePanels();lobby();if(z.error)alert(z.error);return}
-if(z.error?.includes('V4.6.0')||z.error?.includes('V4.5.0')||z.error?.includes('V3.9.0')||z.error?.includes('V4.4.0')){closePanels();lobby();alert(z.error);return}
+if(z.error?.includes('V4.7.0')||z.error?.includes('V4.6.0')||z.error?.includes('V4.5.0')||z.error?.includes('V3.9.0')||z.error?.includes('V4.4.0')){closePanels();lobby();alert(z.error);return}
 if(z.error){if(a==='read'&&room){if($('#sync'))$('#sync').textContent='重连中…'}else alert(z.error);return}
 if($('#sync'))$('#sync').textContent='● 已连接'
  if(!titles[z.mode]||!z.epoch)throw Error()
  const hg=huntOf(z),prev=huntOf(room)
- if(!(z.mode===12&&!['wait','qReveal'].includes(z.phase))&&hg?.log&&hg.mode===z.mode&&hg.partyMode!==0&&z.club?.pref!==2&&prev?.epoch===hg.epoch&&prev.log&&hg.log.length>prev.log.length){
+ if(z.mode!==13&&!(z.mode===12&&!['wait','qReveal'].includes(z.phase))&&hg?.log&&hg.mode===z.mode&&hg.partyMode!==0&&z.club?.pref!==2&&prev?.epoch===hg.epoch&&prev.log&&hg.log.length>prev.log.length){
   const msg=hg.log.slice(prev.log.length).map((e,k)=>(k+prev.log.length?'':'⚡ 开门红 · ')+(e.mutual?'冤家路窄 · ':e.flash?'一分钟闪崩 · ':'')+hg.names[e.to]+' 中招一口，与 '+hg.names[e.from]+' 碰杯').join(' · ')
   const tip=document.createElement('div');tip.id='huntToast';tip.role='status';tip.textContent=msg+'（自愿，可用饮料）'
   setTimeout(()=>{document.getElementById('huntToast')?.remove();(document.querySelector('dialog[open]#outcome,dialog[open]#longGame')||document.body).append(tip);setTimeout(()=>tip.remove(),3500)},0)
@@ -1083,6 +1085,7 @@ if($('#sync'))$('#sync').textContent='● 已连接'
  }
  if(room?.mode===7&&(room.phase!==z.phase||room.game!==z.game||z.mode!==7)&&$('#panel')?.dataset.lane){dismiss();delete $('#panel').dataset.lane}
  if(z.mode===9&&z.v450&&z.phase==='aim'&&room?.phase!=='aim'&&$('#longGame').open)$('#longGame').close()
+ if(z.mode===13&&z.phase==='dVote'&&room?.phase!=='dVote'&&$('#longGame').open)$('#longGame').close()
  if(z.mode===12&&z.phase==='qLock'&&room?.phase!=='qLock'&&$('#longGame').open)$('#longGame').close()
  syncSide(z)
  if(room&&room.epoch!==z.epoch){document.querySelectorAll('dialog[open]:not(#longGame)').forEach(d=>d.close());shown=false;choices={};scrollTo(0,0)}
@@ -1223,7 +1226,7 @@ function tabooUI(){
 }
 
 function paint(){paintRoom();updateOutcome();update440()}
-function paintRoom(){if(room.i<0)return watchUI();if(extraMode===12)return ui460();if(extraMode===11)return poolUI();if(extraMode)return extraUI();if(heartbeat)return beatUI();if(parking)return parkUI();if(auction)return auctionUI();if(minority)return minorUI();if(taboo)return tabooUI();if(bomb)return bombUI();if(quiz)return quizUI();if(mission)return missionUI();
+function paintRoom(){if(room.i<0)return watchUI();if(extraMode===13)return ui470();if(extraMode===12)return ui460();if(extraMode===11)return poolUI();if(extraMode)return extraUI();if(heartbeat)return beatUI();if(parking)return parkUI();if(auction)return auctionUI();if(minority)return minorUI();if(taboo)return tabooUI();if(bomb)return bombUI();if(quiz)return quizUI();if(mission)return missionUI();
 let r=room,{i,names,phase:p,out=[],tie,k,counts,ready,voted,roles}=r,N=j=>esc(names[j]),ids=names.map((_,j)=>j),live=ids.filter(j=>!out.includes(j)),me=isOwner(),can=live.includes(i),h=row('<small>谁是卧底 · <b>'+r.code+'</b> · '+N(i)+'</small>','<small id=sync>● 已连接</small>'),title=t=>'<h1>'+t+'</h1>',confirmBtn=(t,a,j,c='')=>btn(t,'sure(&quot;'+a+'&quot;,'+j+')',c)
 if(p==='wait'){
 let old=$('#spies')?.value??r.settingValue,theme=$('#spyTheme')?.value??r.spyTheme??(r.flirt?'flirt':'mix')
@@ -2304,6 +2307,74 @@ function ui450(){
 setInterval(()=>{const el=$('.timer450');if(el)el.classList.toggle('warn',room.until450-Date.now()-delta440<5000)},300)
 
 const cats460=["美妆护肤","时尚穿搭","珠宝名表与奢侈品","世界足球","篮球世界","运动健身","娱乐追星","影视剧场","音乐世界","游戏电竞","动漫童年","网络热梗","美食吃货","酒水茶饮","汽车世界","数码科技","旅行地理","萌宠与动物","星座与性格趣谈","生活百科","商业财经","历史人文","离谱冷知识","课间十分钟"]
+help440[13]='全桌上车、集体识破、逆转、平票都有不同互动。唯一看穿者可主动亮牌，没亮牌自动顺延。饮品自选，可跳过。'
+const cats470='美妆与香氛 穿搭珠宝潮流 足球与篮球 桌球运动游戏 追星与演出 影视动漫童年 美食与厨房 旅行与酒店 网络数码汽车 萌宠与自然 品牌与生意 反直觉科学'.split(' ')
+function help470(){modal('懂王鉴定所 · 玩法','<h3>说得这么像，你真懂啊？</h3><article>每题两个人，一个守真，一个负责把假话说圆。其他人先偷偷猜，听完再改。最后投你认为正确的答案！每拉一票得 1 分，猜对得 2 分。<br>比如 4 人投成 3∶1，两位讲述者各拿 3 分、1 分，投中真答案的人各拿 2 分。</article><p>① 直觉票只看前后变化，可跳过。上场的人看自己的私卡，先别亮屏。</p><p>② 各讲 10 秒，可以直接亮一句。轮到追问时全桌都能说，别搜答案。房主可加时一次。</p><p>③ 终投必须重新选，锁定不能改。倒计时结束以已保存的终选为准，超过半数鉴定员投票才算数。</p><p>④ 票多的人赢下说服对决，平票照样逐票得分。只比较同一批人的改票，少于四位鉴定员隐藏轨迹。小桌或全票仍可能猜出选择。</p><p>标准局每位讲述者首讲、后讲各一次，真假独立抽取，累计最高并列获胜。只想听的朋友单列鉴定榜。3 人练习及 3 题体验不排总榜。</p><article>连续两轮被指定会休息一轮。家庭场请选择纯游戏。</article><p>错题请在下一题前标记，房主可撤销。断线可用原昵称申请接回。</p>')}
+function config470(k,v){net('config470',{...room.dcfg,[k]:v})}
+function ui470(){
+ const r=room,{i,names,phase:p,dcfg:c,seat:s}=r,H=isOwner(),N=j=>esc(names[j]),F=x=>'<div class="flags450">'+x+'</div>',G=x=>'<div class="grid450">'+x+'</div>'
+ const B=(t,a,x=null,on=false)=>btn(t,"net('"+a+"',"+JSON.stringify(x)+")",on?'go':'alt'),C=(t,k,v,on)=>btn(t,"config470('"+k+"',"+v+")",on?'go':'alt')
+ const mark=[r.epoch,p,r.seq].join('-'),same=document.querySelector('#dw470')?.dataset.mark===mark
+ const clock=d=>'<b class="clock460" data-until440="'+d+'">'+Math.max(0,Math.ceil((d-Date.now()-delta440)/1000))+' 秒</b>'
+ let h='<div class="p450 quiz460 dw470" id="dw470" data-mark="'+esc(mark)+'">'+row('<small>懂王鉴定所 · '+r.code+' · '+N(i)+'</small>','<small id=sync>● 已连接</small>')
+ const skip=btn('作废换题',"if(confirm('撤销本题并保留当前对阵？'))net('void470')",'alt')
+ if(p==='wait'){
+  const speaking=r.speakers.includes(i),n=r.speakers.length
+  h+='<div class="story450"><b>'+names.length+' / 12 人　·　'+n+' 人轮讲</b><h2>说得这么像，你真懂啊？</h2>先凭直觉猜，再听两人各讲 10 秒。<br>一人守真，一人演。最后投真答案。<p>拉到一票 +1　·　猜对 +2</p>'+btn('复制邀请链接','shareRoom()','alt')+'</div>'
+  h+=row('<b>'+(names.length===3?'3 人练习':c.quick?'3 题体验':'标准局 · '+n+' 题')+'</b>',(cats470[c.cat]||'随机混合')+(c.family||names.length===3?' · 纯游戏':''))
+  if(H)h+=G(C(c.quick?'切换标准局':'切换 3 题体验','quick',!c.quick,c.quick)+C(c.family?'✓ 家庭纯游戏':'家庭纯游戏','family',!c.family,c.family))+'<details id=dwCats><summary>选题范围 · 240 题</summary>'+C('随机混合','cat',-1,c.cat===-1)+G(cats470.map((t,j)=>C(t,'cat',j,c.cat===j)).join(''))+'</details>'
+  h+=B(speaking?'我也讲 · 切换为只想听':'只想听 · 加入轮讲','listen470',speaking)+
+   '<small>只想听也能投票。至少 3 人愿意讲，3 人房仅练习。</small>'
+  h+=H&&n>=3?B('开始鉴定','start',null,true):'<p>'+(n<3?'等三位朋友加入轮讲':'等房主开始')+'</p>'
+  h+='<article>'+names.map((_,j)=>row(N(j),r.speakers.includes(j)?'轮讲':'只想听')).join('')+'</article>'
+ }else{
+  const end=p==='dResult',o=k=>'AB'[k]+' · '+esc(r.opts[k]),ab=[0,1],v=s<0
+  h+=row('<b class=lime450>第 '+r.num+'/'+r.total+' 题 · '+cats470[r.cat]+'</b>',end?'我 · '+r.mine+' 分':r.paused?'已暂停':clock(r.due))
+  h+='<div class=meter460><i style="width:'+100*r.num/r.total+'%"></i></div>'
+  if(end&&H)h+=r.done&&!r.claimEnd?btn('回准备区再来一局',"net('reset')",'go'):F((r.paused||r.claimEnd?'':B(r.cancelled?'补一题':'下一题','next470',null,true))+B(r.paused?'继续':'暂停','pause470'))
+  if(end&&r.cancelled)h+='<article><h2>本题作废 · 不计分</h2>'+(r.fails>=2?'已连续作废两次，建议等人或回准备区。':'本组两人换题再来。')+'</article>'
+  else if(end){
+   const d=r.delta,k=r.correct
+   h+='<div class="story450"><b>'+esc(r.fete?.title||'本题揭晓')+'　A ∶ B　'+r.votes.join(' ∶ ')+'　我 +'+r.plus+'</b><h2>'+o(k)+'</h2>'+esc(r.stem)+'<p>'+esc(r.answer)+'</p>'+
+    ab.map(j=>row('AB'[j]+' · '+N(r.duo[j])+(j===k?' 守真':' 表演'),r.votes[j]+' 票 +'+r.votes[j])).join('')+
+    (d?'<p>同批 '+(d.before[0]+d.before[1])+' 人　'+d.before.join('∶')+' → '+d.after.join('∶')+' · '+d.changed+' 人改票'+(r.flip?' · 逆转！':'')+'</p>':'')+
+    (v?'<small>我的初票 '+('AB'[r.guess]||'—')+'　终票 '+('AB'[r.choice]||'—')+'</small>':'')+
+    '<details id=dwRef><summary>核对线索 · #'+r.number+'</summary>'+esc(r.kind)+' · '+esc(r.src)+(r.real?'<p>不信你自己看 · 现在可以找实物验证了</p>':'')+'</details></div>'
+   if(r.claimEnd)h+=r.offer?'<article>只有你看穿了！亮牌会公开你的身份。'+clock(r.claimEnd)+B('自愿亮牌，邀请演方','show470',null,true)+'</article>':row('互动即将揭晓',clock(r.claimEnd))
+   else h+=(r.fete?.active&&r.fete.until?'指定倒计时 '+clock(r.fete.until):'')+box440(r)+behind440()
+   if(r.done){
+    if(r.results){
+     const sort=(a,k)=>a.slice().sort((u,v)=>r.results[v][k]-r.results[u][k]),A=names.map((_,j)=>j)
+     const board=(title,L,key)=>L.length?'<article><b class=lime450>'+title+'</b>'+sort(L,key).map(j=>{let x=r.results[j];return row((x[key]===r.results[sort(L,key)[0]][key]&&(key==='score'||x.rounds>=3)?'★ ':'')+N(j)+'<br><small>鉴定 '+x.right+'/'+x.rounds+' · 讲述 '+x.talk+' 分</small>',key==='score'?x.score+' 分':x.right+' 对')}).join('')+'</article>':''
+     h+=board('综合榜 · 同分并列',r.speakers,'score')+board('轮讲组 · 鉴定成绩',r.speakers,'right')+board('只想听 · 鉴定成绩',A.filter(j=>!r.speakers.includes(j)),'right')
+     for(let [key,title] of [['acted','最佳表演 · 演方获胜次数'],['swing','最强逆转 · 单轮净增票数']]){
+      let top=Math.max(...r.results.map(x=>x[key]));if(top)h+='<p>'+title+' '+top+'　'+A.filter(j=>r.results[j][key]===top).map(N).join('、')+'</p>'
+     }
+    }
+    h+='<details id=dwReview><summary>本场回顾 · '+r.review.length+' 题</summary>'+r.review.map(([q,a,t,vs,du,key,d])=>'<article>'+esc(q)+'<p>'+esc(a)+' · '+esc(t)+'</p>'+N(du[0])+' '+vs.join('∶')+' '+N(du[1])+(d?'<p>同批 '+d.before.join('∶')+' → '+d.after.join('∶')+'</p>':'')+'</article>').join('')+'</details>'
+   }
+   h+=F((r.reported?'已标记':B('题目有争议 · '+r.reports,'report470'))+(H?skip:''))
+  }else{
+   h+='<div class="story450"><h2>'+esc(r.stem)+'</h2>'+ab.map(j=>row('<b>'+o(j)+'</b>',p==='dOpen'?'':N(r.duo[j]))).join('')+'</div>'
+   if(r.paused)h+='<p>等待房主恢复'+(r.proxyWait!=null?' · '+N(r.proxyWait)+' 连接中断':'')+'</p>'+(H&&r.proxyWait!=null?B('系统代亮一句','proxy470'):'')
+   else if(p==='dOpen'&&v)h+=r.guess==null?'<b>凭直觉选真答案 · 可跳过，不计分</b>'+G(ab.map(j=>B(o(j),'guess470',j)).join('')):'<article>已选 '+o(r.guess)+' · 听完还可以改</article>'
+   else if(p==='dVote')h+=v?'<b>终投 · 哪个答案是真的？ · 猜对 +2</b>'+G(ab.map(j=>r.locked?'<div>'+o(j)+'</div>':B(o(j)+'<br>'+N(r.duo[j]),'vote470',j,r.choice===j)).join(''))+(r.locked?'<p>已锁定 '+o(r.choice)+'</p>':r.choice==null?'请重新选择，初票不计入':'已保存 '+o(r.choice)+B('锁定终票','lock470',r.choice,true)):'<article>等待大家鉴定 · 你每得一票 +1</article>'
+   else if(p==='dTalk')h+='<article><b>自由追问 · '+N(r.asker)+' 可以先问</b><h3>'+esc(r.ask)+'</h3>'+['谁能找出刚才的漏洞？','哪一句让你犹豫了？','换个条件还成立吗？','你敢保证吗？'][r.seq%4]+'</article>'+(H?F((r.extended?'':B('加时 10 秒','add470'))+B('结束追问','end470')):'')
+   else if(r.turn!=null&&r.turn>=0)h+='<article><b class=lime450>'+N(r.turn)+' 发言 · '+(p==='dFirst'?'先讲':'后讲')+'</b>'+(r.turn===i?G((r.lit.some(l=>l[0]===i)?'已亮句':B('替我亮一句','say470'))+B('说完了','end470',null,true)):'<p>先听 '+N(r.duo[r.first])+'，再听 '+N(r.duo[1-r.first])+'</p>')+'</article>'
+   for(const [j,line,auto] of r.lit||[])h+='<article>'+N(j)+(auto?' · 系统代读':'')+'「'+esc(line)+'」</article>'
+   if(!v&&p!=='dVote'){
+    const [truth,line,,more,ask,opener]=r.prompt
+    h+='<section class="priv470 '+(truth?'true470':'')+'"><b>私卡 · 请勿亮屏 ·  '+(truth?'守真方':'表演方 · 拿到的是假说法')+'</b><h3>替 '+o(s)+' 拉票</h3>「'+esc(line)+'」<details id=dwHint><summary>补充理由、反问与弱点</summary><p>'+esc(more)+'</p>反问 · '+esc(ask)+'<p>对手可能会说“'+esc(opener)+'”。'+(truth?'讲清条件，别只报答案。':'别露出私卡，试着把误会说圆。')+'</p></details></section>'
+   }
+  }
+  if(H&&!end)h+=F(B(r.paused?'继续':'暂停','pause470')+skip)
+ }
+ if(H)h+=F((p==='wait'||r.done?'':btn('回准备区',"sure('reset')",'alt'))+btn('解散房间',"sure('close')",'alt'))
+ const y=same?scrollY:0,open=same?[...document.querySelectorAll('#dw470 details[open]')].map(d=>d.id):[]
+ page(h+'</div>');for(const id of open)document.getElementById(id)?.setAttribute('open','')
+ scrollTo(0,y)
+}
+
 help440[12]='冷门独家、唯一答对或带队答对可发起邀请。自信翻车、跟错人会留下反转记录。全对或全错一起举杯，普通回合可翻命运卡。家庭局仅计分。'
 const bets460=['蒙一个','我觉得对','我敢打包票','秘密跟随'],pts460=['+1 / 0','+2 / −1','+3 / −3','+2 / −1'],level460=['随手答','有点门道','行家题','冷门彩蛋']
 function help460(){
